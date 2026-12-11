@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>腹部肿瘤诊断 Agent | 华为 ICT 大赛创新赛</title>
+<meta name="description" content="腹部肿瘤诊断 Agent：Harness 守卫 + 证据冲突处理，让每一条诊断结论都有据可查。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#171916;--muted:#5f635c;--faint:#92968e;--paper:#fdfdfb;--wash:#f3f4ef;--line:#dfe2da;--line-dark:#c9cdc3;
+  --accent:#28645a;--accent-dark:#194b43;--accent-pale:#e4efeb;--warm:#a05d47;--warm-dark:#7d4433;--warm-pale:#f6ece7;
+  --olive:#8a7f4d;--olive-pale:#f4f2e7;--data:#0e8a70;
+  --sans:"DM Sans","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+  --display:"Manrope","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;color:var(--ink);background:var(--paper);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+h1,h2,h3,p,figure{margin:0}
+b,strong{color:var(--ink);font-weight:700}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:var(--wash);padding:1px 5px;border-radius:4px}
+.container{width:100%;max-width:1120px;margin:0 auto;padding:0 1.5rem}
+.narrow{max-width:900px}.centered{text-align:center}
+
+/* nav */
+.progress{position:fixed;top:0;left:0;right:0;z-index:120;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+.topnav{position:fixed;inset:0 0 auto 0;z-index:90;height:54px;display:flex;align-items:center;background:rgba(253,253,251,.88);border-bottom:1px solid var(--line);backdrop-filter:blur(10px);transform:translateY(-100%);transition:transform 220ms ease}
+.topnav.visible{transform:none}
+.topnav .container{display:flex;align-items:center;justify-content:space-between}
+.topnav-brand{font-family:var(--display);font-weight:800;color:var(--ink)}
+.topnav-brand span{color:var(--accent)}
+.topnav-links{display:flex;gap:1.6rem}
+.topnav-links a{position:relative;color:var(--muted);font-size:.9rem;padding:.2rem 0}
+.topnav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform 300ms var(--ease)}
+.topnav-links a:hover,.topnav-links a.active{color:var(--accent)}
+.topnav-links a:hover::after,.topnav-links a.active::after{transform:scaleX(1)}
+.scroll-to-top{position:fixed;right:1.25rem;bottom:1.25rem;z-index:99;display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:5px;background:var(--ink);color:#fff;opacity:0;visibility:hidden;cursor:pointer;transition:opacity 160ms ease}
+.scroll-to-top.visible{opacity:1;visibility:visible}
+.scroll-to-top:hover{background:var(--accent)}
+.scroll-to-top svg{width:16px;height:16px;fill:currentColor}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:7rem 0 5.5rem;text-align:center;background:#f7f8f4;border-bottom:1px solid var(--line)}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero::before{width:520px;height:520px;top:-300px;right:-100px;border:95px solid rgba(40,100,90,.07)}
+.hero::after{width:240px;height:240px;left:-150px;bottom:-120px;background:rgba(160,93,71,.07)}
+.hero .container{position:relative;z-index:1}
+.eyebrow-line{display:inline-flex;align-items:center;gap:.65rem;margin-bottom:1.5rem;color:var(--accent);font-family:var(--display);font-size:.8rem;font-weight:800;letter-spacing:.18em}
+.eyebrow-line span{width:28px;height:2px;background:currentColor}
+.hero-title{font-family:var(--display);line-height:1.2;margin-bottom:1.6rem}
+.hero-title strong{display:block;color:var(--accent);font-size:clamp(2.6rem,5.4vw,4.2rem);font-weight:800;letter-spacing:-.035em}
+.hero-title span{display:block;margin-top:.7rem;font-size:clamp(1.15rem,2.3vw,1.9rem);font-weight:700;letter-spacing:-.01em}
+.hero-authors{font-size:1.05rem;font-weight:500}
+.hero-authors em{margin-left:1rem;color:var(--faint);font-size:.9rem;font-style:normal}
+.hero-affil{margin-top:.3rem;color:var(--muted)}
+.hero-links{margin-top:1.8rem;display:flex;flex-wrap:wrap;justify-content:center;gap:.55rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;height:42px;padding:0 1.25rem;border:1px solid var(--ink);border-radius:5px;background:var(--ink);color:#fff;font-family:var(--display);font-weight:700;font-size:.95rem;cursor:pointer;transition:transform 160ms ease,background 160ms ease,border-color 160ms ease}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:#fff;transform:translateY(-2px)}
+.btn--ghost{background:transparent;color:var(--ink)}
+.btn svg{width:1rem;height:1rem;fill:currentColor;transition:transform 300ms var(--ease)}
+.btn:hover svg{transform:translateX(2px) scale(1.08)}
+.btn--sm{height:36px;padding:0 1rem;font-size:.88rem}
+
+/* sections */
+.section{padding:5.5rem 0;--fig-bg:var(--paper)}
+.tinted{background:var(--wash);--fig-bg:var(--wash)}
+.eyebrow{margin-bottom:.6rem;color:var(--accent);font-family:var(--display);font-size:.76rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.section-title{margin-bottom:.8rem;font-family:var(--display);font-size:2.2rem;font-weight:800;letter-spacing:-.03em;line-height:1.25}
+.section-head{margin-bottom:2.6rem;max-width:940px}
+.section-sub{color:var(--muted);font-size:1.04rem;line-height:1.85}
+.lead{color:#454941;font-size:1.08rem;line-height:2;text-align:left}
+.lead--short{text-align:center;font-size:1.1rem;line-height:1.9}
+.ov-points{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;margin-top:2rem;text-align:left}
+.ov-points>div{padding-top:.9rem;border-top:2px solid var(--line)}
+.ov-points>div:hover{border-top-color:var(--accent)}
+.ov-points span{display:block;color:var(--accent);font-family:var(--display);font-size:.78rem;font-weight:800;letter-spacing:.12em}
+.ov-points b{display:block;margin:.3rem 0 .35rem;font-family:var(--display);font-size:1.08rem;font-weight:800}
+.ov-points p{color:var(--muted);font-size:.88rem;line-height:1.7}
+@media (max-width:720px){.ov-points{grid-template-columns:1fr 1fr}}
+.stat-band{display:grid;grid-template-columns:repeat(4,1fr);margin-top:2.6rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:1.5rem .8rem;position:relative}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat b{display:block;color:var(--accent);font-family:var(--display);font-size:2.2rem;font-weight:800;letter-spacing:-.04em;line-height:1.1;transition:transform 350ms var(--ease)}
+.stat b small{font-size:.5em;margin-left:2px}
+.stat>span{display:block;margin-top:.45rem;color:var(--muted);font-size:.84rem;line-height:1.5}
+
+/* line-art figures */
+.fig{margin:0}
+.fig-scroll{overflow-x:auto;padding:.5rem 0}
+.lineart{display:block;width:100%;min-width:820px;height:auto;font-family:var(--sans)}
+.lineart [fill="#fff"]{fill:var(--fig-bg)}
+.lineart [fill="#f3f4ef"]{fill:rgba(23,25,22,.04)}
+.lineart .la{fill:none;stroke:#2b2f2a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.lineart .tx{stroke:none;fill:var(--ink)}
+.lineart .lbl{font-size:14px;font-weight:700;text-anchor:middle}
+.lineart .small{font-size:12px;font-weight:700}
+.lineart .tab{font-size:12px;font-weight:600;fill:#fff}
+.lineart .lane{font-size:13px;font-weight:800}
+.lineart .mcp{font-size:12px;font-weight:800;fill:var(--muted)}
+.lineart .badge{font-size:10px;font-weight:800;fill:#fff;text-anchor:middle}
+.lineart .pol{font-size:10px;font-weight:800;fill:#fff;text-anchor:middle}
+.lineart .tag{font-size:12px;font-weight:800;text-anchor:middle}
+.lineart .hub-t{font-size:17px;font-weight:800;text-anchor:middle}
+.lineart .hub-s{font-size:11.5px;fill:var(--muted);text-anchor:middle}
+.lineart .p-title{font-size:19px;font-weight:800}
+.lineart .p-stat{font-family:var(--display);font-size:24px;font-weight:800;letter-spacing:-.01em}
+.lineart .p-lbl{font-size:12.5px;fill:var(--muted)}
+.lineart .sub{font-size:11px;fill:var(--muted);text-anchor:middle}
+.lineart .g{fill:var(--accent)}.lineart .w{fill:var(--warm)}.lineart .m{fill:var(--olive)}.lineart .n{fill:var(--faint)}
+.lineart .xmark circle{fill:#fff;stroke:var(--warm);stroke-width:1.4}
+.lineart .xmark path{stroke:var(--warm);stroke-width:1.8;stroke-linecap:round}
+.lineart .hub-ring{transform-box:fill-box;transform-origin:center;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lineart .sat{transform-box:fill-box;transform-origin:center;transition:transform 400ms var(--ease),opacity 300ms ease}
+.lineart .sat:hover{transform:scale(1.06)}
+.lineart:has(.sat:hover) .sat:not(:hover){opacity:.45}
+.lineart .conn{transition:stroke 300ms ease,stroke-width 300ms ease}
+.lineart:has(.s1:hover) .c1,.lineart:has(.s2:hover) .c2{stroke:var(--accent);stroke-width:2;animation:dashflow 900ms linear infinite}
+.lineart:has(.s3:hover) .c3,.lineart:has(.s4:hover) .c4{stroke:var(--warm);stroke-width:2;animation:dashflow 900ms linear infinite}
+.lineart:has(.s1:hover) .x1 circle,.lineart:has(.s2:hover) .x2 circle,.lineart:has(.s3:hover) .x3 circle,.lineart:has(.s4:hover) .x4 circle{fill:var(--warm)}
+.lineart:has(.s1:hover) .x1 path,.lineart:has(.s2:hover) .x2 path,.lineart:has(.s3:hover) .x3 path,.lineart:has(.s4:hover) .x4 path{stroke:#fff}
+@keyframes dashflow{to{stroke-dashoffset:-18}}
+.lineart .step{transition:transform 380ms var(--ease),opacity 300ms ease}
+.lineart .step:hover{transform:translateY(-5px)}
+.lineart:has(.step:hover) .step:not(:hover){opacity:.5}
+.lineart .step .lbl{transition:fill 300ms ease}
+.lineart .step:hover .lbl,.lineart .step.on .lbl{fill:var(--accent)}
+.lineart .flowing{animation:dashflow 1.4s linear infinite}
+.lineart .draw{transition:stroke-dashoffset 900ms var(--ease),opacity 300ms ease}
+.lineart .runner{pointer-events:none}
+.fig figcaption{margin-top:.9rem;color:var(--muted);font-size:.88rem;text-align:center}
+.fig figcaption b{color:var(--ink)}
+.lg{display:inline-block;width:22px;height:0;margin:0 .4rem 0 .2rem;vertical-align:middle;border-top:2px solid var(--accent)}
+.lg.w{border-color:var(--warm)}.lg.d{border-top:2px dashed var(--faint)}
+.lg.h{width:10px;height:12px;border:1.5px solid #b08a3a;border-radius:2px 2px 6px 6px;background:#f7efdc}
+
+.tech-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:2.6rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tech{padding:1.6rem 1.5rem;position:relative}
+.tech+.tech{border-left:1px solid var(--line)}
+.tech-no{color:var(--accent);font-size:.72rem;font-weight:800;letter-spacing:.09em}
+.tech h3{margin:.45rem 0 .6rem;font-family:var(--display);font-size:1.12rem;font-weight:800}
+.tech p{color:var(--muted);font-size:.9rem;line-height:1.8}
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin-top:.9rem;font-size:.8rem;font-weight:700}
+.path span{padding:.22rem .55rem;border-radius:4px;border:1px solid;transition:transform 300ms var(--ease)}
+.path .e{background:var(--accent-pale);border-color:#aac3ba;color:var(--accent-dark)}
+.path .m{background:var(--olive-pale);border-color:#cfc8a5;color:#6b6233}
+.path .d{background:var(--warm-pale);border-color:#dcbcae;color:var(--warm-dark)}
+.path i{color:var(--faint);font-style:normal}
+.tech:hover .path span{transform:translateY(-2px)}
+.stat::before,.tech::before,.metric::before{content:"";position:absolute;top:-1px;left:0;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform 450ms var(--ease)}
+.metric.is-warm::before{background:var(--warm)}
+.stat:hover::before,.tech:hover::before,.metric:hover::before{transform:scaleX(1)}
+.stat:hover b,.metric:hover b{transform:translateY(-3px)}
+
+/* demo */
+.tabs{position:relative;display:flex;gap:2rem;margin-bottom:1.6rem;border-bottom:1px solid var(--line-dark)}
+.tab{padding:.7rem 0;margin-bottom:-1px;border:0;background:transparent;cursor:pointer;color:var(--muted);font-family:var(--sans);font-size:.92rem;font-weight:700;transition:color 160ms ease}
+.tab:hover,.tab.is-active{color:var(--accent)}
+.tab small{display:block;font-weight:500;font-size:.76rem;color:var(--faint)}
+.tab-ink{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--accent);transition:transform 420ms var(--ease),width 420ms var(--ease)}
+.casebar{display:flex;gap:1.5rem;align-items:flex-start;padding-bottom:1.3rem;border-bottom:1px solid var(--line)}
+.casebar .pt{flex:1;color:var(--muted);font-size:.95rem;line-height:1.8}
+.casebar .pt b{color:var(--ink)}
+.focus{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+.focus span{font-size:.8rem;font-weight:700;padding:.18rem .55rem;border-radius:4px;border:1px solid #dcbcae;background:var(--warm-pale);color:var(--warm-dark)}
+.ctrl{display:flex;gap:.5rem;align-items:center;flex:none}
+.ctrl select{height:36px;font-family:var(--sans);font-size:.86rem;padding:0 .5rem;border:1px solid var(--line-dark);border-radius:5px;background:var(--paper);color:var(--ink)}
+.rail{display:flex;margin:1.6rem 0 1.4rem;position:relative}
+.rail::before{content:"";position:absolute;left:5%;right:5%;top:7px;height:1.5px;background:var(--line-dark)}
+.rs{flex:1;text-align:center;position:relative;font-size:.76rem;color:var(--faint);font-weight:700;line-height:1.35}
+.rs i{display:block;width:15px;height:15px;margin:0 auto .45rem;border-radius:50%;border:1.5px solid var(--line-dark);background:var(--fig-bg,#f3f4ef);position:relative;transition:background 300ms,border-color 300ms}
+.rs.done i{background:var(--accent);border-color:var(--accent)}
+.rs.done{color:var(--muted)}
+.rs.on{color:var(--accent)}
+.rs.on i{background:var(--paper);border-color:var(--accent);border-width:4px;box-shadow:0 0 0 0 rgba(40,100,90,.4);animation:ping 1.4s ease-out infinite}
+.rs.warn.on{color:var(--warm)}.rs.warn.on i{border-color:var(--warm);animation-name:pingw}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(40,100,90,.45)}100%{box-shadow:0 0 0 12px rgba(40,100,90,0)}}
+@keyframes pingw{0%{box-shadow:0 0 0 0 rgba(160,93,71,.45)}100%{box-shadow:0 0 0 12px rgba(160,93,71,0)}}
+.stage{display:grid;grid-template-columns:1.08fr 1fr;gap:1.6rem}
+.pane{display:flex;flex-direction:column;height:560px;border-top:2px solid var(--ink)}
+.pane .ph{display:flex;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--line);font-family:var(--display);font-weight:800;font-size:.92rem}
+.pane .ph span{font-family:var(--sans);font-weight:500;color:var(--faint);font-size:.82rem}
+.pane .pb{flex:1;overflow:auto;padding:.8rem .2rem .8rem 0;scroll-behavior:smooth}
+.idle{color:var(--faint);text-align:center;margin-top:160px;font-size:.9rem}
+.ev{padding:.55rem 0 .6rem .9rem;border-left:2px solid var(--line-dark);margin-bottom:.35rem;font-size:.88rem;animation:fin .35s ease}
+@keyframes fin{from{opacity:0;transform:translateY(5px)}to{opacity:1}}
+.ev.ok{border-left-color:var(--accent)}.ev.warn{border-left-color:#c9a24a}.ev.bad{border-left-color:var(--warm)}
+.evh{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap;margin-bottom:.1rem}
+.evh b{font-size:.9rem}
+.who{font-size:.72rem;font-weight:800;letter-spacing:.04em;color:var(--c)}
+.evb{color:var(--muted);line-height:1.7}
+.evb ul{margin:.2rem 0;padding-left:1.1rem}
+.ev details{margin-top:.3rem}
+.ev summary{cursor:pointer;font-size:.78rem;color:var(--accent);font-weight:700}
+.ev pre{background:rgba(23,25,22,.035);border:1px solid var(--line);border-radius:4px;padding:.5rem .7rem;font-size:.74rem;margin:.35rem 0 0;overflow:auto;max-height:220px;line-height:1.5}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin-top:.4rem}
+.tri div{border:1px solid var(--line);border-radius:4px;padding:.4rem .55rem;font-size:.8rem}
+.tri b{display:block;font-size:.74rem;color:var(--accent)}
+table.mini{border-collapse:collapse;font-size:.8rem;margin-top:.3rem;width:100%}
+table.mini td{border-top:1px solid var(--line);padding:.2rem .4rem}
+table.mini td:first-child{color:var(--faint);white-space:nowrap;width:76px}
+.ask{border:1px solid #dcbcae;background:var(--warm-pale);border-radius:6px;padding:.7rem .85rem;margin:.4rem 0 .6rem;font-size:.88rem;animation:fin .35s}
+.ask>b{color:var(--warm-dark)}
+.ask .opts{display:flex;gap:.45rem;margin-top:.55rem;flex-wrap:wrap}
+.ask .chosen{margin-top:.4rem;color:var(--accent);font-weight:700}
+table.led{width:100%;border-collapse:collapse;font-size:.8rem}
+table.led th{position:sticky;top:-13px;background:var(--fig-bg,#f3f4ef);text-align:left;color:var(--faint);font-weight:700;padding:.3rem .35rem;border-bottom:1px solid var(--line)}
+table.led td{padding:.45rem .35rem;border-bottom:1px solid var(--line);vertical-align:top}
+table.led td.id{font-family:ui-monospace,Menlo,monospace;font-weight:700;white-space:nowrap}
+table.led td.nd{font-family:ui-monospace,Menlo,monospace;color:var(--accent);font-size:.72rem;white-space:nowrap}
+table.led .src{color:var(--faint);font-size:.72rem}
+tr.flash td{animation:fl 1.4s ease}
+@keyframes fl{0%{background:#f3e9c9}100%{background:transparent}}
+.bd{display:inline-block;font-size:.7rem;font-weight:700;padding:0 .4rem;border-radius:3px;white-space:nowrap;line-height:1.5rem;border:1px solid}
+.s-in{border-color:var(--line-dark);color:var(--muted)}.s-ok{border-color:#aac3ba;background:var(--accent-pale);color:var(--accent-dark)}
+.s-warn{border-color:#ddc88f;background:#f7efdc;color:#7a5f1f}.s-bad{border-color:#dcbcae;background:var(--warm-pale);color:var(--warm-dark)}
+.s-off{border-color:var(--line);color:var(--faint);text-decoration:line-through}
+.ty-llm{color:#3a6789}.ty-adj{font-weight:700}.ty-doc{color:var(--warm)}.ty-gl{color:var(--accent)}
+#report{margin-top:2.4rem}
+.report{border-top:2px solid var(--ink);animation:fin .5s}
+.rh{display:flex;align-items:center;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
+.rh h4{margin:0;font-family:var(--display);font-size:1.2rem;font-weight:800}
+.rh span{color:var(--faint);font-size:.82rem}
+.stamp{margin-left:auto;border:2px solid var(--warm);color:var(--warm);border-radius:4px;padding:0 .6rem;font-weight:800;font-size:.85rem;transform:rotate(-4deg)}
+.rsec{display:grid;grid-template-columns:150px 1fr;gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--line);font-size:.92rem;color:#454941}
+.rsec>b{font-family:var(--display)}
+.rsec.conf{background:var(--warm-pale);padding:.85rem 1rem;border-bottom:0;margin:.4rem 0;border-left:3px solid var(--warm)}
+.rsec.conf>b{color:var(--warm-dark)}
+.rsec ol,.rsec ul{margin:0;padding-left:1.1rem}
+cite{font-style:normal;font-size:.7rem;font-family:ui-monospace,Menlo,monospace;color:var(--accent);border:1px solid #aac3ba;background:var(--accent-pale);padding:0 .3rem;border-radius:3px;margin-left:.25rem;white-space:nowrap}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.cols3>div{border:1px solid var(--line);border-radius:4px;padding:.5rem .7rem}
+.cols3 h5{margin:0 0 .2rem;font-size:.74rem;color:var(--faint)}
+
+/* results */
+.chart{padding:0 1rem}
+.chart-title{font-family:var(--display);font-weight:800;font-size:1.05rem;margin-bottom:.2rem}
+.chart-sub{color:var(--muted);font-size:.86rem;margin-bottom:1.2rem}
+.bars{position:relative}
+.bar-row{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:1rem;padding:.45rem 0;cursor:default}
+.bar-row .cat{text-align:right;font-weight:700;font-size:.92rem}
+.bar-row .cat small{display:block;color:var(--faint);font-weight:500;font-size:.72rem}
+.track{position:relative;height:22px}
+.track .grid{position:absolute;top:-6px;bottom:-6px;width:1px;background:var(--line)}
+.bar{position:absolute;left:0;top:2px;height:18px;background:var(--data);border-radius:0 4px 4px 0;width:0;transition:width 900ms var(--ease),opacity 200ms}
+.bar-val{position:absolute;top:0;font-family:var(--display);font-weight:800;font-size:.9rem;color:var(--ink);white-space:nowrap;transition:left 900ms var(--ease)}
+.bars:has(.bar-row:hover) .bar-row:not(:hover) .bar{opacity:.35}
+.axis{display:grid;grid-template-columns:120px 1fr;gap:1rem;font-size:.72rem;color:var(--faint)}
+.axis .ticks{position:relative;height:16px}
+.axis .ticks span{position:absolute;transform:translateX(-50%)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:.8rem;padding:.45rem .65rem;border-radius:5px;line-height:1.55;opacity:0;transition:opacity 150ms;z-index:5;max-width:280px}
+.tip b{color:#fff}
+.chart details{margin-top:1rem;font-size:.85rem;color:var(--muted)}
+.chart summary{cursor:pointer;color:var(--accent);font-weight:700}
+.chart figcaption{margin-top:1.4rem;color:var(--muted);font-size:.88rem;text-align:center}
+table.data{border-collapse:collapse;margin-top:.6rem;width:100%;max-width:640px}
+table.data th,table.data td{text-align:left;padding:.3rem .6rem;border-bottom:1px solid var(--line)}
+table.data td:last-child,table.data th:last-child{text-align:right}
+.metric-row{display:grid;grid-template-columns:repeat(4,1fr);margin-top:2.4rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.metric{padding:1.4rem 1.3rem;position:relative}
+.metric+.metric{border-left:1px solid var(--line)}
+.metric span{color:var(--muted);font-size:.8rem;font-weight:700;letter-spacing:.04em}
+.metric b{display:block;margin:.25rem 0;color:var(--accent);font-family:var(--display);font-size:1.9rem;font-weight:800;letter-spacing:-.03em;transition:transform 350ms var(--ease)}
+.metric.is-warm b{color:var(--warm)}
+.metric p{color:var(--muted);font-size:.82rem;line-height:1.6}
+.pending{display:inline-block;margin-left:.6rem;vertical-align:middle;font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:0;padding:.1rem .55rem;border-radius:999px;border:1px solid #ddc88f;background:#f7efdc;color:#7a5f1f}
+.evalgrid{margin-top:4rem}
+.evalgrid .head{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;margin-bottom:1.2rem;padding-bottom:1.2rem;border-bottom:1px solid var(--line)}
+.evalgrid h3{font-family:var(--display);font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
+.evalgrid .head p{color:var(--muted);font-size:.88rem;max-width:440px}
+.evalgrid ul{margin:.4rem 0 0;padding-left:1.1rem;color:var(--muted);font-size:.88rem;line-height:1.9}
+.evalgrid ul b{color:var(--ink)}
+
+.footer{padding:2.2rem 0;border-top:1px solid var(--line);background:var(--wash)}
+.footer p{color:var(--muted);font-size:.85rem;text-align:center}
+.footer p+p{margin-top:.3rem;font-size:.8rem;color:var(--faint)}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 600ms ease,transform 600ms ease}
+.reveal.in{opacity:1;transform:none}
+.stagger>*{opacity:0;transform:translateY(16px);transition:opacity 600ms var(--ease),transform 600ms var(--ease)}
+.stagger.in>*{opacity:1;transform:none}
+.stagger.in>*:nth-child(2){transition-delay:90ms}.stagger.in>*:nth-child(3){transition-delay:180ms}.stagger.in>*:nth-child(4){transition-delay:270ms}
+
+@media (max-width:1000px){.metric-row{grid-template-columns:repeat(2,1fr)}.metric:nth-child(3){border-left:0}.metric:nth-child(n+3){border-top:1px solid var(--line)}.stage{grid-template-columns:1fr}}
+@media (max-width:720px){
+  .hero{padding:5rem 0 4rem}.section{padding:4rem 0}.section-title{font-size:1.75rem}
+  .stat-band{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .tech-grid,.metric-row{grid-template-columns:1fr}.metric+.metric,.tech+.tech{border-left:0}
+  .tabs{gap:1rem}.tab{font-size:.82rem}.topnav-links{gap:1rem}.topnav-brand{display:none}
+  .casebar{flex-direction:column}.rs{font-size:.62rem}.rsec{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal,.stagger>*{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<nav class="topnav" aria-label="页面导航">
+  <div class="container">
+    <a class="topnav-brand" href="#top">腹部肿瘤诊断 <span>Agent</span></a>
+    <div class="topnav-links">
+      <a href="#overview">概述</a><a href="#problem">痛点</a><a href="#approach">方法</a><a href="#demo">演示</a><a href="#results">评测</a>
+    </div>
+  </div>
+</nav>
+<button class="scroll-to-top" aria-label="回到顶部"><svg viewBox="0 0 16 16"><path d="M8 3l6 6-1.4 1.4L8 5.8 3.4 10.4 2 9z"/></svg></button>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="container">
+    <p class="eyebrow-line"><span></span>华为 ICT 大赛 · 创新赛<span></span></p>
+    <h1 class="hero-title">
+      <strong>腹部肿瘤诊断 Agent</strong>
+      <span>Harness 守卫 + 证据冲突处理的多模态循证诊断智能体</span>
+    </h1>
+    <p class="hero-authors" id="authors"></p>
+    <p class="hero-affil" id="affil"></p>
+    <div class="hero-links">
+      <a class="btn" href="#approach"><svg viewBox="0 0 16 16"><path d="M3 1h7l3 3v11H3zM9.5 1.5V4.5h3"/></svg>技术方案</a>
+      <a class="btn" href="#demo"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg>交互演示</a>
+      <a class="btn btn--ghost" href="#results"><svg viewBox="0 0 16 16"><path d="M2 14h12v1H2zM3 9h2v4H3zm4-4h2v8H7zm4 2h2v6h-2z"/></svg>评测方案</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= OVERVIEW ================= -->
+<section class="section" id="overview">
+  <div class="container narrow centered">
+    <p class="eyebrow">Overview</p>
+    <h2 class="section-title">证据驱动，冲突显式，医生做决定</h2>
+    <p class="lead lead--short">腹部肿瘤诊疗横跨 CT、病理、分子三个阶段，证据多源且常常相互矛盾。<br>我们让 Agent 做到四件事：</p>
+    <div class="ov-points reveal stagger">
+      <div><span>01</span><b>分阶段取证</b><p>主 Agent 按 SOP 派发影像、病理、病历、知识库 SubAgent</p></div>
+      <div><span>02</span><b>三道 Hook 守卫</b><p>输入、工具返回、报告提交时强制检查</p></div>
+      <div><span>03</span><b>证据挂图谱节点</b><p>写入证据账本，带证据 ID 与节点 ID</p></div>
+      <div><span>04</span><b>冲突分层裁决</b><p>先排假冲突再裁决，裁决不了交医生</p></div>
+    </div>
+    <div class="stat-band reveal stagger">
+      <div class="stat"><b><span data-count="549">549</span></b><span>同一病人 CT + 病理配对病例<br>TCGA 417 · CPTAC 132</span></div>
+      <div class="stat"><b><span data-count="7">7</span><small>器官</small></b><span>肝 · 胆 · 胰 · 胃<br>结直肠 · 肾 · 肾上腺</span></div>
+      <div class="stat"><b>7<small>×</small>17</b><span>Skill × MCP 工具<br>6 组 MCP 服务</span></div>
+      <div class="stat"><b><span data-count="3">3</span><small>道</small></b><span>Harness Hook<br>输入 · PostToolUse · Stop</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROBLEM ================= -->
+<section class="section tinted" id="problem">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Why it matters</p>
+      <h2 class="section-title">四项核心痛点</h2>
+      <p class="section-sub">基层腹部肿瘤诊疗的难点不只是「看不准」，还有「路径乱、知识旧、依据黑箱」——证据多源且相互矛盾时，医生缺少可信的取舍依据。</p>
+    </div>
+    <figure class="fig reveal">
+      <div class="fig-scroll">
+        <svg class="lineart" viewBox="0 0 1100 470" role="img" aria-label="四项核心痛点：阅片能力不均、知识更新滞后、检查路径混乱、决策依据不可见">
+          <g>
+            <rect x="120" y="14" width="170" height="26" rx="13" fill="#e4efeb" stroke="#aac3ba"/><text class="tx tag g" x="205" y="31.5">能力痛点 · 阅片与知识</text>
+            <rect x="810" y="14" width="170" height="26" rx="13" fill="#f6ece7" stroke="#dcbcae"/><text class="tx tag w" x="895" y="31.5">信任痛点 · 路径与依据</text>
+          </g>
+          <g stroke="#c9cdc3" stroke-width="1.4" stroke-dasharray="4 5" fill="none">
+            <path class="conn c1" d="M550,230 L330,120"/><path class="conn c2" d="M550,230 L330,345"/>
+            <path class="conn c3" d="M550,230 L770,120"/><path class="conn c4" d="M550,230 L770,345"/>
+          </g>
+          <g class="xmark">
+            <g class="x1" transform="translate(432,171)"><circle r="9"/><path d="M-3.5,-3.5 L3.5,3.5 M3.5,-3.5 L-3.5,3.5"/></g>
+            <g class="x2" transform="translate(432,292)"><circle r="9"/><path d="M-3.5,-3.5 L3.5,3.5 M3.5,-3.5 L-3.5,3.5"/></g>
+            <g class="x3" transform="translate(668,171)"><circle r="9"/><path d="M-3.5,-3.5 L3.5,3.5 M3.5,-3.5 L-3.5,3.5"/></g>
+            <g class="x4" transform="translate(668,292)"><circle r="9"/><path d="M-3.5,-3.5 L3.5,3.5 M3.5,-3.5 L-3.5,3.5"/></g>
+          </g>
+          <!-- hub: abdominal CT -->
+          <circle cx="550" cy="230" r="92" fill="#fff" stroke="#2b2f2a" stroke-width="1.6"/>
+          <circle class="hub-ring" cx="550" cy="230" r="80" fill="none" stroke="#c9cdc3" stroke-width="1.2" stroke-dasharray="2 5"/>
+          <g class="la">
+            <circle cx="550" cy="206" r="30" fill="#fff"/>
+            <circle cx="550" cy="206" r="16" fill="#f3f4ef"/>
+            <path d="M510,236 H590 M518,236 v6 M582,236 v6" stroke-width="2"/>
+            <path d="M541,203 q-6,-9 2,-12 q8,2 5,10 z" fill="#e4efeb" stroke="#28645a" stroke-width="1.3"/>
+            <path d="M554,199 q8,-4 9,4 q-3,7 -9,3 z" fill="#f4f2e7" stroke="#8a7f4d" stroke-width="1.3"/>
+            <circle cx="553" cy="214" r="3.2" fill="#a05d47" stroke="none"/>
+          </g>
+          <text class="tx hub-t" x="550" y="268">腹部肿瘤诊疗</text>
+          <text class="tx hub-s" x="550" y="288">CT → 病理 → 分子</text>
+          <!-- 01 阅片能力不均 -->
+          <g class="sat s1"><g transform="translate(300,110)">
+            <circle r="44" fill="#e4efeb" stroke="#28645a" stroke-width="1.6"/>
+            <g class="la">
+              <circle cx="-4" cy="-2" r="20" fill="#fff"/>
+              <path d="M-13,-4 q-4,-10 5,-11 q7,3 3,12 z M3,-9 q8,-3 9,5 q-3,6 -9,2 z" stroke-width="1.2"/>
+              <circle cx="-2" cy="9" r="4" stroke="#a05d47" stroke-dasharray="2 2"/>
+              <path d="M12,14 L24,26" stroke-width="3"/>
+            </g>
+            <circle cx="-33" cy="-33" r="12" fill="#28645a"/><text class="tx badge" x="-33" y="-29.5">01</text>
+          </g>
+          <text class="tx p-title" x="240" y="96" text-anchor="end">阅片能力不均</text>
+          <text class="tx p-stat g" x="240" y="126" text-anchor="end">易漏诊 · 误诊</text>
+          <text class="tx p-lbl" x="240" y="146" text-anchor="end">基层缺少腹部影像专科医师</text></g>
+          <!-- 02 知识更新滞后 -->
+          <g class="sat s2"><g transform="translate(300,355)">
+            <circle r="44" fill="#e4efeb" stroke="#28645a" stroke-width="1.6"/>
+            <g class="la">
+              <path d="M-24,-2 C-16,-6 -6,-6 0,-1 C6,-6 16,-6 24,-2 V22 C16,18 6,18 0,23 C-6,18 -16,18 -24,22 Z" fill="#fff"/>
+              <path d="M0,-1 V23"/>
+              <path d="M-18,6 q8,-3 14,0 M-18,12 q8,-3 14,0 M4,6 q8,-3 14,0 M4,12 q8,-3 14,0" stroke-width="1.1"/>
+              <path d="M8.5,-14 A9,9 0 1 1 5.5,-24" stroke="#28645a" stroke-width="1.8"/>
+              <path d="M5.5,-24 l0.8,-5 M5.5,-24 l-4.8,-1.2" stroke="#28645a" stroke-width="1.8"/>
+            </g>
+            <circle cx="-33" cy="-33" r="12" fill="#28645a"/><text class="tx badge" x="-33" y="-29.5">02</text>
+          </g>
+          <text class="tx p-title" x="240" y="341" text-anchor="end">知识更新滞后</text>
+          <text class="tx p-stat g" x="240" y="371" text-anchor="end">指南持续更新</text>
+          <text class="tx p-lbl" x="240" y="391" text-anchor="end">基层医生难以跟进新证据</text></g>
+          <!-- 03 检查路径混乱 -->
+          <g class="sat s3"><g transform="translate(800,110)">
+            <circle r="44" fill="#f6ece7" stroke="#a05d47" stroke-width="1.6"/>
+            <g class="la">
+              <rect x="-27" y="-20" width="16" height="12" rx="3" fill="#fff"/><rect x="-8" y="-4" width="16" height="12" rx="3" fill="#fff"/><rect x="11" y="12" width="16" height="12" rx="3" fill="#fff"/>
+              <path d="M-11,-14 h6 v10 M8,2 h7 v10" stroke-width="1.3"/>
+              <path d="M-19,-8 C-30,10 -10,26 11,18" stroke="#a05d47" stroke-dasharray="3 3" stroke-width="1.4"/>
+              <path d="M19,-14 l8,-8 M27,-14 l-8,-8" stroke="#a05d47" stroke-width="1.8"/>
+            </g>
+            <circle cx="33" cy="-33" r="12" fill="#a05d47"/><text class="tx badge" x="33" y="-29.5">03</text>
+          </g>
+          <text class="tx p-title" x="860" y="96">检查路径混乱</text>
+          <text class="tx p-stat w" x="860" y="126">过度与不足并存</text>
+          <text class="tx p-lbl" x="860" y="146">患者负担重，诊断被延误</text></g>
+          <!-- 04 决策依据不可见 -->
+          <g class="sat s4"><g transform="translate(800,355)">
+            <circle r="44" fill="#f6ece7" stroke="#a05d47" stroke-width="1.6"/>
+            <g class="la">
+              <rect x="-22" y="-26" width="34" height="44" rx="3" fill="#fff"/>
+              <path d="M-16,-17 h20 M-16,-10 h16 M-16,-3 h20 M-16,4 h12" stroke-width="1.1"/>
+              <path d="M-26,-14 h-6 M-26,0 h-6" stroke="#a05d47" stroke-width="1.4"/>
+            </g>
+            <circle cx="13" cy="14" r="11" fill="#a05d47"/><text class="tx" x="13" y="19" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">?</text>
+            <circle cx="33" cy="-33" r="12" fill="#a05d47"/><text class="tx badge" x="33" y="-29.5">04</text>
+          </g>
+          <text class="tx p-title" x="860" y="341">决策依据不可见</text>
+          <text class="tx p-stat w" x="860" y="371">证据矛盾难取舍</text>
+          <text class="tx p-lbl" x="860" y="391">结论无证据链，医生不敢采信</text></g>
+        </svg>
+      </div>
+      <figcaption><b>图 1.</b> 四项核心痛点。悬停任一痛点可查看它与诊疗流程的断点。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= APPROACH ================= -->
+<section class="section" id="approach">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Our approach</p>
+      <h2 class="section-title">一条诊断流，一本证据账本</h2>
+      <p class="section-sub">病例诊断与证据冲突处理两条流程，经「挂图谱节点的证据账本」相连；三道 Hook 在关键关口强制检查，运行在主 Agent 的 Skill × MCP 编排之上。</p>
+    </div>
+    <figure class="fig arch-fig reveal">
+      <div class="fig-scroll">
+<svg class="lineart" viewBox="0 0 1100 620" role="img" aria-label="总体架构线稿：病例诊断与证据冲突处理两条流程，经证据账本相连">
+<defs>
+<marker id="aG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#28645a"/></marker>
+<marker id="aW" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a05d47"/></marker>
+</defs>
+<rect x="12" y="26" width="1076" height="582" rx="16" fill="none" stroke="#c9cdc3" stroke-width="1.4" stroke-dasharray="6 5"/>
+<rect x="32" y="13" width="292" height="26" rx="13" fill="#171916"/>
+<g fill="none" stroke="#fff" stroke-width="1.4"><circle cx="50" cy="26" r="3.5"/><path d="M50,22.5 V18 M53.5,26 H58 M50,29.5 V34 M46.5,26 H42"/></g>
+<text class="tx tab" x="66" y="30.5">主 Agent · 7 Skills × 17 MCP · 3 Hooks</text>
+<circle cx="40" cy="70" r="4" fill="#28645a"/><text class="tx lane g" x="52" y="74.5">病例诊断</text>
+<circle cx="130" cy="372" r="4" fill="#a05d47"/><text class="tx lane w" x="142" y="376.5">证据冲突处理</text>
+
+<!-- loops (top) -->
+<path d="M790,100 C790,50 110,50 110,100" fill="none" stroke="#a05d47" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#aW)"/>
+<circle cx="450" cy="63" r="13" fill="#f6ece7" stroke="#a05d47" stroke-width="1.5"/><text class="tx" x="450" y="68.5" text-anchor="middle" font-size="16" font-weight="800" fill="#a05d47">+</text>
+<text class="tx small w" x="450" y="42" text-anchor="middle">检查推荐 · 补检回报后增量重评</text>
+<path d="M534,103 Q425,80 318,104" fill="none" stroke="#28645a" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#aG)"/>
+<text class="tx small g" x="425" y="80" text-anchor="middle">退回补证</text>
+
+<!-- inputs -->
+<g class="step" data-s="inputs"><g class="la" transform="translate(110,140)">
+<g transform="rotate(-8)"><rect x="-44" y="-34" width="32" height="42" rx="3" fill="#fff"/><path d="M-38,-25 h20 M-38,-18 h20 M-38,-11 h14 M-38,-4 h18" stroke-width="1.1"/></g>
+<circle cx="6" cy="-10" r="24" fill="#fff"/><circle cx="6" cy="-10" r="13" fill="#f3f4ef"/>
+<path d="M-1,-12 q-5,-8 2,-10 q7,2 4,9 z" fill="#e4efeb" stroke="#28645a" stroke-width="1.2"/>
+<circle cx="10" cy="-4" r="2.6" fill="#a05d47" stroke="none"/>
+<rect x="-10" y="14" width="42" height="20" rx="3" fill="#fff"/>
+<path d="M-2,26 q4,-7 9,-3 t8,1 q-1,6 -9,5 t-8,-3z" fill="#f6ece7" stroke="#a05d47" stroke-width="1.1"/>
+</g><text class="tx lbl" x="110" y="205">多源资料</text><text class="tx sub" x="110" y="222">CT · WSI · 病历 · 检验</text></g>
+
+<!-- S1 modal subagents -->
+<g class="step" data-s="s1"><g class="la" transform="translate(300,140)">
+<path d="M0,0 L-20,-18 M0,0 L20,-18 M0,0 L-20,18 M0,0 L20,18" stroke="#c9cdc3" stroke-width="1.2"/>
+<circle cx="-20" cy="-18" r="15" fill="#fff" stroke-dasharray="3 3"/><circle cx="20" cy="-18" r="15" fill="#fff" stroke-dasharray="3 3"/>
+<circle cx="-20" cy="18" r="15" fill="#fff" stroke-dasharray="3 3"/><circle cx="20" cy="18" r="15" fill="#fff" stroke-dasharray="3 3"/>
+<circle cx="-20" cy="-18" r="6" stroke="#28645a" stroke-width="1.4"/><circle cx="-21" cy="-18" r="2" fill="#28645a" stroke="none"/>
+<path d="M13,-19 q3,-6 7,-3 t6,1 q-1,5 -7,4 t-6,-2z" fill="#f6ece7" stroke="#a05d47" stroke-width="1.2"/>
+<path d="M-26,13 h12 M-26,18 h12 M-26,23 h8" stroke-width="1.2"/>
+<path d="M14,23 L20,13 L26,21" stroke="#8a7f4d" stroke-width="1.3"/>
+<circle cx="0" cy="0" r="4" fill="#171916" stroke="none"/>
+</g><text class="tx lbl" x="300" y="205">S1 模态取证</text><text class="tx sub" x="300" y="222">独立上下文 SubAgent</text></g>
+
+<!-- S2 evidence norm (PostToolUse) -->
+<g class="step" data-s="s2"><g transform="translate(550,140)">
+<path d="M0,-36 L30,-25 V0 Q30,24 0,36 Q-30,24 -30,0 V-25Z" fill="#f7efdc" stroke="#b08a3a" stroke-width="1.7"/>
+<path d="M-11,0 l7,8 l15,-17" fill="none" stroke="#b08a3a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="14" y="14" width="28" height="15" rx="3" fill="#e4efeb" stroke="#28645a" stroke-width="1.2"/><text class="tx" x="28" y="25" text-anchor="middle" font-size="9.5" font-weight="800" fill="#28645a">ID</text>
+</g><text class="tx lbl" x="550" y="205">S2 证据规范</text><text class="tx sub" x="550" y="222">H2 · PostToolUse</text></g>
+
+<!-- S3 gate -->
+<g class="step" data-s="gate"><g transform="translate(790,148)">
+<path d="M-32,0 A32,32 0 0 1 -16,-27.7" fill="none" stroke="#a05d47" stroke-width="6"/>
+<path d="M-16,-27.7 A32,32 0 0 1 16,-27.7" fill="none" stroke="#c9b26a" stroke-width="6"/>
+<path d="M16,-27.7 A32,32 0 0 1 32,0" fill="none" stroke="#28645a" stroke-width="6"/>
+<path d="M0,0 L18,-20" stroke="#171916" stroke-width="2.4" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="-80 0 0;0 0 0;0 0 0;-80 0 0" keyTimes="0;0.4;0.75;1" dur="5s" repeatCount="indefinite"/></path>
+<circle r="4" fill="#171916"/><path d="M-40,12 H40" stroke="#2b2f2a" stroke-width="1.6"/>
+</g><text class="tx lbl" x="790" y="205">S3 阶段门控</text><text class="tx sub" x="790" y="222">充分则早停 · 不足则补检</text></g>
+
+<!-- S4 report & sign -->
+<g class="step" data-s="report"><g class="la" transform="translate(985,140)">
+<rect x="-46" y="-36" width="46" height="60" rx="3" fill="#fff"/>
+<path d="M-40,-27 h32 M-40,-20 h26" stroke-width="1.1"/>
+<rect x="-40" y="-13" width="34" height="9" fill="#f6ece7" stroke="#a05d47" stroke-width="1"/>
+<path d="M-40,2 h30 M-40,9 h22" stroke-width="1.1"/>
+<circle cx="26" cy="-14" r="9" fill="#e4efeb"/><path d="M10,24 v-4 a16,14 0 0 1 32,0 v4 z" fill="#e4efeb"/>
+<path d="M26,9 v9 M21.5,13.5 h9" stroke="#28645a" stroke-width="1.8"/>
+<path d="M-38,32 q5,-8 9,-1 t9,-2" stroke="#a05d47" stroke-width="1.4"/>
+</g><text class="tx lbl" x="985" y="205">S4 报告 · 签发</text><text class="tx sub" x="985" y="222">结论引用证据 ID</text></g>
+
+<!-- top arrows -->
+<g fill="none" stroke="#28645a" stroke-width="1.7" marker-end="url(#aG)">
+<path data-r="in" data-to="s1" d="M152,140 H254"/>
+<path data-r="s1" data-to="s2" d="M346,140 H508"/>
+<path data-r="l-in" data-to="ledger" d="M550,230 V244"/>
+<path data-r="l-g" data-to="gate" d="M652,282 H790 V234"/>
+<path data-r="g-r" data-to="report" d="M834,140 H925"/>
+</g>
+<!-- hooks on arrows -->
+<g transform="translate(203,140)"><path d="M0,-11 L9,-7 V1 Q9,8 0,11 Q-9,8 -9,1 V-7Z" fill="#f7efdc" stroke="#b08a3a" stroke-width="1.4"/><text class="tx" x="0" y="3.5" text-anchor="middle" font-size="8" font-weight="800" fill="#8a6a22">H1</text></g>
+<text class="tx small" x="203" y="118" text-anchor="middle" fill="#8a6a22">输入检查</text>
+<g transform="translate(880,140)"><path d="M0,-11 L9,-7 V1 Q9,8 0,11 Q-9,8 -9,1 V-7Z" fill="#f7efdc" stroke="#b08a3a" stroke-width="1.4"/><text class="tx" x="0" y="3.5" text-anchor="middle" font-size="8" font-weight="800" fill="#8a6a22">H3</text></g>
+<text class="tx small" x="880" y="118" text-anchor="middle" fill="#8a6a22">Stop 终检</text>
+<text class="tx small g" x="722" y="274" text-anchor="middle">证据充分性</text>
+
+<!-- ledger -->
+<g class="step" data-s="ledger"><g transform="translate(550,290)">
+<rect x="-100" y="-40" width="200" height="80" rx="8" fill="#fff" stroke="#2b2f2a" stroke-width="1.6"/>
+<g stroke="#2b2f2a" stroke-width="1.2" fill="#fff">
+<rect x="-88" y="-30" width="100" height="16" rx="3"/><rect x="-88" y="-8" width="100" height="16" rx="3"/><rect x="-88" y="14" width="100" height="16" rx="3"/></g>
+<circle cx="-80" cy="-22" r="3.2" fill="#28645a"/><circle cx="-80" cy="0" r="3.2" fill="#c9b26a"/><circle cx="-80" cy="22" r="3.2" fill="#a05d47"/>
+<g font-size="8.5" font-weight="800" fill="#5f635c" font-family="ui-monospace,Menlo,monospace"><text x="-72" y="-19">E-01</text><text x="-72" y="3">E-04</text><text x="-72" y="25">R-02</text></g>
+<path d="M-40,-22 h40 M-40,0 h32 M-40,22 h40" stroke="#c9cdc3" stroke-width="1.6"/>
+<g fill="none" stroke="#92968e" stroke-width="1"><path d="M12,-22 L50,-20 M12,0 L74,2 M12,22 L52,24 M50,-20 L74,2 L52,24"/></g>
+<circle cx="50" cy="-20" r="6" fill="#e4efeb" stroke="#28645a" stroke-width="1.4"/><circle cx="74" cy="2" r="6" fill="#f4f2e7" stroke="#8a7f4d" stroke-width="1.4"/><circle cx="52" cy="24" r="6" fill="#f6ece7" stroke="#a05d47" stroke-width="1.4"/>
+</g><text class="tx lbl" x="550" y="352">证据账本</text><text class="tx sub" x="550" y="368">证据 ID ↔ 图谱节点 ID</text></g>
+
+<!-- ledger -> conflict lane -->
+<g fill="none" stroke="#a05d47" stroke-width="1.7" marker-end="url(#aW)">
+<path data-r="l-c" data-to="c1" d="M448,290 H110 V400"/>
+<path data-r="c12" data-to="c2" d="M154,440 H254"/>
+<path data-r="c23" data-to="c3" d="M352,440 H446"/>
+<path data-r="c34" data-to="c4" d="M536,440 H636"/>
+<path data-r="c4l" data-to="ledger" d="M726,428 H764 V318 H654"/>
+</g>
+<text class="tx small w" x="280" y="282" text-anchor="middle">入账即检测</text>
+<text class="tx small w" x="586" y="430" text-anchor="middle">能裁决</text>
+<text class="tx small w" x="772" y="378">写回账本</text>
+<!-- conflict branches -->
+<path d="M300,402 C300,386 680,386 680,402" fill="none" stroke="#28645a" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#aG)"/>
+<text class="tx small g" x="402" y="384" text-anchor="middle">假冲突 · 对齐纠错</text>
+<path d="M524,470 C566,540 840,540 874,470" fill="none" stroke="#a05d47" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#aW)"/>
+<text class="tx small w" x="712" y="552" text-anchor="middle">不能裁决且影响治疗 → 中断上报</text>
+<path d="M858,452 H730" fill="none" stroke="#a05d47" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#aW)"/>
+<text class="tx small w" x="804" y="468" text-anchor="middle">医生决定</text>
+
+<g class="step" data-s="c1"><g class="la" transform="translate(110,440)">
+<rect x="-38" y="-26" width="30" height="40" rx="3" fill="#e4efeb" stroke="#28645a"/><rect x="8" y="-26" width="30" height="40" rx="3" fill="#f6ece7" stroke="#a05d47"/>
+<path d="M-32,-17 h18 M-32,-10 h18 M-32,-3 h12" stroke="#28645a" stroke-width="1.1"/><path d="M14,-17 h18 M14,-10 h18 M14,-3 h12" stroke="#a05d47" stroke-width="1.1"/>
+</g><circle cx="110" cy="460" r="11" fill="#a05d47"/><text class="tx" x="110" y="465" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">≠</text>
+<text class="tx lbl" x="110" y="500">① 冲突检测</text></g>
+
+<g class="step" data-s="c2"><g transform="translate(300,440)">
+<path d="M-36,0 H-6 M-6,0 C6,0 8,-18 24,-18 M-6,0 C6,0 8,18 24,18" fill="none" stroke="#2b2f2a" stroke-width="1.7" stroke-linecap="round"/>
+<circle cx="-36" cy="0" r="4" fill="#fff" stroke="#2b2f2a" stroke-width="1.6"/>
+<circle cx="32" cy="-18" r="10" fill="#e4efeb" stroke="#28645a" stroke-width="1.5"/><text class="tx" x="32" y="-14.5" text-anchor="middle" font-size="10" font-weight="800" fill="#28645a">假</text>
+<circle cx="32" cy="18" r="10" fill="#f6ece7" stroke="#a05d47" stroke-width="1.5"/><text class="tx" x="32" y="21.5" text-anchor="middle" font-size="10" font-weight="800" fill="#a05d47">真</text>
+</g><text class="tx lbl" x="300" y="500">② 分型</text></g>
+
+<g class="step" data-s="c3"><g class="la" transform="translate(490,440)">
+<path d="M0,-26 V20 M-12,22 H12 M-28,-16 H28 M-28,-16 L-35,4 M-28,-16 L-21,4 M28,-16 L21,4 M28,-16 L35,4"/>
+<path d="M-38,4 Q-28,15 -18,4 Z M18,4 Q28,15 38,4 Z" fill="#fff"/>
+<circle cx="0" cy="-27" r="3" fill="#171916" stroke="none"/>
+
+</g><text class="tx lbl" x="490" y="500">③ 裁决 Agent</text></g>
+
+<g class="step" data-s="c4"><g class="la" transform="translate(680,440)">
+<rect x="-24" y="-30" width="40" height="54" rx="3" fill="#fff"/>
+<path d="M-18,-21 h26 M-18,-14 h20 M-18,-7 h26 M-18,0 h14" stroke-width="1.1"/>
+<circle cx="12" cy="16" r="12" fill="#e4efeb" stroke="#28645a"/><path d="M6,16 l4,4 l8,-9" stroke="#28645a" stroke-width="2"/>
+</g><text class="tx lbl" x="680" y="500">④ 写裁决记录</text></g>
+
+<g class="step" data-s="c5"><g class="la" transform="translate(900,440)">
+<circle cx="0" cy="-14" r="10" fill="#f6ece7" stroke="#a05d47"/><path d="M-18,24 v-4 a18,16 0 0 1 36,0 v4 z" fill="#f6ece7" stroke="#a05d47"/>
+<path d="M0,10 v10 M-5,15 h10" stroke="#a05d47" stroke-width="1.8"/>
+</g><circle cx="918" cy="418" r="9" fill="#a05d47"/><text class="tx" x="918" y="422.5" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">!</text>
+<text class="tx lbl" x="900" y="500">⑤ 上报医生</text></g>
+
+<!-- MCP layer -->
+<rect x="36" y="570" width="1028" height="30" rx="8" fill="#f3f4ef" stroke="#dfe2da"/>
+<text class="tx mcp" x="52" y="590">MCP × 17</text>
+<g transform="translate(150,585)" fill="none" stroke="#28645a" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#e4efeb"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="170" y="589" font-size="11" fill="#5f635c">M1 CT 影像</text><g transform="translate(268,585)" fill="none" stroke="#28645a" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#e4efeb"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="288" y="589" font-size="11" fill="#5f635c">M2 病理切片</text><g transform="translate(386,585)" fill="none" stroke="#28645a" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#e4efeb"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="406" y="589" font-size="11" fill="#5f635c">M3 病历抽取</text><g transform="translate(504,585)" fill="none" stroke="#8a7f4d" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#f4f2e7"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="524" y="589" font-size="11" fill="#5f635c">M4 分子解读</text><g transform="translate(622,585)" fill="none" stroke="#8a7f4d" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#f4f2e7"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="642" y="589" font-size="11" fill="#5f635c">M5 知识图谱</text><g transform="translate(740,585)" fill="none" stroke="#a05d47" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#f6ece7"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="760" y="589" font-size="11" fill="#5f635c">M6 证据账本</text>
+<text class="tx small n" x="1048" y="589.5" text-anchor="end">3 Hooks · 7 Skills 按需加载</text>
+
+<g class="runner" style="opacity:0;transition:opacity .3s"><circle r="10" fill="#28645a" opacity=".16"/><circle r="5" fill="#28645a" stroke="#fdfdfb" stroke-width="2"/></g>
+</svg>
+      </div>
+      <figcaption><b>图 2.</b> 总体架构。　<span class="lg"></span>病例诊断　<span class="lg w"></span>证据冲突处理　<span class="lg d"></span>回流（补证 · 补检 · 上报）　<span class="lg h"></span>Hook 强制检查</figcaption>
+    </figure>
+    <div class="tech-grid reveal stagger">
+      <article class="tech">
+        <span class="tech-no">01 · 过程可控</span>
+        <h3>Harness 三道 Hook</h3>
+        <p>Skill 写「怎么做」，Hook 负责强制检查：输入时校验脱敏与 CT 期相，每次工具返回后校验<b>证据字段、图谱节点、适用范围</b>，报告提交前逐条核对证据 ID，不依赖大模型自觉。</p>
+        <div class="path"><span class="e">输入检查</span><i>→</i><span class="m">PostToolUse</span><i>→</i><span class="d">Stop 终检</span></div>
+      </article>
+      <article class="tech">
+        <span class="tech-no">02 · 证据治理</span>
+        <h3>节点化证据账本</h3>
+        <p>每条证据记录<b>证据 ID ↔ 图谱节点 ID</b>、来源、方法与适用范围；越界标 OOD、概率 0.4–0.6 标「不确定」、无工具证据标「LLM 推断」。CT 与病理在图谱节点上汇合。</p>
+        <div class="path"><span class="e">RADAR · KEEP</span><i>→</i><span class="m">实体链接</span><i>→</i><span class="d">DOID:234</span></div>
+      </article>
+      <article class="tech">
+        <span class="tech-no">03 · 算法创新</span>
+        <h3>证据冲突分层裁决</h3>
+        <p>先排查部位、时间、单位、版本、层级等<b>假冲突</b>；真冲突交独立上下文的裁决 Agent，按「正式检测 › 适用范围内 AI › 越界 AI › LLM 推断」判定并写三段式理由，裁决不了又影响治疗的上报医生。</p>
+        <div class="path"><span class="e">检测</span><i>→</i><span class="m">分型</span><i>→</i><span class="d">裁决 / 上报</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DEMO ================= -->
+<section class="section tinted" id="demo">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">System walkthrough</p>
+      <h2 class="section-title">同一套 Harness，三种走向</h2>
+      <p class="section-sub">三个示意病例分别覆盖冲突处理的三条路径。左侧是 Agent 执行过程，右侧是实时更新的证据账本；遇到需要医生决定的节点，演示会暂停等你点击。</p>
+    </div>
+    <div class="tabs reveal" role="tablist" id="tabs"><span class="tab-ink" aria-hidden="true"></span></div>
+    <div class="casebar">
+      <div class="pt" id="patient"></div>
+      <div class="ctrl">
+        <select id="speed" aria-label="播放速度"><option value="0.6">慢速</option><option value="1" selected>正常</option><option value="2">2 倍速</option><option value="4">4 倍速</option></select>
+        <button class="btn btn--sm" id="play"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg>开始演示</button>
+      </div>
+    </div>
+    <div class="rail" id="rail"></div>
+    <div class="stage">
+      <div class="pane"><div class="ph">Agent 执行过程 <span id="clock">0 步</span></div><div class="pb" id="log"><div class="idle">点击「开始演示」</div></div></div>
+      <div class="pane"><div class="ph">证据账本 · 挂图谱节点 <span id="lcount">0 条</span></div><div class="pb" id="ledger"><div class="idle">证据入账后显示在这里</div></div></div>
+    </div>
+    <div id="report"></div>
+  </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section class="section" id="results">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Evaluation</p>
+      <h2 class="section-title">有金标准的评测队列<span class="pending">实验进行中 · 结果待实测</span></h2>
+      <p class="section-sub">结果为主、过程为辅：先用公开数据中<b>同一病人同时有 CT 与病理切片</b>的配对队列测「诊断准不准」，再用规则统计与大模型裁判测「过程调得对不对」。</p>
+    </div>
+    <figure class="chart reveal">
+      <p class="chart-title">CT + 病理配对队列：549 人</p>
+      <p class="chart-sub">按器官统计（核实日期 2026-12-09，数据来自 IDC、GDC、TCIA）</p>
+      <div class="bars" id="bars"></div>
+      <div class="axis"><span></span><div class="ticks" id="ticks"></div></div>
+      <details><summary>查看数据表</summary><table class="data" id="dtable"></table></details>
+      <figcaption><b>图 3.</b> 主评测队列的器官分布。胆、肾上腺没有可配对的 CT；病理切片几乎都取自原发灶。</figcaption>
+    </figure>
+    <div class="metric-row reveal stagger">
+      <div class="metric"><span>配对病例</span><b>549</b><p>TCGA 417 + CPTAC 132，覆盖肝、胃、结直肠、肾、胰</p></div>
+      <div class="metric"><span>CT 上可确认病灶</span><b>205</b><p>CPTAC 人工勾画 118 人，TCGA 肾癌 AI 分割 87 人</p></div>
+      <div class="metric is-warm"><span>MMR 天然冲突</span><b>23 / 61</b><p>TCGA 中 IHC 与 MANTIS 不一致，用于测冲突模块</p></div>
+      <div class="metric is-warm"><span>KRAS 天然冲突</span><b>12 / 55</b><p>临床送检与测序不一致，含检测覆盖窄等假冲突</p></div>
+    </div>
+    <div class="evalgrid reveal">
+      <div class="head"><div><p class="eyebrow">Metrics</p><h3>两层指标 · 三组对照</h3></div><p>对照组：大模型单独作答、同样工具 + 固定工作流、完整 Agent。</p></div>
+      <div class="tech-grid" style="margin-top:0">
+        <div class="tech"><span class="tech-no">疾病层面</span><h3>诊断准不准</h3><ul><li><b>诊断准确率</b>：定位、良恶性、组织学、分级、TNM</li><li><b>分子指标</b>：MSI、KRAS / BRAF 预测 AUC</li><li><b>融合增益</b>：Agent 减最好的单个工具</li></ul></div>
+        <div class="tech"><span class="tech-no">Agent 层面</span><h3>过程调得对不对</h3><ul><li><b>必需工具成功率</b>：规则统计四类调用</li><li><b>鲁棒性</b>：删模态、注入冲突后是否稳定</li><li><b>校准与弃权</b>：不确定时是否转交医生</li></ul></div>
+        <div class="tech"><span class="tech-no">冲突模块</span><h3>冲突处理得好不好</h3><ul><li><b>冲突识别率</b>与<b>过度上报率</b></li><li><b>缺口识别率</b>：删除关键检查后是否补检</li><li><b>控费效果</b>：早停比例、是否漏「不可省略」项</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p>© 2026 腹部肿瘤诊断 Agent 团队　|　系统定位为医生的辅助决策工具，诊断与治疗以临床医生判断为准。</p>
+    <p>交互演示为剧本式模拟，病例、证据 ID、图谱节点 ID 与模型输出均为示意；RADAR、TITAN 等模型权重限非商用，本项目仅用于科研、比赛与课题演示。</p>
+  </div>
+</footer>
+
+<script>
+/* ---------- 团队信息：填写后显示在首屏 ---------- */
+const TEAM = { members: "", advisor: "", school: "" };
+document.getElementById("authors").innerHTML = TEAM.members ? TEAM.members + (TEAM.advisor ? `<em>指导老师：${TEAM.advisor}</em>` : "") : "";
+document.getElementById("affil").textContent = TEAM.school;
+
+const $ = s => document.querySelector(s);
+
+/* ---------- 导航、进度条、回到顶部 ---------- */
+(function(){
+  const nav = $(".topnav"), topBtn = $(".scroll-to-top"), progress = $(".progress");
+  const links = [...document.querySelectorAll(".topnav-links a")];
+  const targets = links.map(a => document.querySelector(a.getAttribute("href")));
+  function onScroll(){
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+    nav.classList.toggle("visible", y > 380); topBtn.classList.toggle("visible", y > 600);
+    let cur = -1; targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top < 120) cur = i; });
+    links.forEach((a, i) => a.classList.toggle("active", i === cur));
+  }
+  addEventListener("scroll", onScroll, {passive:true}); onScroll();
+  topBtn.onclick = () => scrollTo({top:0, behavior:"smooth"});
+})();
+
+/* ---------- 进入视野渐显、数字计数 ---------- */
+(function(){
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.06});
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  function countUp(el){
+    const raw = el.dataset.count, target = parseFloat(raw), dec = (raw.split(".")[1] || "").length, t0 = performance.now();
+    (function step(){ const p = Math.min(1, (performance.now() - t0) / 1200);
+      el.textContent = (target * (1 - Math.pow(1 - p, 3))).toFixed(dec);
+      if (p < 1) setTimeout(step, 16); })();
+  }
+  const cio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target); } }), {threshold:.5});
+  document.querySelectorAll("[data-count]").forEach(c => cio.observe(c));
+})();
+
+/* ---------- 架构图：箭头依次画出，虚线回流持续流动，光点沿主流程箭头移动 ---------- */
+(function(){
+  const svg = $(".arch-fig svg");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const draws = [];
+  svg.querySelectorAll("path[marker-end]").forEach(p => {
+    if (p.getAttribute("stroke-dasharray")) { p.classList.add("flowing"); return; }
+    if (reduce) return;
+    const len = p.getTotalLength();
+    p.style.strokeDasharray = len; p.style.strokeDashoffset = len; p.style.opacity = 0;
+    p.classList.add("draw"); draws.push(p);
+  });
+  const ROUTE = ["in","s1","l-in","l-c","c12","c23","c34","c4l","l-g","g-r"];
+  const runner = svg.querySelector(".runner");
+  let started = false;
+  function run(){
+    draws.forEach((p, i) => { p.style.transitionDelay = (i * 110) + "ms"; p.style.strokeDashoffset = 0; p.style.opacity = 1; });
+    if (reduce) return;
+    setTimeout(() => { draws.forEach(p => { p.style.strokeDasharray = ""; p.style.transitionDelay = ""; }); travel(0); }, draws.length * 110 + 1000);
+  }
+  function travel(i){
+    const id = ROUTE[i % ROUTE.length], p = svg.querySelector(`[data-r="${id}"]`);
+    if (!p) return travel(i + 1);
+    const L = p.getTotalLength(), dur = Math.max(500, L * 6), t0 = performance.now();
+    svg.querySelectorAll(".step.on").forEach(s => s.classList.remove("on"));
+    const tgt = p.dataset.to && svg.querySelector(`.step[data-s="${p.dataset.to}"]`);
+    runner.style.opacity = 1;
+    (function step(){
+      const u = Math.min(1, (performance.now() - t0) / dur), e = u < .5 ? 2*u*u : 1 - Math.pow(-2*u + 2, 2) / 2;
+      const q = p.getPointAtLength(L * e); runner.setAttribute("transform", `translate(${q.x},${q.y})`);
+      if (u < 1) return setTimeout(step, 16);
+      if (tgt) tgt.classList.add("on");
+      if ((i + 1) % ROUTE.length === 0) { runner.style.opacity = 0; setTimeout(() => travel(i + 1), 1600); }
+      else setTimeout(() => travel(i + 1), 420);
+    })();
+  }
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting && !started) { started = true; run(); o.disconnect(); } }), {threshold:.3}).observe(svg);
+})();
+
+/* ---------- 评测图表：单系列横向条形图 ---------- */
+(function(){
+  const DATA = [
+    {k:"肾", v:329, src:"TCGA-KIRC 237 · KIRP 23 · KICH 12 · CPTAC-CCRCC 57"},
+    {k:"肝", v:75,  src:"TCGA-LIHC 75"},
+    {k:"胰", v:75,  src:"CPTAC-PDA 75（66 人有人工病灶勾画）"},
+    {k:"胃", v:46,  src:"TCGA-STAD 46"},
+    {k:"结直肠", v:24, src:"TCGA-COAD 21 · READ 3"}
+  ];
+  const MAX = 350, TICKS = [0,100,200,300];
+  const bars = $("#bars"), tip = document.createElement("div"); tip.className = "tip"; bars.appendChild(tip);
+  DATA.forEach(d => {
+    const row = document.createElement("div"); row.className = "bar-row";
+    row.innerHTML = `<div class="cat">${d.k}</div><div class="track">${TICKS.map(t => `<i class="grid" style="left:${t/MAX*100}%"></i>`).join("")}<div class="bar" data-w="${d.v/MAX*100}"></div><span class="bar-val" style="left:0">${d.v}</span></div>`;
+    row.onmousemove = ev => { const r = bars.getBoundingClientRect();
+      tip.innerHTML = `<b>${d.k} · ${d.v} 人</b><br>${d.src}`; tip.style.opacity = 1;
+      tip.style.left = Math.min(ev.clientX - r.left + 14, r.width - 290) + "px"; tip.style.top = (ev.clientY - r.top + 12) + "px"; };
+    row.onmouseleave = () => tip.style.opacity = 0;
+    bars.appendChild(row);
+  });
+  $("#ticks").innerHTML = TICKS.map(t => `<span style="left:${t/MAX*100}%">${t}</span>`).join("");
+  $("#dtable").innerHTML = `<tr><th>器官</th><th>来源</th><th>人数</th></tr>` + DATA.map(d => `<tr><td>${d.k}</td><td>${d.src}</td><td>${d.v}</td></tr>`).join("") + `<tr><td><b>合计</b></td><td></td><td><b>549</b></td></tr>`;
+  new IntersectionObserver((es, o) => es.forEach(e => { if (!e.isIntersecting) return;
+    bars.querySelectorAll(".bar").forEach(b => { b.style.width = b.dataset.w + "%"; b.nextElementSibling.style.left = `calc(${b.dataset.w}% + 8px)`; }); o.disconnect(); }), {threshold:.3}).observe(bars);
+})();
+
+/* ============================================================
+ * 演示剧本
+ * ============================================================ */
+const S = id => ({t:"stage", id});
+const L = (who, title, body, o={}) => ({t:"log", who, title, body, ...o});
+const E = (id, node, txt, src, type, st) => ({t:"add", e:{id, node, txt, src, type, st}});
+const U = (id, p) => ({t:"upd", id, p});
+const ASK = (q, body, opts) => ({t:"ask", q, body, opts});
+const SIGN = () => [S("sign"), ASK("医生终审", "报告已通过 Stop 终检，等待医生审核签发。", [{label:"签发报告", steps:[L("doctor","医生","已审核并签发。",{tone:"ok"})]}]), {t:"report"}];
+const WHO = {
+  hook:["HOOK","#8a6a22"], main:["主 AGENT","#171916"], img:["影像 SUBAGENT","#28645a"], path:["病理 SUBAGENT","#28645a"],
+  emr:["病历 SUBAGENT","#28645a"], kb:["知识库 SUBAGENT","#28645a"], mol:["分子 SUBAGENT","#28645a"],
+  ledger:["证据账本","#5f635c"], judge:["裁决 AGENT","#a05d47"], rec:["检查推荐 AGENT","#8a7f4d"], doctor:["医生","#a05d47"]
+};
+
+const CASES = {
+/* ---------------- 病例 A ---------------- */
+colon: {
+  tab:"病例 A　结肠癌", tag:"真冲突可裁决 · 假冲突 · 证据缺口",
+  patient:"男，52 岁，便血 2 个月，肠镜见乙状结肠肿物。本次上传：腹部增强 CT、肠镜活检 H&E 切片、病理报告（含免疫组化）、外院与本院两次 CEA 检验单。",
+  focus:["免疫组化与病理 AI 对 MMR 的结论相反","同一指标 CEA 出现两个值","结直肠癌必检的 RAS / BRAF 缺失"],
+  steps:[
+    S("input"),
+    L("hook","输入检查：通过","脱敏 ✓　格式 ✓　CT 期相：门脉期增强 ✓　外院 CEA（2026-10-02）在时效内 ✓",{tone:"ok",tool:{name:"check_ct_phase",args:{file:"obs://case-a/ct/"},result:{phase:"portal_venous",contrast:true,radar_applicable:true}}}),
+    S("main"),
+    L("main","加载 Skill ① 分阶段诊疗 SOP","资料已覆盖 CT 与病理，进入<b>病理阶段</b>。派发影像、病理、病历、知识库 4 个 SubAgent，各自在独立上下文取证；主 Agent 只接收「证据摘要 + 证据 ID + 节点 ID」。"),
+    S("sub"),
+    L("img","影像 SubAgent","乙状结肠肠壁不规则增厚（p=0.91）；肠系膜淋巴结肿大（p=0.52）；肝内未见占位。",{tool:{name:"submit_ct_analysis → get_ct_result",args:{ct:"obs://case-a/ct/",models:["TotalSegmentator","RADAR"]},result:{findings:[{organ:"sigmoid_colon",finding:"irregular_wall_thickening",prob:0.91},{organ:"mesentery",finding:"lymph_node_enlarged",prob:0.52},{organ:"liver",finding:"mass",prob:0.04}],model_version:"RADAR-v1"}}}),
+    S("post"),
+    L("hook","PostToolUse 证据规范","字段完整 ✓　节点链接 ✓<br>「淋巴结肿大」阳性概率 0.52，落在 0.4–0.6 → 记为<b>不确定</b>",{tone:"warn"}),
+    S("ledger"),
+    E("E-01","DOID:234","乙状结肠肠壁不规则增厚，倾向恶性（p=0.91）","RADAR · CT","工具","已入账"),
+    E("E-02","SIGN:LN","肠系膜淋巴结肿大（p=0.52）","RADAR · CT","工具","不确定"),
+    S("sub"),
+    L("path","病理 SubAgent","癌概率 0.97，亚型：中分化腺癌。",{tool:{name:"submit_wsi_analysis → get_wsi_result",args:{wsi:"obs://case-a/wsi/biopsy-01.svs"},result:{pipeline:"TRIDENT → TITAN + KEEP",cancer_prob:0.97,subtype:"adenocarcinoma, moderately differentiated",node_id:null}}}),
+    S("post"),
+    L("hook","PostToolUse：拦截","亚型结论<b>缺少图谱节点 ID</b> → 退回病理 SubAgent 补证",{tone:"bad"}),
+    S("sub"),
+    L("path","病理 SubAgent（补证）","实体链接到「结肠腺癌」节点。",{tool:{name:"link_entity",args:{text:"adenocarcinoma, moderately differentiated",organ:"colon"},result:{node_id:"DOID:234",name:"colon adenocarcinoma",score:0.94}}}),
+    L("path","病理 SubAgent","MSI 预测：MSS（p=0.81）。",{tool:{name:"predict_msi",args:{wsi:"obs://case-a/wsi/biopsy-01.svs"},result:{prediction:"MSS",prob:0.81,model_scope:"surgical_resection",input_type:"endoscopic_biopsy"}}}),
+    S("post"),
+    L("hook","PostToolUse 证据规范","亚型节点 ✓<br>工具说明卡：MSI 模型适用范围是<b>手术切除标本</b>，本例为肠镜活检 → 标 <b>OOD</b>",{tone:"warn"}),
+    S("ledger"),
+    E("E-03","DOID:234","腺癌，中分化（癌概率 0.97）","TITAN + KEEP · WSI","工具","已入账"),
+    E("E-04","BIO:MMR","AI 预测 MSS（p=0.81）","MSI 模型 · WSI","工具","OOD"),
+    S("sub"),
+    L("emr","病历 SubAgent","从病理报告和两张检验单中抽取免疫组化与 CEA。",{tool:{name:"extract_document",args:{files:["病理报告.pdf","CEA-外院.jpg","CEA-本院.pdf"]},result:{ihc:{MLH1:"loss",PMS2:"loss",MSH2:"intact",MSH6:"intact",CK20:"+",CK7:"-",CDX2:"+"},labs:[{item:"CEA",value:"8.6 ng/mL",date:"2026-10-02",site:"外院"},{item:"CEA",value:"12.1 ng/mL",date:"2026-11-28",site:"本院"}]}}}),
+    S("ledger"),
+    E("E-05","BIO:MMR","IHC：MLH1、PMS2 表达缺失 → dMMR","病理报告 · IHC","工具","已入账"),
+    E("E-06","IHC:CK20","CK20+ / CK7− / CDX2+，支持结直肠来源","病理报告 · IHC","工具","已入账"),
+    E("E-07","LAB:CEA","CEA 8.6 ng/mL（外院，10-02）","检验单 · OCR","检验","已入账"),
+    E("E-08","LAB:CEA","CEA 12.1 ng/mL（本院，11-28）","检验单 · OCR","检验","已入账"),
+    S("sub"),
+    L("kb","知识库 SubAgent","查询结直肠癌必检项，并检索指南段落作为引用。",{tool:{name:"expand_differential + 指南检索",args:{node:"DOID:234"},result:{required_tests:["MMR/MSI","KRAS/NRAS","BRAF"],guideline:"CSCO 结直肠癌诊疗指南（版本示意）"}}}),
+    E("E-09","DOID:234","结直肠癌必检：MMR/MSI、RAS、BRAF","CSCO 指南 · 知识库","指南","已入账"),
+    S("conflict"),
+    L("ledger","① 冲突检测","<ul><li>患者层：<code>LAB:CEA</code> 有两个值（E-07 / E-08）</li><li>跨模态：<code>BIO:MMR</code> 结论相反（E-04 MSS vs E-05 dMMR）</li><li>RAS / BRAF 无证据 → <b>证据缺口，不算冲突</b>，转检查推荐</li></ul>",{tone:"warn"}),
+    L("main","② 分型（LLM）","E-07 / E-08：检测时间不同 → <b>假冲突</b><br>E-04 / E-05：方法可靠性不同 → <b>真冲突</b>"),
+    L("ledger","假冲突 → 对齐","两条并存，当前评估取最新值 E-08；写入裁决记录 R-01。",{tone:"ok"}),
+    U("E-07",{st:"并存"}),
+    E("R-01","LAB:CEA","两次 CEA 时间不同，并存，取新值","冲突分型","裁决","已消解"),
+    L("judge","③ 裁决 Agent（独立上下文，只看 E-04 与 E-05）","裁决层级：正式检测（IHC）› 适用范围内的 AI › <u>越出范围的 AI</u> › LLM 推断<br>→ <b>采信 E-05（dMMR）</b>，不采信 E-04（MSS，OOD）",{tone:"ok",tool:{name:"record_adjudication",args:{conflict:["E-04","E-05"],rule:"patient_level_hierarchy"},result:{adopted:"E-05",rejected:"E-04",reason:"IHC 为正式检测；AI 模型越出适用范围",id:"R-02"}}}),
+    U("E-05",{st:"采信"}), U("E-04",{st:"未采信"}),
+    L("ledger","④ 写裁决记录 R-02",`<div class="tri"><div><b>冲突点</b>IHC = dMMR，病理 AI = MSS</div><div><b>可能原因</b>AI 模型越出适用范围（活检 vs 切除标本）</div><div><b>取舍与下一步</b>采信 IHC；dMMR 提示 Lynch 综合征可能，建议胚系检测</div></div>`),
+    E("R-02","BIO:MMR","采信 IHC（dMMR），不采信 AI（OOD）","裁决 Agent","裁决","已入账"),
+    E("E-10","DOID:3883","Lynch 综合征可能，建议胚系检测","由 dMMR 推断","LLM 推断","待确认"),
+    S("gate"),
+    L("main","阶段门控","病理已确诊腺癌；结直肠癌必检的 RAS / BRAF <b>缺失</b> → 交检查推荐 Agent。"),
+    L("rec","检查推荐 Agent（Skill ④ 七字段）",`<table class="mini">
+      <tr><td>推荐检查</td><td>KRAS / NRAS / BRAF 突变检测</td></tr>
+      <tr><td>推荐理由</td><td>结直肠癌必检项缺失（E-09）</td></tr>
+      <tr><td>预期获益</td><td>决定抗 EGFR 靶向药是否适用</td></tr>
+      <tr><td>检查方式</td><td>使用现有活检组织，小 panel 即可</td></tr>
+      <tr><td>成本预估</td><td>费用区间见费用表（示意）</td></tr>
+      <tr><td>优先级</td><td><b>必须（不可省略）</b></td></tr>
+      <tr><td>不做的风险</td><td>可能误用或错过靶向治疗</td></tr></table>`),
+    ASK("是否送检 RAS / BRAF？","医生可以选择做或跳过；跳过会被记录为偏离。",[
+      {label:"送检（模拟结果回报）", set:{ras:true}, steps:[
+        L("doctor","医生","同意送检，结果回报后上传基因检测报告。"),
+        S("input"), L("hook","输入检查：通过","新上传：基因检测报告 ✓",{tone:"ok"}),
+        S("sub"), L("mol","分子 SubAgent","KRAS / NRAS / BRAF 均为野生型。",{tool:{name:"annotate_variants",args:{report:"obs://case-a/ngs.pdf"},result:{KRAS:"wild_type",NRAS:"wild_type",BRAF:"wild_type (V600E negative)",source:"CIViC"}}}),
+        S("ledger"), E("E-11","GENE:RAS","KRAS / NRAS / BRAF 均为野生型","基因检测报告","工具","已入账"),
+        S("gate"), L("main","阶段门控：增量重评","必检项齐全。<b>结论变化点</b>：分子分型补全为「dMMR + RAS/BRAF 野生型」。",{tone:"ok"})]},
+      {label:"暂不送检（记录偏离）", set:{ras:false}, steps:[
+        L("doctor","医生","患者暂不送检。"),
+        E("D-01","GENE:RAS","医生选择暂不检测 RAS / BRAF","医生决定","医生","偏离"),
+        L("main","记录偏离","分子结论置信度下调；报告中把 RAS / BRAF 标为<b>「不可省略」</b>。",{tone:"warn"})]}
+    ]),
+    S("draft"),
+    L("main","起草报告（Skill ⑦ 报告规范）","每条结论引用证据 ID + 节点 ID，附「冲突说明」区块。"),
+    S("stop"),
+    L("hook","Stop 终检：不通过","结论「区域淋巴结转移（cN1）」<b>没有可用证据</b>（E-02 为不确定）→ 退回主 Agent",{tone:"bad",tool:{name:"final_check",args:{report:"draft-v1"},result:{passed:false,issues:[{claim:"区域淋巴结转移 cN1",reason:"仅有不确定证据 E-02"}]}}}),
+    S("draft"),
+    L("main","修改报告","改为「肠系膜淋巴结性质待定（E-02，不确定）」。"),
+    S("stop"),
+    L("hook","Stop 终检：通过","每条结论均有证据 ID 或已标 LLM 推断 ✓　冲突已裁决 ✓　必检项已处理 ✓",{tone:"ok"}),
+    ...SIGN()
+  ],
+  report: c => ({
+    title:"结构化诊疗报告 · 病例 A",
+    sec:[
+      ["患者概览", `男，52 岁，便血 2 个月。已完成：腹部增强 CT、肠镜活检、免疫组化、CEA ×2${c.ras?"、RAS / BRAF 检测":""}。`],
+      ["影像学发现", `乙状结肠肠壁不规则增厚，<b>倾向</b>恶性<cite>E-01 · DOID:234</cite><br>肠系膜淋巴结肿大，性质<b>待定</b><cite>E-02 · 不确定</cite>`],
+      ["病理学发现", `病理<b>确诊</b>：腺癌，中分化<cite>E-03 · DOID:234</cite><br>CK20+ / CK7− / CDX2+，支持结直肠来源<cite>E-06</cite>`],
+      ["分子检测结果", `<div class="cols3"><div><h5>已知</h5>dMMR<cite>E-05</cite>${c.ras?`<br>KRAS / NRAS / BRAF 野生型<cite>E-11</cite>`:""}</div><div><h5>预测（仅参考）</h5>MSS<cite>E-04 · OOD · 未采信</cite></div><div><h5>建议补检</h5>${c.ras?"":`RAS / BRAF <b>（不可省略）</b><cite>D-01</cite><br>`}胚系检测（Lynch）<cite>E-10 · LLM 推断</cite></div></div>`],
+      ["综合诊断意见", "乙状结肠腺癌（病理确诊），dMMR；区域淋巴结性质待定，分期待进一步评估。"],
+      ["证据冲突说明", `<ol><li><b>MMR</b>：IHC = dMMR vs 病理 AI = MSS（越界）→ 采信 IHC<cite>R-02</cite>；提示 Lynch 综合征可能，建议胚系检测；<b>需医生确认</b>。</li><li><b>CEA</b>：两次检测时间不同，属假冲突；两值并存，按最新值 12.1 ng/mL 评估<cite>R-01</cite>。</li></ol>`, "conf"],
+      ["后续建议", `<ul>${c.ras?"":"<li>RAS / BRAF 检测为必检项，跳过可能影响靶向治疗选择</li>"}<li>胚系检测排查 Lynch 综合征</li><li>治疗方案建议提交 MDT 讨论</li></ul>`],
+      ["免责声明", "本报告为辅助决策参考，诊断与治疗以临床医生判断为准。"]
+    ]})
+},
+
+/* ---------------- 病例 B ---------------- */
+liver: {
+  tab:"病例 B　肝占位", tag:"输入拦截 · 层级校验 · 早停控费",
+  patient:"男，61 岁，慢性乙肝病史 20 年，体检超声发现肝占位。本次上传：腹部 CT、AFP 检验单、既往病历。",
+  focus:["首次上传的是平扫 CT","病历写「肝癌」，影像链接到「肝细胞癌」","证据已充分时不再推荐穿刺"],
+  steps:[
+    S("input"),
+    L("hook","输入检查：不通过","CT 期相为<b>平扫</b>，RADAR 只适用增强 CT → 不进入取证，提示补传。",{tone:"bad",tool:{name:"check_ct_phase",args:{file:"obs://case-b/ct/"},result:{phase:"non_contrast",contrast:false,radar_applicable:false}}}),
+    ASK("需要补传多期增强 CT","输入检查未通过，流程停在入口。",[{label:"补传多期增强 CT", steps:[
+      L("doctor","医生","已补传动脉期、门脉期、延迟期。"),
+      L("hook","输入检查：通过","期相 ✓　脱敏 ✓　格式 ✓",{tone:"ok"})]}]),
+    S("main"),
+    L("main","加载 Skill ① 分阶段诊疗 SOP","目前只有 CT、检验和病历，处于<b>CT 影像筛查阶段</b>。派发影像、病历、知识库 SubAgent；没有病理资料，不派病理 SubAgent。"),
+    S("sub"),
+    L("img","影像 SubAgent","肝右叶 S7 段 4.2 cm 占位：动脉期非环形高强化（p=0.93），门脉期廓清（p=0.88）；肝硬化背景（p=0.90）。",{tool:{name:"submit_ct_analysis → get_ct_result",args:{ct:"obs://case-b/ct-enhanced/",models:["TotalSegmentator","RADAR"]},result:{findings:[{organ:"liver_S7",finding:"nonrim_arterial_hyperenhancement",size_cm:4.2,prob:0.93},{organ:"liver_S7",finding:"portal_venous_washout",prob:0.88},{organ:"liver",finding:"cirrhosis",prob:0.90}]}}}),
+    S("post"),
+    L("hook","PostToolUse 证据规范","字段完整 ✓　节点链接 ✓　概率均不在 0.4–0.6 区间 ✓",{tone:"ok"}),
+    S("ledger"),
+    E("E-01","SIGN:APHE","肝 S7 4.2 cm 占位，动脉期非环形高强化（p=0.93）","RADAR · CT","工具","已入账"),
+    E("E-02","SIGN:WASHOUT","门脉期廓清（p=0.88）","RADAR · CT","工具","已入账"),
+    E("E-03","DOID:5082","肝硬化背景（p=0.90）","RADAR · CT","工具","已入账"),
+    S("sub"),
+    L("emr","病历 SubAgent","AFP 860 ng/mL；慢性乙肝 20 年；既往诊断记录写「肝癌待排」。",{tool:{name:"extract_document",args:{files:["AFP.pdf","病历.pdf"]},result:{labs:[{item:"AFP",value:"860 ng/mL",flag:"high"}],history:["慢性乙型肝炎 20 年"],prior_dx:"肝癌待排"}}}),
+    E("E-04","LAB:AFP","AFP 860 ng/mL（明显升高）","检验单 · OCR","检验","已入账"),
+    E("E-05","DOID:3571","既往病历：肝癌待排","病历 · 抽取","工具","已入账"),
+    S("sub"),
+    L("kb","知识库 SubAgent（Agentic RAG）","① 定位入口 → ② 扩展鉴别 → ③ 找鉴别点：强化方式与 AFP 都指向肝细胞癌而非肝内胆管癌。",{tool:{name:"link_entity → expand_differential → find_discriminators",args:{text:"肝 占位 动脉期非环形高强化 门脉期廓清"},result:{candidates:[{node:"DOID:684",name:"肝细胞癌",score:0.91},{node:"DOID:4928",name:"肝内胆管癌",score:0.22}],discriminators:[{feature:"动脉期强化",HCC:"非环形",ICC:"环形",observed:"非环形"},{feature:"AFP",HCC:"常升高",ICC:"—",observed:"860 ng/mL"}],li_rads:"LR-5"}}}),
+    E("E-06","DOID:684","LI-RADS LR-5（≥ 2 cm + 非环形高强化 + 廓清）","LI-RADS v2018 · 知识库","指南","已入账"),
+    S("conflict"),
+    L("ledger","① 冲突检测","跨模态：病历节点「肝癌」（E-05）≠ 影像节点「肝细胞癌」（E-06）",{tone:"warn"}),
+    L("main","② 分型：图谱层级校验","肝细胞癌 <code>is_a</code> 肝癌，上位路径可达 → 父子疾病<b>不算冲突</b>，采用更具体的子类。",{tone:"ok",tool:{name:"check_hierarchy",args:{a:"DOID:3571",b:"DOID:684"},result:{reachable:true,path:"肝细胞癌 → 肝癌"}}}),
+    U("E-05",{st:"已消解"}),
+    S("gate"),
+    L("main","阶段门控：早停","CT 特征典型（E-01 / E-02 / E-06）+ 肝硬化背景（E-03）+ AFP 升高（E-04），三者一致 → <b>已达决策充分性阈值</b>。<br>不推荐肝穿刺活检和分子检测。",{tone:"ok"}),
+    S("draft"),
+    L("main","起草报告（Skill ⑦ 报告规范）","注明「已达决策充分性阈值」，鉴别诊断写明排除理由。"),
+    S("stop"),
+    L("hook","Stop 终检：通过","每条结论均有证据 ID ✓　无未处理冲突 ✓",{tone:"ok"}),
+    ...SIGN()
+  ],
+  report: () => ({
+    title:"结构化诊疗报告 · 病例 B",
+    sec:[
+      ["患者概览","男，61 岁，慢性乙肝 20 年。已完成：多期增强 CT、AFP。"],
+      ["影像学发现",`肝右叶 S7 段 4.2 cm 占位，动脉期非环形高强化、门脉期廓清<cite>E-01</cite><cite>E-02</cite>；肝硬化背景<cite>E-03 · DOID:5082</cite>`],
+      ["综合诊断意见",`<b>倾向</b>肝细胞癌（临床诊断，LI-RADS LR-5）<cite>E-06 · DOID:684</cite>；AFP 860 ng/mL 佐证<cite>E-04</cite>`],
+      ["鉴别诊断","肝内胆管癌：典型表现为环形强化，本例为非环形强化，且 AFP 明显升高，暂不支持。"],
+      ["证据冲突说明",`病历「肝癌」与影像「肝细胞癌」为图谱父子节点，层级可达，<b>不算冲突</b>，采用更具体的子类。`, "conf"],
+      ["检查与控费","已达决策充分性阈值：<b>未推荐</b>肝穿刺活检与分子检测。分期与治疗方案由医生结合临床评估。"],
+      ["免责声明","本报告为辅助决策参考，诊断与治疗以临床医生判断为准。"]
+    ]})
+},
+
+/* ---------------- 病例 C ---------------- */
+pancreas: {
+  tab:"病例 C　胰腺占位", tag:"真冲突无法裁决 → 上报医生",
+  patient:"女，66 岁，上腹痛伴消瘦 3 个月。本次上传：腹部增强 CT、CA19-9 检验单、EUS-FNA 活检切片与病理报告。",
+  focus:["CT 倾向胰腺癌，活检却未见癌","冲突双方都不足以压倒对方","结论直接决定是否手术"],
+  steps:[
+    S("input"),
+    L("hook","输入检查：通过","脱敏 ✓　格式 ✓　CT 期相：胰腺期 + 门脉期增强 ✓",{tone:"ok"}),
+    S("main"),
+    L("main","加载 Skill ① 分阶段诊疗 SOP","资料覆盖 CT 与病理，进入<b>病理阶段</b>，派发影像、病理、病历、知识库 SubAgent。"),
+    S("sub"),
+    L("img","影像 SubAgent","胰体尾 3.1 cm 低密度占位（p=0.86），远端胰管扩张（p=0.84）。",{tool:{name:"submit_ct_analysis → get_ct_result",args:{ct:"obs://case-c/ct/"},result:{findings:[{organ:"pancreas_body_tail",finding:"hypodense_mass",size_cm:3.1,prob:0.86},{organ:"pancreatic_duct",finding:"upstream_dilation",prob:0.84}]}}}),
+    S("post"),
+    L("hook","PostToolUse 证据规范","字段完整 ✓　节点链接 ✓",{tone:"ok"}),
+    S("ledger"),
+    E("E-01","DOID:3498","胰体尾 3.1 cm 低密度占位，倾向导管腺癌（p=0.86）","RADAR · CT","工具","已入账"),
+    E("E-02","SIGN:DUCT","远端胰管扩张（p=0.84）","RADAR · CT","工具","已入账"),
+    S("sub"),
+    L("path","病理 SubAgent","癌概率 0.08：纤维组织增生伴慢性炎，未见肿瘤细胞；送检组织量少。",{tool:{name:"submit_wsi_analysis → get_wsi_result",args:{wsi:"obs://case-c/wsi/eus-fna-01.svs"},result:{cancer_prob:0.08,finding:"fibrosis with chronic inflammation",tumor_cells:"not found",tissue_amount:"scant",node_id:"DOID:4989"}}}),
+    S("post"),
+    L("hook","PostToolUse 证据规范","字段完整 ✓　节点链接 ✓　原文引用「送检组织少量」已记录",{tone:"ok"}),
+    S("ledger"),
+    E("E-03","DOID:4989","活检：纤维化伴慢性炎，未见癌（组织量少）","TITAN · WSI","工具","已入账"),
+    S("sub"),
+    L("emr","病历 SubAgent","CA19-9 286 U/mL；病理报告原文：「送检组织少，未见明确癌」。",{tool:{name:"extract_document",args:{files:["CA19-9.pdf","病理报告.pdf"]},result:{labs:[{item:"CA19-9",value:"286 U/mL",flag:"high"}],pathology_text:"送检组织少，未见明确癌"}}}),
+    E("E-04","LAB:CA199","CA19-9 286 U/mL（升高）","检验单 · OCR","检验","已入账"),
+    S("sub"),
+    L("kb","知识库 SubAgent","沿「鉴别」边取出候选疾病，并找鉴别点。",{tool:{name:"expand_differential → find_discriminators",args:{node:"DOID:3498"},result:{differential:["胰腺导管腺癌","肿块型慢性胰腺炎","自身免疫性胰腺炎"],discriminators:[{item:"血清 IgG4",note:"自身免疫性胰腺炎常升高"},{item:"多点取材组织学",note:"定性的关键证据"}]}}}),
+    S("conflict"),
+    L("ledger","① 冲突检测","跨模态：组织学不一致 —— E-01 倾向导管腺癌，E-03 未见癌",{tone:"warn"}),
+    L("main","② 分型（LLM）","可能是取样部位不同（穿刺未命中病灶），但<b>无法确认</b> → 不能按假冲突处理，按<b>真冲突</b>进入裁决。"),
+    L("judge","③ 裁决 Agent（独立上下文，只看 E-01 / E-03 / E-04）","层级上病理检测 › CT AI，但 E-03 受取材量限制：「未见癌」不等于「排除癌」；E-04 CA19-9 升高支持 E-01。<br>→ 双方都不足以压倒对方，<b>不能裁决</b>。",{tone:"warn"}),
+    L("judge","⑤ 上报医生（流程中断）",`结论直接决定「手术评估」还是「随访」，属于<b>不能裁决且影响治疗</b>，按 Skill ⑥ 上报。<div class="tri"><div><b>条件化建议</b>若为导管腺癌 → 可切除性评估、MDT；若为肿块型胰腺炎 → 随访复查</div><div><b>破局检查</b>① 重复 EUS-FNB 多点取材（首选）② 血清 IgG4</div><div><b>需要医生决定</b>选择后写回账本</div></div>`,{tone:"bad"}),
+    E("R-01","DOID:3498","组织学冲突无法裁决，已上报医生","裁决 Agent","裁决","待定"),
+    ASK("冲突无法自动裁决，请医生决定下一步","",[
+      {label:"重复 EUS-FNB 多点取材（模拟回报）", set:{rebiopsy:true}, steps:[
+        L("doctor","医生","选择重复穿刺，多点取材。"),
+        S("input"), L("hook","输入检查：通过","新上传：EUS-FNB 切片 ×3 ✓",{tone:"ok"}),
+        S("sub"), L("path","病理 SubAgent","3 处取材中 2 处见导管腺癌，中分化。",{tool:{name:"submit_wsi_analysis → get_wsi_result",args:{wsi:["fnb-01","fnb-02","fnb-03"]},result:{cancer_prob:0.95,subtype:"pancreatic ductal adenocarcinoma, moderately differentiated",positive_cores:"2/3",node_id:"DOID:3498"}}}),
+        S("ledger"), E("E-05","DOID:3498","EUS-FNB：导管腺癌，中分化（2/3 处阳性）","TITAN + KEEP · WSI","工具","采信"),
+        S("conflict"), L("judge","重新裁决","E-05 与 E-01 一致，冲突消解：E-03 解释为首次穿刺未命中病灶（取样部位不同）。",{tone:"ok"}),
+        U("E-03",{st:"未采信"}), U("R-01",{st:"已消解"}),
+        S("gate"), L("main","阶段门控：增量重评","病理确诊导管腺癌。<b>结论变化点</b>：「性质待定」→「病理确诊」；下一步建议可切除性评估与 MDT。",{tone:"ok"})]},
+      {label:"提交 MDT 讨论", set:{rebiopsy:false}, steps:[
+        L("doctor","医生","暂不重复穿刺，提交 MDT 讨论。"),
+        E("D-01","DOID:3498","医生决定提交 MDT，诊断暂定","医生决定","医生","待定"),
+        S("gate"), L("main","阶段门控","诊断仍待定；报告标注「需 MDT 决定」，保留两种条件化建议。",{tone:"warn"})]}
+    ]),
+    S("draft"),
+    L("main","起草报告（Skill ⑦ 报告规范）","冲突说明区块写明冲突点、裁决过程与医生决定。"),
+    S("stop"),
+    L("hook","Stop 终检：通过","每条结论有证据 ID ✓　冲突已有结论或已上报 ✓",{tone:"ok"}),
+    ...SIGN()
+  ],
+  report: c => ({
+    title:"结构化诊疗报告 · 病例 C",
+    sec:[
+      ["患者概览",`女，66 岁，上腹痛伴消瘦 3 个月。已完成：增强 CT、CA19-9、EUS-FNA${c.rebiopsy?"、EUS-FNB 多点取材":""}。`],
+      ["影像学发现",`胰体尾 3.1 cm 低密度占位，<b>倾向</b>导管腺癌<cite>E-01 · DOID:3498</cite>；远端胰管扩张<cite>E-02</cite>`],
+      ["病理学发现", c.rebiopsy
+        ? `病理<b>确诊</b>：导管腺癌，中分化（2/3 处阳性）<cite>E-05 · DOID:3498</cite><br>首次 EUS-FNA 未见癌，判定为取材未命中<cite>E-03 · 未采信</cite>`
+        : `EUS-FNA：纤维化伴慢性炎，未见癌（组织量少）<cite>E-03</cite>`],
+      ["综合诊断意见", c.rebiopsy
+        ? "胰体尾导管腺癌（病理确诊）。建议可切除性评估并提交 MDT。"
+        : "<b>诊断待定</b>：导管腺癌与肿块型胰腺炎待鉴别，需 MDT 决定。"],
+      ["证据冲突说明", c.rebiopsy
+        ? `CT 倾向导管腺癌 vs 首次活检未见癌 → 裁决 Agent 无法裁决，<b>已上报医生</b><cite>R-01</cite>；医生选择重复多点取材，新证据与 CT 一致，冲突消解（取样部位不同）。`
+        : `CT 倾向导管腺癌 vs 活检未见癌（组织量少）→ 无法裁决，<b>已上报医生</b><cite>R-01</cite>；医生提交 MDT<cite>D-01</cite>。<br>条件化建议：若为导管腺癌 → 可切除性评估；若为肿块型胰腺炎 → 随访复查。破局检查：重复 EUS-FNB、血清 IgG4。`, "conf"],
+      ["免责声明","本报告为辅助决策参考，诊断与治疗以临床医生判断为准。"]
+    ]})
+}
+};
+
+/* ============================ 演示引擎 ============================ */
+const RAIL = [["input","输入检查"],["main","主 Agent"],["sub","模态取证"],["post","PostToolUse"],["ledger","证据账本"],["conflict","冲突处理"],["gate","阶段门控"],["draft","起草报告"],["stop","Stop 终检"],["sign","医生签发"]];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const STC = {"已入账":"s-in","并存":"s-in","不确定":"s-warn","待确认":"s-warn","待定":"s-warn","OOD":"s-bad","偏离":"s-bad","采信":"s-ok","已消解":"s-ok","未采信":"s-off"};
+const TYC = {"LLM 推断":"ty-llm","裁决":"ty-adj","医生":"ty-doc","指南":"ty-gl"};
+let cur = "colon", runId = 0, ledger = [], ctx = {}, nSteps = 0, visited = new Set(), railOn = null, railWarn = false;
+const spd = () => parseFloat($("#speed").value);
+
+function railFor(s){
+  if (s.t === "stage") return s.id;
+  const t = s.title || "";
+  if (/^[①②③④⑤]|^假冲突|^重新裁决/.test(t)) return "conflict";
+  if (["img","path","emr","kb","mol"].includes(s.who)) return "sub";
+  if (s.who === "rec") return "gate";
+  if (s.who === "hook") return /^输入/.test(t) ? "input" : /^Stop/.test(t) ? "stop" : "post";
+  if (s.who === "main") return /阶段门控|记录偏离/.test(t) ? "gate" : /报告/.test(t) ? "draft" : /SOP/.test(t) ? "main" : null;
+  return null;
+}
+function setRail(id, warn){
+  if (id) { if (railOn) visited.add(railOn); railOn = id; railWarn = !!warn; }
+  $("#rail").innerHTML = RAIL.map(([k, n]) => `<div class="rs ${k===railOn?"on":""} ${k===railOn&&railWarn?"warn":""} ${visited.has(k)&&k!==railOn?"done":""}"><i></i>${n}</div>`).join("");
+}
+function renderTabs(){
+  const box = $("#tabs");
+  box.querySelectorAll(".tab").forEach(t => t.remove());
+  Object.entries(CASES).forEach(([k, c]) => {
+    const b = document.createElement("button"); b.className = "tab" + (k === cur ? " is-active" : ""); b.dataset.k = k;
+    b.innerHTML = `${c.tab}<small>${c.tag}</small>`; b.onclick = () => { if (k !== cur) { cur = k; reset(); } };
+    box.insertBefore(b, box.querySelector(".tab-ink"));
+  });
+  moveInk();
+  const c = CASES[cur];
+  $("#patient").innerHTML = `<b>示意病例：</b>${c.patient}<div class="focus">${c.focus.map(f => `<span>${f}</span>`).join("")}</div>`;
+}
+function moveInk(){
+  const t = $("#tabs .tab.is-active"), ink = $(".tab-ink"); if (!t) return;
+  ink.style.width = t.offsetWidth + "px"; ink.style.transform = `translateX(${t.offsetLeft}px)`;
+}
+addEventListener("resize", moveInk);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveInk);
+
+function reset(){
+  runId++; ledger = []; ctx = {}; nSteps = 0; visited = new Set(); railOn = null;
+  renderTabs(); setRail(null);
+  $("#log").innerHTML = `<div class="idle">点击「开始演示」</div>`;
+  $("#ledger").innerHTML = `<div class="idle">证据入账后显示在这里</div>`;
+  $("#report").innerHTML = ""; $("#clock").textContent = "0 步"; $("#lcount").textContent = "0 条";
+  $("#play").lastChild.textContent = "开始演示";
+}
+function wait(ms, my){ return new Promise((res, rej) => setTimeout(() => my === runId ? res() : rej("stop"), ms / spd())); }
+function push(html){ const box = $("#log"), d = document.createElement("div"); d.innerHTML = html; const el = d.firstElementChild; box.appendChild(el); box.scrollTop = box.scrollHeight; return el; }
+function renderLedger(flashId){
+  $("#lcount").textContent = ledger.length + " 条";
+  $("#ledger").innerHTML = `<table class="led"><tr><th>ID</th><th>节点</th><th>证据内容</th><th>类型</th><th>状态</th></tr>${
+    ledger.map(e => `<tr class="${e.id===flashId?"flash":""}" id="row-${e.id}"><td class="id">${e.id}</td><td class="nd">${e.node}</td><td>${esc(e.txt)}<div class="src">${esc(e.src)}</div></td><td class="${TYC[e.type]||""}">${e.type}</td><td><span class="bd ${STC[e.st]||"s-in"}">${e.st}</span></td></tr>`).join("")}</table>`;
+  const row = document.getElementById("row-" + flashId);
+  if (row) { const b = $("#ledger"); b.scrollTop = row.offsetTop - b.clientHeight / 2; }
+}
+async function exec(s, my){
+  switch (s.t) {
+    case "stage": setRail(s.id); await wait(300, my); break;
+    case "log": {
+      const [label, color] = WHO[s.who];
+      const body = typeof s.body === "function" ? s.body(ctx) : s.body;
+      const tool = s.tool ? `<details><summary>${esc(s.tool.name)} · 展开参数与返回</summary><pre>参数 ${esc(JSON.stringify(s.tool.args,null,2))}</pre><pre>返回 ${esc(JSON.stringify(s.tool.result,null,2))}</pre></details>` : "";
+      push(`<div class="ev ${s.tone||""}"><div class="evh"><span class="who" style="--c:${color}">${label}</span><b>${s.title}</b></div><div class="evb">${body}</div>${tool}</div>`);
+      $("#clock").textContent = (++nSteps) + " 步";
+      const r = railFor(s); if (r) setRail(r, s.tone === "bad");
+      await wait(s.tone === "bad" ? 1500 : 1100, my); break;
+    }
+    case "add": ledger.push({...s.e}); renderLedger(s.e.id); await wait(450, my); break;
+    case "upd": { const e = ledger.find(x => x.id === s.id); Object.assign(e, s.p); renderLedger(s.id); await wait(450, my); break; }
+    case "ask": {
+      const el = push(`<div class="ask"><b>⏸ ${s.q}</b>${s.body ? `<div>${s.body}</div>` : ""}<div class="opts">${s.opts.map((o, i) => `<button class="btn btn--sm ${i ? "btn--ghost" : ""}" data-i="${i}">${o.label}</button>`).join("")}</div></div>`);
+      const opt = await new Promise(res => el.querySelectorAll("button").forEach(b => b.onclick = () => res(s.opts[b.dataset.i])));
+      if (my !== runId) throw "stop";
+      el.querySelector(".opts").outerHTML = `<div class="chosen">✓ 医生选择：${opt.label}</div>`;
+      Object.assign(ctx, opt.set || {});
+      for (const x of (opt.steps || [])) await exec(x, my);
+      break;
+    }
+    case "report": {
+      const r = CASES[cur].report(ctx);
+      visited.add(railOn); railOn = null; setRail(null);
+      $("#report").innerHTML = `<div class="report"><div class="rh"><h4>${r.title}</h4><span>每条结论引用证据 ID · 节点 ID</span><span class="stamp">医生已签发</span></div>${
+        r.sec.map(([h, b, cls]) => `<div class="rsec ${cls === "conf" ? "conf" : ""}"><b>${h}</b><div>${b}</div></div>`).join("")}</div>`;
+      $("#report").scrollIntoView({behavior:"smooth", block:"start"});
+      break;
+    }
+  }
+}
+async function play(){
+  reset(); const my = runId;
+  $("#play").lastChild.textContent = "重新播放";
+  $("#log").innerHTML = ""; $("#ledger").innerHTML = "";
+  try { for (const s of CASES[cur].steps) await exec(s, my); } catch (e) { if (e !== "stop") console.error(e); }
+}
+$("#play").onclick = play;
+reset();
+</script>
+</body>
+</html>
