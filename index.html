@@ -136,7 +136,7 @@ code{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;fo
 .fig figcaption{margin-top:.9rem;color:var(--muted);font-size:.88rem;text-align:center}
 .fig figcaption b{color:var(--ink)}
 .lg{display:inline-block;width:22px;height:0;margin:0 .4rem 0 .2rem;vertical-align:middle;border-top:2px solid var(--accent)}
-.lg.w{border-color:var(--warm)}.lg.d{border-top:2px dashed var(--faint)}
+.lg.w{border-color:var(--warm)}.lg.k{border-color:var(--olive)}.lg.d{border-top:2px dashed var(--faint)}
 .lg.h{width:10px;height:12px;border:1.5px solid #b08a3a;border-radius:2px 2px 6px 6px;background:#f7efdc}
 
 .tech-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:2.6rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -417,6 +417,78 @@ table.led td.nd{font-family:var(--sans);font-weight:700;font-size:.72rem}
 .od.skip{border-color:var(--line-dark);color:var(--faint);background:var(--paper)}
 .od.hold{border-color:#ddc88f;color:#7a5f1f;background:var(--paper)}
 .od.bad,.od.dev{border-color:#f3c4b0;color:var(--warm-dark);background:var(--warm-pale)}
+
+/* ===== SubAgent 分工图 ===== */
+.sa-fig .lineart{min-width:860px}
+.sa-fig .nm{font-size:15px;font-weight:800;text-anchor:middle}
+.sa-fig .hint{font-size:11.5px;fill:var(--muted);text-anchor:middle}
+.sa-fig .grp{font-size:15px;font-weight:800}
+.sa-fig .grp-s{font-size:11px;fill:var(--faint)}
+.sa-fig .lg-t{font-size:12px;fill:var(--muted)}
+.sa-fig .spoke{fill:none;stroke:#cbd5e1;stroke-width:1.4}
+.sa-fig .ring{fill:none;stroke-width:1.3;stroke-dasharray:4 4;transform-box:fill-box;transform-origin:center;animation:spin 40s linear infinite}
+
+/* ===== 知识库 ===== */
+.kbsec{margin-top:4.2rem}
+.kbsec .head{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;margin-bottom:1.4rem;padding-bottom:1.2rem;border-bottom:1px solid var(--line-dark)}
+.kbsec h3{font-family:var(--display);font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
+.kbsec .head p{color:var(--muted);font-size:.9rem}
+.kb3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.kbv{--c:var(--accent);--cp:var(--accent-pale);margin:0;background:var(--paper);border:1px solid var(--line-dark);border-radius:14px;overflow:hidden;transition:transform 300ms var(--ease),box-shadow 300ms}
+.kbv.tb{--c:#0f766e;--cp:#e6f4f1}.kbv.kg{--c:var(--olive);--cp:var(--olive-pale)}
+.kbv:hover{transform:translateY(-4px);box-shadow:0 16px 32px -24px rgba(15,23,42,.45)}
+.kbpic{height:236px;display:flex;align-items:center;justify-content:center;padding:1rem 1.1rem;background:linear-gradient(180deg,var(--cp),var(--paper));border-bottom:1px solid var(--line)}
+.kbpic>svg{width:100%;height:100%}
+.kbv figcaption{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;padding:.85rem 1.1rem .95rem}
+.kbv figcaption b{font-family:var(--display);font-size:1.12rem;font-weight:800}
+.kbv figcaption span{font-size:.74rem;font-weight:800;color:var(--c);border:1px solid;border-radius:999px;padding:0 .5rem}
+.kbv figcaption p{flex-basis:100%;color:var(--muted);font-size:.84rem}
+.pairpic{display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;width:100%}
+.pairpic figure{margin:0;text-align:center;font-size:.72rem;font-weight:700;color:var(--muted)}
+.pairpic img,.pairpic svg{display:block;width:100%;height:150px;object-fit:cover;border-radius:8px;margin-bottom:.4rem;box-shadow:0 6px 16px -10px rgba(15,23,42,.5)}
+.pairpic .sim{text-align:center;color:#0f766e;font-family:var(--display);font-weight:800;font-size:1.25rem;line-height:1.1}
+.pairpic .sim small{display:block;margin-top:.15rem;font-size:.64rem;color:var(--faint)}
+.pairpic .sim i{display:block;font-style:normal;font-size:1rem;color:#0f766e;margin-bottom:.15rem}
+.kg-mini{width:100%;height:auto;display:block}
+.kg-mini .nd rect{transition:fill 200ms,stroke 200ms}
+.kg-mini .nd:hover rect{fill:var(--accent-pale);stroke:var(--accent)}
+.kg-mini .eg{font-size:10px;font-weight:800}
+.ragflow{margin-top:1.4rem;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;font-size:.8rem;font-weight:700}
+.ragflow>b{font-family:var(--display);margin-right:.4rem}
+.ragflow span{padding:.25rem .6rem;border-radius:4px;border:1px solid #d8c9f6;background:var(--olive-pale);color:#5a37a8}
+.ragflow span.k{border-color:#f3c4b0;background:var(--warm-pale);color:var(--warm-dark)}
+.ragflow i{color:var(--faint);font-style:normal}
+@media (max-width:1000px){.kb3{grid-template-columns:1fr}.kbsec .head{flex-direction:column;align-items:flex-start}}
+
+/* ===== 演示：SubAgent 调度条 + 知识库命中 ===== */
+.sabar{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:0 0 1rem;padding:.55rem .7rem;border:1px solid var(--line);border-radius:8px;background:var(--wash);font-size:.74rem}
+.sabar>b{font-family:var(--display);font-size:.78rem;margin-right:.3rem}
+.sabar>small{margin-left:auto;color:var(--faint);font-size:.7rem}
+.sa{display:inline-flex;align-items:center;gap:.35rem;padding:.15rem .55rem;border:1px solid var(--line-dark);border-radius:999px;background:var(--paper);color:var(--faint);font-weight:700;transition:all .25s}
+.sa i{width:7px;height:7px;border-radius:50%;background:var(--line-dark)}
+.sa em{font-style:normal;font-weight:500;font-size:.68rem}
+.sa.done{color:var(--muted);border-color:#b8c8f3}.sa.done i{background:var(--accent)}
+.sa.on{color:var(--accent-dark);border-color:var(--accent);background:var(--accent-pale)}
+.sa.on i{background:var(--accent);animation:ping 1.2s ease-out infinite}
+.sa.kb.done,.sa.kb.on{border-color:#d8c9f6;color:#5a37a8}.sa.kb.on{background:var(--olive-pale)}.sa.kb i{background:#d8c9f6}.sa.kb.done i,.sa.kb.on i{background:var(--olive)}
+.sa.dec.done,.sa.dec.on{border-color:#f3c4b0;color:var(--warm-dark)}.sa.dec.on{background:var(--warm-pale)}.sa.dec.done i,.sa.dec.on i{background:var(--warm)}
+.kbpane{margin-top:1rem;border-top:1.5px solid var(--ink)}
+.kbpane .ph{display:flex;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--line);font-family:var(--display);font-weight:800;font-size:.86rem}
+.kbpane .ph span{font-family:var(--sans);font-weight:500;color:var(--faint);font-size:.82rem}
+.kbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.6rem;padding:.8rem 0 .2rem;max-height:330px;overflow:auto}
+.kbgrid .idle{grid-column:1/-1;margin:1rem 0}
+.kc{border:1px solid var(--line);border-left:3px solid var(--c);border-radius:6px;padding:.55rem .7rem;font-size:.78rem;line-height:1.6;color:var(--muted);background:var(--paper);animation:fin .35s}
+.kc.gl{--c:var(--accent)}.kc.tb{--c:#0f766e}.kc.kg{--c:var(--olive)}
+.kc .kh{display:flex;align-items:flex-start;gap:.45rem;margin-bottom:.3rem}
+.kc .kh em{flex:none;white-space:nowrap;margin-top:.15rem;font-style:normal;font-size:.64rem;font-weight:800;color:#fff;background:var(--c);border-radius:3px;padding:0 .35rem}
+.kc .kh b{flex:1;min-width:0;color:var(--ink);font-size:.8rem}
+.kc .ks{display:block;margin-top:.25rem;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:.66rem;color:var(--faint)}
+.kc .kid{flex:none;white-space:nowrap;margin-left:auto;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:.68rem;font-weight:700;color:var(--c)}
+.kc .tbrow{display:grid;grid-template-columns:54px 1fr;gap:.5rem;align-items:center}
+.kc .tbrow svg{width:54px;height:42px;border-radius:3px;background:#1b1e1c}
+.kn{display:inline-block;padding:0 .35rem;border:1px solid #d8c9f6;border-radius:3px;background:var(--olive-pale);color:#5a37a8;font-weight:700;font-size:.72rem;line-height:1.5}
+.ke{color:var(--faint);font-size:.68rem;font-weight:700;margin:0 .2rem}
+.ty-tb{color:#0f766e}.ty-kg{color:var(--olive)}
 </style>
 </head>
 <body>
@@ -425,7 +497,7 @@ table.led td.nd{font-family:var(--sans);font-weight:700;font-size:.72rem}
   <div class="container">
     <a class="topnav-brand" href="#top">腹部肿瘤诊断 <span>Agent</span></a>
     <div class="topnav-links">
-      <a href="#overview">概述</a><a href="#problem">痛点</a><a href="#approach">方法</a><a href="#demo">演示</a><a href="#results">评测</a>
+      <a href="#overview">概述</a><a href="#problem">痛点</a><a href="#approach">方法</a><a href="#agents">分工 · 知识库</a><a href="#demo">演示</a><a href="#results">评测</a>
     </div>
   </div>
 </nav>
@@ -586,11 +658,12 @@ table.led td.nd{font-family:var(--sans);font-weight:700;font-size:.72rem}
 <defs>
 <marker id="aG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2452c8"/></marker>
 <marker id="aW" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#d1502b"/></marker>
+<marker id="aP" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#7a4fd0"/></marker>
 </defs>
 <rect x="12" y="26" width="1076" height="636" rx="16" fill="none" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="6 5"/>
-<rect x="32" y="13" width="292" height="26" rx="13" fill="#0f172a"/>
+<rect x="32" y="13" width="382" height="26" rx="13" fill="#0f172a"/>
 <g fill="none" stroke="#fff" stroke-width="1.4"><circle cx="50" cy="26" r="3.5"/><path d="M50,22.5 V18 M53.5,26 H58 M50,29.5 V34 M46.5,26 H42"/></g>
-<text class="tx tab" x="66" y="30.5">主 Agent · 7 Skills × 17 MCP · 3 Hooks</text>
+<text class="tx tab" x="66" y="30.5">主 Agent · 7 SubAgents · 7 Skills × 17 MCP · 3 Hooks</text>
 
 <!-- 两个泳道面板 -->
 <rect x="36" y="50" width="1028" height="190" rx="12" fill="#f5f8fe" stroke="#dbe4f7"/>
@@ -600,7 +673,7 @@ table.led td.nd{font-family:var(--sans);font-weight:700;font-size:.72rem}
 
 <!-- 唯一的长回路：阶段门控补检 → 回到资料入口 -->
 <path d="M720,104 V66 H110 V98" fill="none" stroke="#d1502b" stroke-width="1.3" stroke-dasharray="5 4" opacity=".85" marker-end="url(#aW)"/>
-<text class="tx small w" x="415" y="60" text-anchor="middle">不足则检查推荐 · 补检回报后增量重评</text>
+<text class="tx small w" x="415" y="60" text-anchor="middle">不足 → 检查推荐 SubAgent · 补检回报后增量重评</text>
 
 <!-- inputs -->
 <g class="step" data-s="inputs"><g class="la" transform="translate(110,140)">
@@ -612,17 +685,16 @@ table.led td.nd{font-family:var(--sans);font-weight:700;font-size:.72rem}
 <path d="M-2,26 q4,-7 9,-3 t8,1 q-1,6 -9,5 t-8,-3z" fill="#fdf0ea" stroke="#d1502b" stroke-width="1.1"/>
 </g><text class="tx lbl" x="110" y="205">多源资料</text><text class="tx sub" x="110" y="222">CT · WSI · 病历 · 检验</text></g>
 
-<!-- S1 modal subagents -->
-<g class="step" data-s="s1"><g class="la" transform="translate(300,140)">
-<path d="M0,0 L-20,-18 M0,0 L20,-18 M0,0 L-20,18 M0,0 L20,18" stroke="#cbd5e1" stroke-width="1.2"/>
-<circle cx="-20" cy="-18" r="15" fill="#fff" stroke-dasharray="3 3"/><circle cx="20" cy="-18" r="15" fill="#fff" stroke-dasharray="3 3"/>
-<circle cx="-20" cy="18" r="15" fill="#fff" stroke-dasharray="3 3"/><circle cx="20" cy="18" r="15" fill="#fff" stroke-dasharray="3 3"/>
-<circle cx="-20" cy="-18" r="6" stroke="#2452c8" stroke-width="1.4"/><circle cx="-21" cy="-18" r="2" fill="#2452c8" stroke="none"/>
-<path d="M13,-19 q3,-6 7,-3 t6,1 q-1,5 -7,4 t-6,-2z" fill="#fdf0ea" stroke="#d1502b" stroke-width="1.2"/>
-<path d="M-26,13 h12 M-26,18 h12 M-26,23 h8" stroke-width="1.2"/>
-<path d="M14,23 L20,13 L26,21" stroke="#7a4fd0" stroke-width="1.3"/>
-<circle cx="0" cy="0" r="4" fill="#0f172a" stroke="none"/>
-</g><text class="tx lbl" x="300" y="205">S1 模态取证</text><text class="tx sub" x="300" y="222">独立上下文 SubAgent</text></g>
+<!-- S1 modal subagents：5 个独立上下文 SubAgent -->
+<g class="step" data-s="s1"><g transform="translate(300,138)">
+<path d="M0,0 L0.0,-28.0 M0,0 L26.6,-8.7 M0,0 L16.5,22.7 M0,0 L-16.5,22.7 M0,0 L-26.6,-8.7" stroke="#cbd5e1" stroke-width="1.2"/>
+<g><title>影像 SubAgent（独立上下文）</title><circle cx="0.0" cy="-28.0" r="11.5" fill="#fff" stroke="#2452c8" stroke-width="1.4" stroke-dasharray="3 2.2"/><text x="0.0" y="-24.2" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2452c8">影</text></g>
+<g><title>病理 SubAgent（独立上下文）</title><circle cx="26.6" cy="-8.7" r="11.5" fill="#fff" stroke="#2452c8" stroke-width="1.4" stroke-dasharray="3 2.2"/><text x="26.6" y="-4.9" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2452c8">病</text></g>
+<g><title>病历 SubAgent（独立上下文）</title><circle cx="16.5" cy="22.7" r="11.5" fill="#fff" stroke="#2452c8" stroke-width="1.4" stroke-dasharray="3 2.2"/><text x="16.5" y="26.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2452c8">历</text></g>
+<g><title>分子 SubAgent（独立上下文）</title><circle cx="-16.5" cy="22.7" r="11.5" fill="#fff" stroke="#7a4fd0" stroke-width="1.4" stroke-dasharray="3 2.2"/><text x="-16.5" y="26.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7a4fd0">分</text></g>
+<g><title>知识库 SubAgent（独立上下文）</title><circle cx="-26.6" cy="-8.7" r="11.5" fill="#f3eefd" stroke="#7a4fd0" stroke-width="1.4" stroke-dasharray="3 2.2"/><text x="-26.6" y="-4.9" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7a4fd0">知</text></g>
+<circle r="4" fill="#0f172a"/>
+</g><text class="tx lbl" x="300" y="205">S1 模态取证</text><text class="tx sub" x="300" y="222">5 个独立上下文 SubAgent</text></g>
 
 <!-- S2 evidence norm (PostToolUse) -->
 <g class="step" data-s="s2"><g transform="translate(480,140)">
@@ -665,15 +737,39 @@ table.led td.nd{font-family:var(--sans);font-weight:700;font-size:.72rem}
 <g transform="translate(835,140)"><path d="M0,-11 L9,-7 V1 Q9,8 0,11 Q-9,8 -9,1 V-7Z" fill="#f7efdc" stroke="#b08a3a" stroke-width="1.4"/><text class="tx" x="0" y="3.5" text-anchor="middle" font-size="8" font-weight="800" fill="#b45309">H3</text></g>
 <text class="tx small" x="835" y="118" text-anchor="middle" fill="#b45309">Stop 终检</text>
 
+<!-- 知识库：知识库 SubAgent 检索，结果以 K-xx 写入账本 -->
+<g class="step" data-s="kb">
+<rect x="40" y="252" width="246" height="114" rx="10" fill="#fff" stroke="#7a4fd0" stroke-width="1.6"/>
+<text x="56" y="274" font-size="14" font-weight="800" fill="#0f172a">知识库</text><text x="108" y="274" font-size="10" fill="#94a3b8">供知识库 SubAgent 检索</text>
+<g transform="translate(88,313)" fill="none" stroke-linejoin="round">
+<rect x="-13" y="-17" width="26" height="32" rx="3" fill="#e8eefc" stroke="#2452c8" stroke-width="1.4"/>
+<path d="M-8,-9 h16 M-8,-3 h16 M-8,3 h11" stroke="#2452c8" stroke-width="1.2"/><rect x="-8" y="7" width="16" height="4" fill="#2452c8" stroke="none" opacity=".35"/>
+</g>
+<g transform="translate(163,313)" fill="none" stroke-linejoin="round">
+<rect x="-19" y="-16" width="20" height="22" rx="2" fill="#e6f4f1" stroke="#0f766e" stroke-width="1.4"/><path d="M-17,3 l5,-6 l4,4 l3,-3 l4,5" stroke="#0f766e" stroke-width="1.1"/>
+<path d="M5,-12 h14 M5,-6 h14 M5,0 h10 M-19,12 h38" stroke="#0f766e" stroke-width="1.3"/>
+</g>
+<g transform="translate(238,313)" fill="none">
+<path d="M0,-12 L-13,9 M0,-12 L13,9 M-13,9 H13" stroke="#7a4fd0" stroke-width="1.3"/>
+<circle cx="0" cy="-12" r="5.5" fill="#f3eefd" stroke="#7a4fd0" stroke-width="1.4"/><circle cx="-13" cy="10" r="5.5" fill="#f3eefd" stroke="#7a4fd0" stroke-width="1.4"/><circle cx="13" cy="10" r="5.5" fill="#f3eefd" stroke="#7a4fd0" stroke-width="1.4"/>
+</g>
+<g font-size="11" font-weight="800" text-anchor="middle"><text x="88" y="352" fill="#2452c8">医学指南</text><text x="163" y="352" fill="#0f766e">教科书图文对</text><text x="238" y="352" fill="#7a4fd0">知识图谱</text></g>
+</g>
+<path d="M270,250 V231" fill="none" stroke="#7a4fd0" stroke-width="1.6" marker-start="url(#aP)" marker-end="url(#aP)"/>
+<text class="tx small m" x="262" y="245" text-anchor="end">检索</text>
+<path d="M288,322 H316" fill="none" stroke="#7a4fd0" stroke-width="1.6" marker-end="url(#aP)"/>
+<text class="tx m" x="302" y="314" text-anchor="middle" font-size="9.5" font-weight="800">K-xx</text>
+
 <!-- 证据账本（S2 写入，S3 读取） -->
 <g class="step" data-s="ledger"><g transform="translate(600,307)">
-<rect x="-280" y="-55" width="560" height="110" rx="10" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
-<text x="-262" y="-32" font-size="14" font-weight="800" fill="#0f172a">证据账本</text>
-<text x="-194" y="-32" font-size="10" fill="#94a3b8">每条证据：证据 ID · 检测项 · 内容 · 来源 · 状态</text>
-<g font-size="8.5" font-weight="800" fill="#94a3b8"><text x="-262" y="-14">ID</text><text x="-216" y="-14">检测项</text><text x="-146" y="-14">证据内容</text><text x="98" y="-14">来源</text><text x="216" y="-14">状态</text></g>
-<path d="M-268,10 H268" stroke="#f1f5f9"/><text x="-262" y="7" font-size="9.5" font-weight="800" fill="#475569" font-family="ui-monospace,Menlo,monospace">E-01</text><text x="-216" y="7" font-size="10" font-weight="800" fill="#2452c8">病变性质</text><text x="-146" y="7" font-size="10.5" fill="#334155">升结肠肿块，倾向恶性 p=0.91</text><text x="98" y="7" font-size="9.5" fill="#94a3b8">RADAR · CT</text><rect x="200" y="-3" width="62" height="15" rx="7.5" fill="#e8eefc" stroke="#b8c8f3"/><text x="231" y="7.5" text-anchor="middle" font-size="9" font-weight="800" fill="#183a8e">采信</text>
-<path d="M-268,29 H268" stroke="#f1f5f9"/><text x="-262" y="26" font-size="9.5" font-weight="800" fill="#475569" font-family="ui-monospace,Menlo,monospace">E-04</text><text x="-216" y="26" font-size="10" font-weight="800" fill="#2452c8">MMR 状态</text><text x="-146" y="26" font-size="10.5" fill="#334155">AI 预测 MSS（越出适用范围）</text><text x="98" y="26" font-size="9.5" fill="#94a3b8">MSI 模型</text><rect x="200" y="16" width="62" height="15" rx="7.5" fill="#f1f5f9" stroke="#cbd5e1"/><text x="231" y="26.5" text-anchor="middle" font-size="9" font-weight="800" fill="#64748b">未采信</text>
-<text x="-262" y="45" font-size="9.5" font-weight="800" fill="#475569" font-family="ui-monospace,Menlo,monospace">R-02</text><text x="-216" y="45" font-size="10" font-weight="800" fill="#2452c8">MMR 状态</text><text x="-146" y="45" font-size="10.5" fill="#334155">采信 IHC（dMMR）</text><text x="98" y="45" font-size="9.5" fill="#94a3b8">裁决 Agent</text><rect x="200" y="35" width="62" height="15" rx="7.5" fill="#fdf0ea" stroke="#f3c4b0"/><text x="231" y="45.5" text-anchor="middle" font-size="9" font-weight="800" fill="#a23a17">裁决</text>
+<rect x="-280" y="-55" width="560" height="121" rx="10" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+<text x="-262" y="-35" font-size="14" font-weight="800" fill="#0f172a">证据账本</text>
+<text x="-194" y="-35" font-size="10" fill="#94a3b8">患者证据 E · 知识证据 K · 裁决记录 R</text>
+<g font-size="8.5" font-weight="800" fill="#94a3b8"><text x="-262" y="-18">ID</text><text x="-216" y="-18">检测项</text><text x="-146" y="-18">证据内容</text><text x="98" y="-18">来源</text><text x="216" y="-18">状态</text></g>
+<path d="M-268,5.5 H268" stroke="#f1f5f9"/><text x="-262" y="1" font-size="9.5" font-weight="800" fill="#475569" font-family="ui-monospace,Menlo,monospace">E-01</text><text x="-216" y="1" font-size="10" font-weight="800" fill="#2452c8">病变性质</text><text x="-146" y="1" font-size="10.5" fill="#334155">升结肠肿块，倾向恶性 p=0.91</text><text x="98" y="1" font-size="9.5" fill="#94a3b8">RADAR · CT</text><rect x="200" y="-9" width="62" height="14" rx="7" fill="#e8eefc" stroke="#b8c8f3"/><text x="231" y="1" text-anchor="middle" font-size="9" font-weight="800" fill="#183a8e">采信</text>
+<path d="M-268,22.5 H268" stroke="#f1f5f9"/><text x="-262" y="18" font-size="9.5" font-weight="800" fill="#475569" font-family="ui-monospace,Menlo,monospace">E-04</text><text x="-216" y="18" font-size="10" font-weight="800" fill="#2452c8">MMR 状态</text><text x="-146" y="18" font-size="10.5" fill="#334155">AI 预测 MSS（越出适用范围）</text><text x="98" y="18" font-size="9.5" fill="#94a3b8">MSI 模型</text><rect x="200" y="8" width="62" height="14" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/><text x="231" y="18" text-anchor="middle" font-size="9" font-weight="800" fill="#64748b">未采信</text>
+<path d="M-268,39.5 H268" stroke="#f1f5f9"/><text x="-262" y="35" font-size="9.5" font-weight="800" fill="#7a4fd0" font-family="ui-monospace,Menlo,monospace">K-02</text><text x="-216" y="35" font-size="10" font-weight="800" fill="#2452c8">必检项</text><text x="-146" y="35" font-size="10.5" fill="#334155">指南：必检 MMR · RAS · BRAF</text><text x="98" y="35" font-size="9.5" fill="#94a3b8">知识库 · CSCO</text><rect x="200" y="25" width="62" height="14" rx="7" fill="#f3eefd" stroke="#d8c9f6"/><text x="231" y="35" text-anchor="middle" font-size="9" font-weight="800" fill="#5a37a8">知识证据</text>
+<text x="-262" y="52" font-size="9.5" font-weight="800" fill="#475569" font-family="ui-monospace,Menlo,monospace">R-02</text><text x="-216" y="52" font-size="10" font-weight="800" fill="#2452c8">MMR 状态</text><text x="-146" y="52" font-size="10.5" fill="#334155">采信 IHC（dMMR）</text><text x="98" y="52" font-size="9.5" fill="#94a3b8">裁决 Agent</text><rect x="200" y="42" width="62" height="14" rx="7" fill="#fdf0ea" stroke="#f3c4b0"/><text x="231" y="52" text-anchor="middle" font-size="9" font-weight="800" fill="#a23a17">裁决</text>
 </g></g>
 <g fill="none" stroke="#2452c8" stroke-width="1.7" marker-end="url(#aG)">
 <path data-r="l-in" data-to="ledger" d="M480,230 V249"/>
@@ -684,16 +780,16 @@ table.led td.nd{font-family:var(--sans);font-weight:700;font-size:.72rem}
 
 <!-- 冲突处理：扁平 2×2，只连相邻 -->
 <g fill="none" stroke="#d1502b" stroke-width="1.7" marker-end="url(#aW)">
-<path data-r="l-c" data-to="c1" d="M360,364 V408"/>
+<path data-r="l-c" data-to="c1" d="M360,375 V408"/>
 <path data-r="c12" data-to="c2" d="M360,476 V512"/>
 <path data-r="c23" data-to="c3" d="M398,528 L806,470"/>
-<path data-r="c4l" data-to="ledger" d="M840,408 V366"/>
+<path data-r="c4l" data-to="ledger" d="M840,408 V376"/>
 <path d="M398,548 H802"/>
 </g>
 <path d="M402,440 H806" fill="none" stroke="#2452c8" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#aG)"/>
 <path d="M840,520 V486" fill="none" stroke="#d1502b" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#aW)"/>
-<text class="tx small w" x="370" y="378">入账即检测</text>
-<text class="tx small w" x="830" y="378" text-anchor="end">写回账本</text>
+<text class="tx small w" x="370" y="395">入账即检测</text>
+<text class="tx small w" x="830" y="395" text-anchor="end">写回账本</text>
 <text class="tx small g" x="604" y="430" text-anchor="middle">假冲突 · 对齐纠错</text>
 <text class="tx small w" x="350" y="500" text-anchor="end">真冲突</text>
 <text class="tx small w" x="604" y="490" text-anchor="middle">能裁决</text>
@@ -710,7 +806,7 @@ table.led td.nd{font-family:var(--sans);font-weight:700;font-size:.72rem}
 <path d="M0,-26 V20 M-12,22 H12 M-28,-16 H28 M-28,-16 L-35,4 M-28,-16 L-21,4 M28,-16 L21,4 M28,-16 L35,4"/>
 <path d="M-38,4 Q-28,15 -18,4 Z M18,4 Q28,15 38,4 Z" fill="#fff"/>
 <circle cx="0" cy="-27" r="3" fill="#0f172a" stroke="none"/>
-</g><text class="tx lbl" x="314" y="551" style="text-anchor:end">② 裁决 Agent</text></g>
+</g><text class="tx lbl" x="314" y="551" style="text-anchor:end">② 裁决 Agent</text><text class="tx sub" x="314" y="568" style="text-anchor:end">SubAgent · 只看冲突双方</text></g>
 
 <g class="step" data-s="c3"><g class="la" transform="translate(840,440)">
 <rect x="-24" y="-30" width="40" height="54" rx="3" fill="#fff"/>
@@ -727,13 +823,13 @@ table.led td.nd{font-family:var(--sans);font-weight:700;font-size:.72rem}
 <!-- MCP layer -->
 <rect x="36" y="618" width="1028" height="30" rx="8" fill="#f1f5f9" stroke="#e2e8f0"/>
 <text class="tx mcp" x="52" y="638">MCP × 17</text>
-<g transform="translate(150,633)" fill="none" stroke="#2452c8" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#e8eefc"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="170" y="637" font-size="11" fill="#475569">M1 CT 影像</text><g transform="translate(268,633)" fill="none" stroke="#2452c8" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#e8eefc"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="288" y="637" font-size="11" fill="#475569">M2 病理切片</text><g transform="translate(386,633)" fill="none" stroke="#2452c8" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#e8eefc"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="406" y="637" font-size="11" fill="#475569">M3 病历抽取</text><g transform="translate(504,633)" fill="none" stroke="#7a4fd0" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#f3eefd"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="524" y="637" font-size="11" fill="#475569">M4 分子解读</text><g transform="translate(622,633)" fill="none" stroke="#7a4fd0" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#f3eefd"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="642" y="637" font-size="11" fill="#475569">M5 知识图谱</text><g transform="translate(740,633)" fill="none" stroke="#d1502b" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#fdf0ea"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="760" y="637" font-size="11" fill="#475569">M6 证据账本</text>
+<g transform="translate(150,633)" fill="none" stroke="#2452c8" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#e8eefc"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="170" y="637" font-size="11" fill="#475569">M1 CT 影像</text><g transform="translate(268,633)" fill="none" stroke="#2452c8" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#e8eefc"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="288" y="637" font-size="11" fill="#475569">M2 病理切片</text><g transform="translate(386,633)" fill="none" stroke="#2452c8" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#e8eefc"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="406" y="637" font-size="11" fill="#475569">M3 病历抽取</text><g transform="translate(504,633)" fill="none" stroke="#7a4fd0" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#f3eefd"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="524" y="637" font-size="11" fill="#475569">M4 分子解读</text><g transform="translate(622,633)" fill="none" stroke="#7a4fd0" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#f3eefd"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="642" y="637" font-size="11" fill="#475569">M5 知识库</text><g transform="translate(740,633)" fill="none" stroke="#d1502b" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#fdf0ea"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="760" y="637" font-size="11" fill="#475569">M6 证据账本</text>
 <text class="tx small n" x="1048" y="637.5" text-anchor="end">3 Hooks · 7 Skills 按需加载</text>
 
 <g class="runner" style="opacity:0;transition:opacity .3s"><circle r="10" fill="#2452c8" opacity=".16"/><circle r="5" fill="#2452c8" stroke="#ffffff" stroke-width="2"/></g>
 </svg>
       </div>
-      <figcaption><b>图 2.</b> 总体架构。　<span class="lg"></span>病例诊断　<span class="lg w"></span>证据冲突处理　<span class="lg d"></span>回流（补证 · 补检 · 上报）　<span class="lg h"></span>Hook 强制检查</figcaption>
+      <figcaption><b>图 2.</b> 总体架构。　<span class="lg"></span>病例诊断　<span class="lg w"></span>证据冲突处理　<span class="lg d"></span>回流（补证 · 补检 · 上报）　<span class="lg k"></span>知识库检索　<span class="lg h"></span>Hook 强制检查</figcaption>
     </figure>
     <div class="tech-grid reveal stagger">
       <article class="tech">
@@ -758,13 +854,141 @@ table.led td.nd{font-family:var(--sans);font-weight:700;font-size:.72rem}
   </div>
 </section>
 
+<!-- ================= SUBAGENTS & KNOWLEDGE BASE ================= -->
+<section class="section tinted" id="agents">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">SubAgents &amp; Knowledge base</p>
+      <h2 class="section-title">SubAgent 分工，知识库供证</h2>
+      <p class="section-sub">每类资料交给一个独立上下文的 SubAgent，只交回<b>摘要 + 证据 ID</b>；医学知识全部来自知识库。</p>
+    </div>
+    <figure class="fig sa-fig reveal">
+      <div class="fig-scroll">
+<svg class="lineart" viewBox="0 0 1100 470" role="img" aria-label="主 Agent 派发 7 个独立上下文的 SubAgent：影像、病理、病历、分子、知识库、裁决、检查推荐">
+<text class="tx grp g" x="40" y="112">取证类</text><text class="tx grp-s" x="40" y="130">SubAgent × 5</text>
+<text class="tx grp w" x="40" y="356">决策类</text><text class="tx grp-s" x="40" y="374">SubAgent × 2</text>
+<path id="sp0" class="spoke" d="M460,204 L250,162"/>
+<path id="sp1" class="spoke" d="M505,204 L400,162"/>
+<path id="sp2" class="spoke" d="M550,204 L550,162"/>
+<path id="sp3" class="spoke" d="M595,204 L700,162"/>
+<path id="sp4" class="spoke" d="M640,204 L850,162"/>
+<path id="sp5" class="spoke" d="M505,280 L400,318"/>
+<path id="sp6" class="spoke" d="M595,280 L700,318"/>
+<circle r="4" fill="#2452c8"><animateMotion dur="2.8s" begin="-0.01s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#sp0"/></animateMotion></circle>
+<circle r="4" fill="#d1502b"><animateMotion dur="2.8s" begin="-1.41s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#sp0"/></animateMotion></circle>
+<circle r="4" fill="#2452c8"><animateMotion dur="2.8s" begin="-0.36s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#sp1"/></animateMotion></circle>
+<circle r="4" fill="#d1502b"><animateMotion dur="2.8s" begin="-1.76s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#sp1"/></animateMotion></circle>
+<circle r="4" fill="#2452c8"><animateMotion dur="2.8s" begin="-0.71s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#sp2"/></animateMotion></circle>
+<circle r="4" fill="#d1502b"><animateMotion dur="2.8s" begin="-2.11s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#sp2"/></animateMotion></circle>
+<circle r="4" fill="#2452c8"><animateMotion dur="2.8s" begin="-1.06s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#sp3"/></animateMotion></circle>
+<circle r="4" fill="#d1502b"><animateMotion dur="2.8s" begin="-2.46s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#sp3"/></animateMotion></circle>
+<circle r="4" fill="#2452c8"><animateMotion dur="2.8s" begin="-1.41s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#sp4"/></animateMotion></circle>
+<circle r="4" fill="#d1502b"><animateMotion dur="2.8s" begin="-2.81s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#sp4"/></animateMotion></circle>
+<circle r="4" fill="#2452c8"><animateMotion dur="2.8s" begin="-1.76s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#sp5"/></animateMotion></circle>
+<circle r="4" fill="#d1502b"><animateMotion dur="2.8s" begin="-3.16s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#sp5"/></animateMotion></circle>
+<circle r="4" fill="#2452c8"><animateMotion dur="2.8s" begin="-2.11s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#sp6"/></animateMotion></circle>
+<circle r="4" fill="#d1502b"><animateMotion dur="2.8s" begin="-3.51s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#sp6"/></animateMotion></circle>
+<g><rect x="430" y="204" width="240" height="76" rx="14" fill="#0f172a"/>
+<g fill="none" stroke="#7c9cf0" stroke-width="1.5"><circle cx="466" cy="242" r="6"/><path d="M466,232 V228 M476,242 H480 M466,252 V256 M456,242 H452"/></g>
+<text x="490" y="238" font-size="19" font-weight="800" fill="#fff">主 Agent</text><text x="490" y="259" font-size="11.5" fill="#94a3b8">只收摘要 + 证据 ID</text></g>
+<g class="sat"><g transform="translate(250,118)"><circle class="ring" r="44" stroke="#2452c8"/><circle r="32" fill="#e8eefc" stroke="#2452c8" stroke-width="1.6"/><circle r="17" fill="#fff" stroke="#1e293b" stroke-width="1.5"/><circle r="9" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.3"/><path d="M-5,-3 q-4,-7 2,-8 q6,2 3,8 z" fill="#e8eefc" stroke="#2452c8" stroke-width="1.1"/><circle cx="3" cy="4" r="2.4" fill="#d1502b"/></g>
+<text class="tx nm" x="250" y="44">影像</text><text class="tx hint" x="250" y="62">CT 病灶检测</text></g>
+<g class="sat"><g transform="translate(400,118)"><circle class="ring" r="44" stroke="#2452c8"/><circle r="32" fill="#e8eefc" stroke="#2452c8" stroke-width="1.6"/><rect x="-19" y="-11" width="38" height="22" rx="3" fill="#fff" stroke="#1e293b" stroke-width="1.5"/><rect x="-19" y="-11" width="9" height="22" fill="#e8eefc" stroke="#1e293b" stroke-width="1.5"/><path d="M-5,3 q3,-9 10,-6 t9,1 q0,8 -9,7 t-10,-2z" fill="#fdf0ea" stroke="#d1502b" stroke-width="1.2"/></g>
+<text class="tx nm" x="400" y="44">病理</text><text class="tx hint" x="400" y="62">WSI 切片分析</text></g>
+<g class="sat"><g transform="translate(550,118)"><circle class="ring" r="44" stroke="#2452c8"/><circle r="32" fill="#e8eefc" stroke="#2452c8" stroke-width="1.6"/><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fff" stroke="#1e293b" stroke-width="1.5"/><path d="M-8,-10 h16 M-8,-4 h16 M-8,2 h11 M-8,8 h14" stroke="#1e293b" stroke-width="1.2"/><circle cx="9" cy="12" r="6" fill="#e8eefc" stroke="#2452c8" stroke-width="1.3"/><path d="M13,16 l4,4" stroke="#2452c8" stroke-width="1.6"/></g>
+<text class="tx nm" x="550" y="44">病历</text><text class="tx hint" x="550" y="62">报告 · 检验单抽取</text></g>
+<g class="sat"><g transform="translate(700,118)"><circle class="ring" r="44" stroke="#7a4fd0"/><circle r="32" fill="#f3eefd" stroke="#7a4fd0" stroke-width="1.6"/><path d="M-9,-18 C13,-9 13,9 -9,18 M9,-18 C-13,-9 -13,9 9,18" fill="none" stroke="#7a4fd0" stroke-width="1.8"/><path d="M-5,-12 h10 M-3,-4 h6 M-3,4 h6 M-5,12 h10" stroke="#7a4fd0" stroke-width="1.3"/></g>
+<text class="tx nm" x="700" y="44">分子</text><text class="tx hint" x="700" y="62">基因变异注释</text></g>
+<g class="sat"><g transform="translate(850,118)"><circle class="ring" r="44" stroke="#7a4fd0"/><circle r="32" fill="#f3eefd" stroke="#7a4fd0" stroke-width="1.6"/><path d="M-19,-12 C-12,-15 -5,-15 0,-11 C5,-15 12,-15 19,-12 V14 C12,11 5,11 0,15 C-5,11 -12,11 -19,14 Z" fill="#fff" stroke="#7a4fd0" stroke-width="1.5" stroke-linejoin="round"/><path d="M0,-11 V15" stroke="#7a4fd0" stroke-width="1.3"/><path d="M-14,-5 h9 M-14,1 h9 M5,-5 h9" stroke="#7a4fd0" stroke-width="1.1"/><circle cx="9" cy="4" r="2.6" fill="#7a4fd0"/><circle cx="14" cy="8" r="1.8" fill="#7a4fd0"/><path d="M9,4 L14,8" stroke="#7a4fd0"/></g>
+<text class="tx nm" x="850" y="44">知识库</text><text class="tx hint" x="850" y="62">指南 · 图文对 · 图谱</text></g>
+<g class="sat"><g transform="translate(400,362)"><circle class="ring" r="44" stroke="#d1502b"/><circle r="32" fill="#fdf0ea" stroke="#d1502b" stroke-width="1.6"/><path d="M0,-18 V14 M-10,16 H10 M-20,-10 H20 M-20,-10 L-25,4 M-20,-10 L-15,4 M20,-10 L15,4 M20,-10 L25,4" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round"/><path d="M-27,4 Q-20,12 -13,4 Z M13,4 Q20,12 27,4 Z" fill="#fff" stroke="#1e293b" stroke-width="1.4"/><circle cy="-19" r="2.6" fill="#d1502b"/></g>
+<text class="tx nm" x="400" y="432">裁决 Agent</text><text class="tx hint" x="400" y="450">只看冲突双方</text></g>
+<g class="sat"><g transform="translate(700,362)"><circle class="ring" r="44" stroke="#d1502b"/><circle r="32" fill="#fdf0ea" stroke="#d1502b" stroke-width="1.6"/><rect x="-14" y="-16" width="28" height="34" rx="3" fill="#fff" stroke="#1e293b" stroke-width="1.5"/><rect x="-6" y="-19" width="12" height="6" rx="2" fill="#fdf0ea" stroke="#d1502b" stroke-width="1.3"/><path d="M-9,-5 l2.5,2.5 l4,-5 M-9,5 l2.5,2.5 l4,-5" fill="none" stroke="#2452c8" stroke-width="1.5"/><path d="M0,-4 h8 M0,6 h8" stroke="#1e293b" stroke-width="1.2"/><path d="M-6,13 h12" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="2 2"/></g>
+<text class="tx nm" x="700" y="432">检查推荐 Agent</text><text class="tx hint" x="700" y="450">只看证据缺口</text></g>
+<path d="M850,164 V196" stroke="#7a4fd0" stroke-width="1.3" stroke-dasharray="3 3" fill="none"/><text class="tx" x="850" y="212" text-anchor="middle" font-size="11" font-weight="800" fill="#7a4fd0">↓ 三类知识库</text>
+<g transform="translate(925,300)">
+<circle cx="10" cy="0" r="10" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="3 3"/><text class="tx lg-t" x="30" y="4">独立上下文</text>
+<circle cx="10" cy="30" r="4.5" fill="#2452c8"/><text class="tx lg-t" x="30" y="34">派发任务</text>
+<circle cx="10" cy="58" r="4.5" fill="#d1502b"/><text class="tx lg-t" x="30" y="62">交回摘要 + 证据 ID</text>
+</g>
+</svg>
+      </div>
+      <figcaption><b>图 3.</b> 主 Agent 与 7 个 SubAgent。悬停任一 SubAgent 可单独查看。</figcaption>
+    </figure>
+
+    <div class="kbsec reveal">
+      <div class="head">
+        <div><p class="eyebrow">Knowledge base</p><h3>三类知识库</h3></div>
+        <p>检索结果以<b>知识证据 K-xx</b> 入账，与患者证据一起被报告引用。</p>
+      </div>
+      <div class="kb3">
+        <figure class="kbv gl">
+          <div class="kbpic">
+            <svg viewBox="0 0 320 200" role="img" aria-label="医学指南：书架与高亮的诊断标准条目">
+              <g font-size="10.5" font-weight="800" fill="#fff" text-anchor="middle">
+                <rect x="14" y="26" width="28" height="156" rx="3" fill="#2452c8"/><text transform="translate(32,104) rotate(-90)">CSCO</text>
+                <rect x="46" y="38" width="28" height="144" rx="3" fill="#0f172a"/><text transform="translate(64,110) rotate(-90)">NCCN</text>
+                <rect x="78" y="20" width="28" height="162" rx="3" fill="#7a4fd0"/><text transform="translate(96,101) rotate(-90)">LI-RADS</text>
+              </g>
+              <rect x="122" y="16" width="186" height="168" rx="8" fill="#fff" stroke="#cbd5e1" stroke-width="1.2"/>
+              <text x="136" y="38" font-size="10.5" font-weight="800" fill="#475569">LI-RADS · 诊断表</text>
+              <rect x="258" y="27" width="40" height="15" rx="3" fill="#2452c8"/><text x="278" y="38" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">v2018</text>
+              <g fill="#e2e8f0"><rect x="136" y="52" width="150" height="5" rx="2.5"/><rect x="136" y="63" width="120" height="5" rx="2.5"/></g>
+              <rect x="130" y="76" width="170" height="40" rx="5" fill="#e8eefc" stroke="#2452c8" stroke-width="1.2"/>
+              <text x="140" y="93" font-size="11" font-weight="800" fill="#183a8e">LR-5：≥ 2 cm</text><text x="140" y="108" font-size="10.5" fill="#183a8e">动脉期非环形强化 + 廓清</text>
+              <g fill="#e2e8f0"><rect x="136" y="126" width="150" height="5" rx="2.5"/><rect x="136" y="137" width="135" height="5" rx="2.5"/><rect x="136" y="148" width="90" height="5" rx="2.5"/></g>
+              <rect x="218" y="158" width="84" height="20" rx="10" fill="#fdf0ea" stroke="#f3c4b0"/><text x="260" y="172" text-anchor="middle" font-size="10" font-weight="800" fill="#a23a17">→ K-02 入账</text>
+            </svg>
+          </div>
+          <figcaption><b>医学指南</b><span>该怎么做</span><p>必检项、诊断标准，引用带版本号</p></figcaption>
+        </figure>
+        <figure class="kbv tb">
+          <div class="kbpic">
+            <div class="pairpic">
+              <figure><img src="assets/a-mlh1.jpg" alt="病例 A 的 MLH1 免疫组化图">本例 IHC</figure>
+              <div class="sim"><i>⇄</i>0.86<small>以图搜图</small></div>
+              <figure><svg viewBox="0 0 120 150" role="img" aria-label="教科书插图示意：MLH1 缺失"><rect width="120" height="150" fill="#f3ece4"/>
+                <g fill="#8fa3c8" opacity=".9"><circle cx="20" cy="24" r="7"/><circle cx="38" cy="34" r="6"/><circle cx="24" cy="48" r="7"/><circle cx="44" cy="56" r="6"/><circle cx="62" cy="30" r="7"/><circle cx="70" cy="50" r="6"/><circle cx="34" cy="74" r="7"/><circle cx="56" cy="80" r="6"/></g>
+                <g fill="#7a4a2a"><circle cx="94" cy="22" r="4"/><circle cx="104" cy="44" r="4"/><circle cx="88" cy="64" r="4"/><circle cx="100" cy="86" r="4"/><circle cx="16" cy="98" r="4"/><circle cx="82" cy="104" r="4"/></g>
+                <rect y="118" width="120" height="32" fill="#fff"/><rect x="8" y="126" width="34" height="6" rx="2" fill="#0f766e"/><rect x="8" y="137" width="96" height="4" rx="2" fill="#cbd5e1"/></svg>教科书插图（示意）</figure>
+            </div>
+          </div>
+          <figcaption><b>教科书图文对</b><span>长什么样</span><p>插图 + 图注，给医生看典型图对照</p></figcaption>
+        </figure>
+        <figure class="kbv kg">
+          <div class="kbpic">
+            <svg class="kg-mini" viewBox="0 0 300 172" role="img" aria-label="知识图谱示例：肝细胞癌与肝内胆管癌">
+              <g stroke="#94a3b8" stroke-width="1.2" fill="none">
+                <path d="M80,69 L136,31"/><path d="M220,69 L164,31"/>
+                <path d="M118,80 H178" stroke="#d1502b" stroke-dasharray="4 3"/>
+                <path d="M45,134 L72,91"/><path d="M130,134 L92,91"/><path d="M240,134 L225,91"/>
+              </g>
+              <g class="eg"><text x="90" y="46" fill="#7a4fd0">is_a</text><text x="188" y="46" fill="#7a4fd0">is_a</text><text x="148" y="74" text-anchor="middle" fill="#d1502b">鉴别</text><text x="40" y="114" fill="#94a3b8">提示</text><text x="114" y="114" fill="#94a3b8">提示</text><text x="236" y="114" fill="#94a3b8">提示</text></g>
+              <g font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">
+                <g class="nd"><rect x="120" y="9" width="60" height="22" rx="5" fill="#fff" stroke="#7a4fd0"/><text x="150" y="24">肝癌</text></g>
+                <g class="nd"><rect x="44" y="69" width="74" height="22" rx="5" fill="#fff" stroke="#7a4fd0"/><text x="81" y="84">肝细胞癌</text></g>
+                <g class="nd"><rect x="178" y="69" width="86" height="22" rx="5" fill="#fff" stroke="#7a4fd0"/><text x="221" y="84">肝内胆管癌</text></g>
+                <g class="nd"><rect x="2" y="134" width="92" height="22" rx="5" fill="#fff" stroke="#cbd5e1"/><text x="48" y="149" font-size="10">动脉期非环形强化</text></g>
+                <g class="nd"><rect x="100" y="134" width="64" height="22" rx="5" fill="#fff" stroke="#cbd5e1"/><text x="132" y="149" font-size="10">AFP 升高</text></g>
+                <g class="nd"><rect x="200" y="134" width="80" height="22" rx="5" fill="#fff" stroke="#cbd5e1"/><text x="240" y="149" font-size="10">环形强化</text></g>
+              </g>
+            </svg>
+          </div>
+          <figcaption><b>知识图谱</b><span>和什么有关</span><p>扩展鉴别诊断，校验父子疾病</p></figcaption>
+        </figure>
+      </div>
+      <div class="ragflow"><b>Agentic RAG</b><span>① 图谱定位</span><i>→</i><span>② 扩展鉴别</span><i>→</i><span>③ 找鉴别点</span><i>→</i><span>④ 检索指南与图文对</span><i>→</i><span class="k">⑤ K-xx 入账</span></div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= DEMO ================= -->
-<section class="section tinted" id="demo">
+<section class="section" id="demo">
   <div class="container">
     <div class="section-head reveal">
       <p class="eyebrow">System walkthrough</p>
       <h2 class="section-title">同一套 Harness，三种走向</h2>
-      <p class="section-sub">三个示意病例分别覆盖冲突处理的三条路径。左侧是 Agent 执行过程，右侧是实时更新的证据账本；遇到需要医生决定的节点，演示会暂停等你点击。</p>
+      <p class="section-sub">三个示意病例分别覆盖冲突处理的三条路径。上方的调度条显示当前在运行的 SubAgent，左侧是执行过程，右侧是实时更新的证据账本，下方是知识库检索命中；遇到需要医生决定的节点，演示会暂停等你点击。</p>
     </div>
     <div class="tabs reveal" role="tablist" id="tabs"><span class="tab-ink" aria-hidden="true"></span></div>
     <div class="casebar">
@@ -776,19 +1000,21 @@ table.led td.nd{font-family:var(--sans);font-weight:700;font-size:.72rem}
     </div>
     <div class="rail" id="rail"></div>
     <div class="workbench">
-    <div class="wbh"><b>Agent 工作台</b><span>阅片区 · 执行过程 · 证据账本同步联动</span></div>
+    <div class="wbh"><b>Agent 工作台</b><span>阅片区 · SubAgent 调度 · 执行过程 · 证据账本 · 知识库检索同步联动</span></div>
     <div class="viewer" aria-label="影像与切片阅片区"><div class="vmain" id="vmain"></div><div class="vside"><div class="vsh">本例影像与切片 <span id="vcount"></span></div><div class="vstrip" id="vstrip"></div></div></div>
+    <div class="sabar" id="sabar"></div>
     <div class="stage">
       <div class="pane"><div class="ph">Agent 执行过程 <span id="clock">0 步</span></div><div class="pb" id="log"><div class="idle">点击「开始演示」</div></div></div>
       <div class="pane"><div class="ph">证据账本 <span id="lcount">0 条</span></div><div class="pb" id="ledger"><div class="idle">证据入账后显示在这里</div></div></div>
     </div>
+    <div class="kbpane"><div class="ph">知识库检索命中 <span id="kcount">指南 · 教科书图文对 · 知识图谱</span></div><div class="kbgrid" id="kbhits"><div class="idle">知识库 SubAgent 检索到的指南段落、教科书图文对与图谱路径显示在这里</div></div></div>
     </div>
     <div id="report"></div>
   </div>
 </section>
 
 <!-- ================= RESULTS ================= -->
-<section class="section" id="results">
+<section class="section tinted" id="results">
   <div class="container">
     <div class="section-head reveal">
       <p class="eyebrow">Evaluation</p>
@@ -801,7 +1027,7 @@ table.led td.nd{font-family:var(--sans);font-weight:700;font-size:.72rem}
       <div class="bars" id="bars"></div>
       <div class="axis"><span></span><div class="ticks" id="ticks"></div></div>
       <details><summary>查看数据表</summary><table class="data" id="dtable"></table></details>
-      <figcaption><b>图 3.</b> 主评测队列的器官分布。胆、肾上腺没有可配对的 CT；病理切片几乎都取自原发灶。</figcaption>
+      <figcaption><b>图 4.</b> 主评测队列的器官分布。胆、肾上腺没有可配对的 CT；病理切片几乎都取自原发灶。</figcaption>
     </figure>
     <div class="metric-row reveal stagger">
       <div class="metric"><span>配对病例</span><b>549</b><p>TCGA 417 + CPTAC 132，覆盖肝、胃、结直肠、肾、胰</p></div>
@@ -942,6 +1168,9 @@ const V = (k, o={}) => ({t:"view", k, ...o});
 const O = (...items) => ({t:"order", items});
 const GATE = (abn) => `<table class="mini"><tr><td>CT 无异常</td><td>本轮结束，常规随访，<b>不再开具其他检查</b></td></tr><tr><td>CT 异常 ✓</td><td>${abn}</td></tr></table>`;
 const ASK = (q, body, opts) => ({t:"ask", q, body, opts});
+/* 知识库命中：K(类型 gl 指南 / tb 教科书图文对 / kg 知识图谱, 知识证据 ID, 标题, 正文, 出处) */
+const K = (kind, id, title, body, src) => ({t:"kb", kind, id, title, body, src});
+const KP = (...xs) => xs.map((x, i) => i % 2 ? `<span class="ke">—${x}→</span>` : `<span class="kn">${x}</span>`).join("");
 const SIGN = () => [S("sign"), ASK("医生终审", "报告已通过 Stop 终检，等待医生审核签发。", [{label:"签发报告", steps:[L("doctor","医生","已审核并签发。",{tone:"ok"})]}]), {t:"report"}];
 const T = (head, rows) => `<table class="rt"><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
 const C = (...ids) => ids.map(i => `<cite>${i}</cite>`).join("");
@@ -1017,8 +1246,17 @@ colon: {
     E("E-07","CEA","CEA 8.6 ng/mL（外院，10-02）","检验单 · OCR","检验","已入账"),
     E("E-08","CEA","CEA 12.1 ng/mL（本院，11-28）","检验单 · OCR","检验","已入账"),
     S("sub"),
-    L("kb","知识库 SubAgent","查询结直肠癌必检项，并检索指南段落作为引用。",{tool:{name:"expand_differential + 指南检索",args:{disease:"结肠腺癌"},result:{required_tests:["MMR/MSI","KRAS/NRAS","BRAF"],guideline:"CSCO 结直肠癌诊疗指南（版本示意）"}}}),
-    E("E-09","必检项","结直肠癌必检：MMR/MSI、RAS、BRAF","CSCO 指南 · 知识库","指南","已入账"),
+    L("kb","知识库 SubAgent（Agentic RAG）","① 图谱定位「结肠腺癌」→ ② 沿「必检」边取出必检项 → ③ 检索指南段落作引用 → ④ 用 IHC 附图检索教科书图文对，核对判读模式。",{tool:{name:"query_kb → expand_differential → search_figure_pairs",args:{disease:"结肠腺癌",image:"obs://case-a/ihc-mlh1.jpg"},result:{kg_path:["结肠腺癌 -必检-> MMR/MSI","结肠腺癌 -必检-> KRAS/NRAS, BRAF","dMMR -提示-> Lynch 综合征"],guideline:{doc:"CSCO 结直肠癌诊疗指南",section:"分子病理检测",version:"示意"},figure_pair:{source:"《病理学》插图（示意）",similarity:0.86}}}}),
+    K("kg","K-01","知识图谱 · 必检路径",KP("结肠腺癌","必检","MMR / MSI")+"<br>"+KP("结肠腺癌","必检","KRAS / NRAS · BRAF")+"<br>"+KP("dMMR","提示","Lynch 综合征"),"KG · expand_differential · 3 条边"),
+    K("gl","K-02","CSCO 结直肠癌诊疗指南 · 分子检测","新诊断结直肠癌推荐检测 MMR / MSI；转移性或拟行抗 EGFR 治疗者推荐检测 KRAS、NRAS、BRAF。","CSCO 结直肠癌 · 分子病理（要点摘要 · 版本示意）"),
+    V("mlh1",{tool:"search_figure_pairs", tags:[{text:"教科书图文对 相似度 0.86",tone:"ok"}]}),
+    K("tb","K-03","教科书图文对 · MMR 免疫组化","图注：MLH1 肿瘤细胞核表达缺失，间质淋巴细胞阳性作内对照。<br>与本例 IHC 附图相似度 <b>0.86</b> → 判读模式一致","《病理学》插图（示意）"),
+    S("post"),
+    L("hook","PostToolUse 证据规范","知识证据：出处 ✓　版本号 ✓　段落 / 图号 ✓",{tone:"ok"}),
+    S("ledger"),
+    E("K-01","必检路径","结肠腺癌 → 必检 MMR/MSI、RAS、BRAF；dMMR → 提示 Lynch","知识图谱","图谱","已入账"),
+    E("K-02","必检项","指南：结直肠癌必检 MMR/MSI、RAS、BRAF","CSCO 指南 · 知识库","指南","已入账"),
+    E("K-03","IHC 判读","教科书典型图：MLH1 缺失模式与本例一致（0.86）","《病理学》图文对","图文对","已入账"),
     S("conflict"),
     L("ledger","① 冲突检测","<ul><li>患者层：<code>LAB:CEA</code> 有两个值（E-07 / E-08）</li><li>跨模态：<code>BIO:MMR</code> 结论相反（E-04 MSS vs E-05 dMMR）</li><li>RAS / BRAF 无证据 → <b>证据缺口，不算冲突</b>，转检查推荐</li></ul>",{tone:"warn"}),
     L("main","① 冲突检测：判断真假（LLM）","E-07 / E-08：检测时间不同 → <b>假冲突</b><br>E-04 / E-05：方法可靠性不同 → <b>真冲突</b>"),
@@ -1030,13 +1268,13 @@ colon: {
     U("E-05",{st:"采信"}), U("E-04",{st:"未采信"}),
     L("ledger","③ 写裁决记录 R-02",`<div class="tri"><div><b>冲突点</b>IHC = dMMR，病理 AI = MSS</div><div><b>可能原因</b>AI 模型越出适用范围（活检 vs 切除标本）</div><div><b>取舍与下一步</b>采信 IHC；dMMR 提示 Lynch 综合征可能，建议胚系检测</div></div>`),
     E("R-02","MMR 状态","采信 IHC（dMMR），不采信 AI（OOD）","裁决 Agent","裁决","已入账"),
-    E("E-10","遗传风险","Lynch 综合征可能，建议胚系检测","由 dMMR 推断","LLM 推断","待确认"),
+    E("E-09","遗传风险","Lynch 综合征可能，建议胚系检测","dMMR + 图谱 K-01","LLM 推断","待确认"),
     S("gate"),
     L("main","阶段门控","病理已确诊腺癌；结直肠癌必检的 RAS / BRAF <b>缺失</b> → 交检查推荐 Agent。"),
     O(["RAS / BRAF","todo"]),
     L("rec","检查推荐 Agent（Skill ④ 七字段）",`<table class="mini">
       <tr><td>推荐检查</td><td>KRAS / NRAS / BRAF 突变检测</td></tr>
-      <tr><td>推荐理由</td><td>结直肠癌必检项缺失（E-09）</td></tr>
+      <tr><td>推荐理由</td><td>结直肠癌必检项缺失（K-02）</td></tr>
       <tr><td>预期获益</td><td>决定抗 EGFR 靶向药是否适用</td></tr>
       <tr><td>检查方式</td><td>使用现有活检组织，小 panel 即可</td></tr>
       <tr><td>成本预估</td><td>费用区间见费用表（示意）</td></tr>
@@ -1048,7 +1286,7 @@ colon: {
         S("input"), L("hook","输入检查：通过","新上传：基因检测报告 ✓",{tone:"ok"}),
         S("sub"), L("mol","分子 SubAgent","KRAS / NRAS / BRAF 均为野生型。",{tool:{name:"annotate_variants",args:{report:"obs://case-a/ngs.pdf"},result:{KRAS:"wild_type",NRAS:"wild_type",BRAF:"wild_type (V600E negative)",source:"CIViC"}}}),
         O(["RAS / BRAF","done"]),
-        S("ledger"), E("E-11","RAS / BRAF","KRAS / NRAS / BRAF 均为野生型","基因检测报告","工具","已入账"),
+        S("ledger"), E("E-10","RAS / BRAF","KRAS / NRAS / BRAF 均为野生型","基因检测报告","工具","已入账"),
         S("gate"), L("main","阶段门控：增量重评","必检项齐全。<b>结论变化点</b>：分子分型补全为「dMMR + RAS/BRAF 野生型」。",{tone:"ok"})]},
       {label:"暂不送检（记录偏离）", set:{ras:false}, steps:[
         L("doctor","医生","患者暂不送检。"),
@@ -1076,27 +1314,27 @@ colon: {
         ["肠系膜","淋巴结肿大","p = 0.52，<b>不确定</b>",C("E-02")],
         ["肝脏","未见占位","p = 0.04","—"]]) + `<p class="imp"><b>印象：</b>升结肠占位，<b>倾向</b>恶性；区域淋巴结性质待定；腹部范围内未见远处转移征象。</p>`],
       ["病理学发现", `肠镜活检：<b>腺癌，中分化</b>（病理确诊）。腺管结构不规则、背靠背排列，间质促纤维增生（图 2）${C("E-03")}` + T(["免疫组化","结果","判读","证据"],[
-        ["MLH1","肿瘤细胞核<b>缺失</b>（内对照阳性，图 3）","dMMR",C("E-05")],
+        ["MLH1","肿瘤细胞核<b>缺失</b>（内对照阳性，图 3）","dMMR；与教科书典型图一致",C("E-05","K-03")],
         ["PMS2","<b>缺失</b>","dMMR",C("E-05")],
         ["MSH2 / MSH6","保留","—",C("E-05")],
         ["CK20 / CK7 / CDX2","+ / − / +","支持结直肠来源",C("E-06")]])],
-      ["分子与检验", `<div class="cols3"><div><h5>已知</h5>dMMR${C("E-05")}${c.ras ? `<br>KRAS / NRAS / BRAF 野生型${C("E-11")}` : ""}</div><div><h5>预测（仅参考）</h5>MSS${C("E-04 · OOD · 未采信")}</div><div><h5>建议补检</h5>${c.ras ? "" : `RAS / BRAF <b>（不可省略）</b>${C("D-01")}<br>`}胚系检测（Lynch）${C("E-10 · LLM 推断")}</div></div>` + T(["项目","日期 · 机构","结果","参考范围","证据"],[
+      ["分子与检验", `<div class="cols3"><div><h5>已知</h5>dMMR${C("E-05")}${c.ras ? `<br>KRAS / NRAS / BRAF 野生型${C("E-10")}` : ""}</div><div><h5>预测（仅参考）</h5>MSS${C("E-04 · OOD · 未采信")}</div><div><h5>建议补检</h5>${c.ras ? "" : `RAS / BRAF <b>（不可省略）</b>${C("D-01")}<br>`}胚系检测（Lynch）${C("E-09 · LLM 推断")}</div></div>` + T(["项目","日期 · 机构","结果","参考范围","证据"],[
         ["CEA","2026-10-02 · 外院","8.6 ng/mL ↑","＜ 5 ng/mL",C("E-07")],
         ["CEA","2026-11-28 · 本院","<b>12.1 ng/mL ↑</b>（评估采用）","＜ 5 ng/mL",C("E-08","R-01")]])],
       ["临床分期", T(["分期要素","当前判断","依据"],[
         ["T","待评估（需结合 CT 浸润深度或术后病理）","E-01 仅提示肿块"],
         ["N","<b>待定</b>","E-02 不确定（Stop 终检退回后修订）"],
         ["M","腹部未见转移；胸部未评估","建议补充胸部 CT"]]) + `<p class="imp">资料不足以给出完整 TNM 分期，报告不做推断。</p>`],
-      ["综合诊断意见", `<ol><li>升结肠腺癌，中分化（病理确诊）${C("E-03")}</li><li>错配修复缺陷（dMMR）${C("E-05","R-02")}；Lynch 综合征<b>可能</b>，待胚系检测${C("E-10")}</li><li>分子分型：${c.ras ? `RAS / BRAF 野生型${C("E-11")}` : `RAS / BRAF <b>未检测</b>（医生记录偏离）${C("D-01")}`}</li><li>区域淋巴结性质待定，分期待进一步评估${C("E-02")}</li></ol>`],
+      ["综合诊断意见", `<ol><li>升结肠腺癌，中分化（病理确诊）${C("E-03")}</li><li>错配修复缺陷（dMMR）${C("E-05","R-02")}；Lynch 综合征<b>可能</b>，待胚系检测${C("E-09")}</li><li>分子分型：${c.ras ? `RAS / BRAF 野生型${C("E-10")}` : `RAS / BRAF <b>未检测</b>（医生记录偏离）${C("D-01")}`}</li><li>区域淋巴结性质待定，分期待进一步评估${C("E-02")}</li></ol>`],
       ["证据冲突说明", `<ol><li><b>MMR</b>：IHC = dMMR vs 病理 AI = MSS（越界）→ 采信 IHC${C("R-02")}；提示 Lynch 综合征可能，建议胚系检测；<b>需医生确认</b>。</li><li><b>CEA</b>：两次检测时间不同，属假冲突；两值并存，按最新值 12.1 ng/mL 评估${C("R-01")}。</li></ol>`, "conf"],
       ["检查与控费", T(["批次","检查","开具理由","结果"],[
         ["① 首诊","腹部增强 CT","—","升结肠占位（E-01）"],
         ["② CT 异常","结肠镜活检 + IHC、CEA","需要组织学确诊","腺癌、dMMR（E-03 / E-05）"],
-        ["③ 病理确诊",c.ras ? "RAS / BRAF" : "RAS / BRAF（医生暂缓）","结直肠癌必检项缺失（E-09）",c.ras ? "野生型（E-11）" : "记录偏离（D-01）"],
+        ["③ 病理确诊",c.ras ? "RAS / BRAF" : "RAS / BRAF（医生暂缓）","结直肠癌必检项缺失（K-02）",c.ras ? "野生型（E-10）" : "记录偏离（D-01）"],
         ["未开具","PET-CT、腹部 MRI","不改变当前诊断决策","—"]])],
       ["后续建议", T(["建议","优先级","依据"],[
-        ...(c.ras ? [] : [["KRAS / NRAS / BRAF 检测","<b>必须</b>","结直肠癌必检项（E-09）；影响抗 EGFR 治疗选择"]]),
-        ["胚系检测（MLH1 / PMS2 等）+ 遗传咨询","建议","dMMR 提示 Lynch 综合征可能（E-10）"],
+        ...(c.ras ? [] : [["KRAS / NRAS / BRAF 检测","<b>必须</b>","结直肠癌必检项（K-02）；影响抗 EGFR 治疗选择"]]),
+        ["胚系检测（MLH1 / PMS2 等）+ 遗传咨询","建议","dMMR 提示 Lynch 综合征可能（E-09）"],
         ["胸部 CT 平扫","建议","完成 M 分期"],
         ["MDT 讨论手术与围手术期方案","建议","dMMR 状态影响辅助治疗与免疫治疗选择"]])],
       ["免责声明", "本报告为辅助决策参考，诊断与治疗以临床医生判断为准。"]
@@ -1132,8 +1370,14 @@ liver: {
     E("E-03","肝脏背景","肝硬化背景（p=0.90）","RADAR · CT","工具","已入账"),
     S("sub"),
     L("kb","知识库 SubAgent（Agentic RAG）","① 定位入口 → ② 扩展鉴别 → ③ 找鉴别点：非环形强化 + 廓清指向肝细胞癌而非肝内胆管癌；乙肝 20 年（问诊）属高危人群，LI-RADS 适用。",{tool:{name:"query_kb → expand_differential → find_discriminators",args:{text:"肝 占位 动脉期非环形高强化 门脉期廓清"},result:{candidates:[{name:"肝细胞癌",score:0.91},{name:"肝内胆管癌",score:0.22}],discriminators:[{feature:"动脉期强化",HCC:"非环形",ICC:"环形",observed:"非环形"},{feature:"AFP",HCC:"常升高",ICC:"—",observed:"860 ng/mL"}],li_rads:"LR-5"}}}),
-    V("art",{tool:"find_discriminators", tags:[{text:"LI-RADS LR-5",tone:"bad"}]}),
-    E("E-06","诊断名称","LI-RADS LR-5（≥ 2 cm + 非环形高强化 + 廓清）","LI-RADS v2018 · 知识库","指南","已入账"),
+    K("kg","K-01","知识图谱 · 鉴别扩展",KP("肝 · 富血供占位","鉴别","肝细胞癌 0.91")+"<br>"+KP("肝 · 富血供占位","鉴别","肝内胆管癌 0.22")+"<br>鉴别点：强化方式（非环形 vs 环形）、AFP","KG · expand_differential"),
+    K("gl","K-02","ACR LI-RADS v2018 · CT/MRI 诊断表","高危人群中 ≥ 2 cm，动脉期非环形高强化 + 非周边廓清 → LR-5，可不经活检做出临床诊断。","LI-RADS v2018 · 诊断表（要点摘要）"),
+    K("tb","K-03","教科书图文对 · 肝细胞癌典型强化","图注：动脉期病灶明显强化，门脉期强化低于周围肝实质（廓清）。<br>与本例动脉期 / 门脉期对照相似度 <b>0.89</b>","《医学影像学》插图（示意）"),
+    V("art",{tool:"find_discriminators", tags:[{text:"LI-RADS LR-5",tone:"bad"},{text:"教科书图文对 0.89",tone:"ok"}]}),
+    E("K-01","鉴别点","非环形强化 → 支持肝细胞癌，不支持肝内胆管癌","知识图谱","图谱","已入账"),
+    E("K-02","诊断标准","LI-RADS LR-5 判读标准（高危人群适用）","LI-RADS v2018 · 知识库","指南","已入账"),
+    E("K-03","典型表现","教科书典型图：快进快出，与本例一致（0.89）","《医学影像学》图文对","图文对","已入账"),
+    E("E-06","诊断名称","LI-RADS LR-5（≥ 2 cm + 非环形高强化 + 廓清）","RADAR 特征 + K-02","指南","已入账"),
     S("gate"),
     L("main","阶段门控：CT 异常，但影像已很典型",GATE("LR-5：高危人群中肝细胞癌可凭影像临床诊断，<b>不需要穿刺</b>；只差一项血清学佐证"),{tone:"warn"}),
     L("rec","检查推荐 Agent（Skill ④ 最小必要检查）",`<table class="mini">
@@ -1151,7 +1395,9 @@ liver: {
     E("E-05","诊断名称","既往病历：肝癌待排","病历 · 抽取","工具","已入账"),
     S("conflict"),
     L("ledger","① 冲突检测","同一检测项「诊断名称」：病历写「肝癌」（E-05），影像判读为「肝细胞癌」（E-06）",{tone:"warn"}),
-    L("main","① 冲突检测：知识库层级校验","查询知识图谱：肝细胞癌 <code>is_a</code> 肝癌，上位路径可达 → 父子疾病<b>不算冲突</b>，采用更具体的子类。",{tone:"ok",tool:{name:"check_hierarchy",args:{a:"肝癌",b:"肝细胞癌"},result:{reachable:true,path:"肝细胞癌 → 肝癌"}}}),
+    L("kb","① 冲突检测：知识库层级校验","知识库 SubAgent 查询知识图谱：肝细胞癌 <code>is_a</code> 肝癌，上位路径可达 → 父子疾病<b>不算冲突</b>，采用更具体的子类。",{tone:"ok",tool:{name:"check_hierarchy",args:{a:"肝癌",b:"肝细胞癌"},result:{reachable:true,path:"肝细胞癌 → 肝癌"}}}),
+    K("kg","K-04","知识图谱 · 层级校验",KP("肝细胞癌","is_a","原发性肝癌","is_a","肝癌")+"<br>上位路径可达 → 父子疾病，不算冲突","KG · check_hierarchy"),
+    E("K-04","层级关系","肝细胞癌 is_a 肝癌（上位路径可达）","知识图谱","图谱","已入账"),
     U("E-05",{st:"已消解"}),
     S("gate"),
     L("main","阶段门控：早停","CT 特征典型（E-01 / E-02 / E-06）+ 肝硬化背景（E-03）+ AFP 升高（E-04），三者一致 → <b>已达决策充分性阈值</b>。<br>不推荐肝穿刺活检和分子检测。",{tone:"ok"}),
@@ -1174,13 +1420,13 @@ liver: {
         ["病灶大小","4.2 cm（≥ 2 cm）","✓"],
         ["动脉期非环形高强化","有","✓"],
         ["非周边廓清","有","✓"],
-        ["包膜强化","延迟期未评估","—"]]) + `<p class="imp"><b>判读：</b>LR-5（确定为肝细胞癌）${C("E-06")}，适用前提：肝硬化 / 慢性乙肝高危人群 ✓</p>`],
+        ["包膜强化","延迟期未评估","—"]]) + `<p class="imp"><b>判读：</b>LR-5（确定为肝细胞癌）${C("E-06","K-02")}，适用前提：肝硬化 / 慢性乙肝高危人群 ✓</p>`],
       ["实验室检查", T(["项目","结果","参考范围","证据"],[["AFP","<b>860 ng/mL ↑</b>","＜ 20 ng/mL",C("E-04")]])],
       ["综合诊断意见",`<ol><li>肝右叶 S7 肝细胞癌（<b>临床诊断</b>，LI-RADS LR-5）${C("E-06")}；AFP 显著升高佐证${C("E-04")}</li><li>乙肝相关肝硬化${C("E-03")}</li></ol>`],
       ["鉴别诊断", T(["候选","鉴别要点","结论"],[
-        ["肝内胆管癌","典型为环形强化、延迟期渐进强化；本例非环形强化且 AFP 明显升高","不支持"],
+        ["肝内胆管癌","典型为环形强化、延迟期渐进强化；本例非环形强化且 AFP 明显升高","不支持" + C("K-01")],
         ["肝血管瘤","典型为周边结节样强化、向心性填充、无廓清；本例有廓清","不支持"]])],
-      ["证据冲突说明",`病历「肝癌」与影像「肝细胞癌」在知识图谱中为父子疾病（肝细胞癌属于肝癌），<b>不算冲突</b>，采用更具体的子类。`, "conf"],
+      ["证据冲突说明",`病历「肝癌」与影像「肝细胞癌」在知识图谱中为父子疾病（肝细胞癌属于肝癌），<b>不算冲突</b>，采用更具体的子类${C("K-04")}。`, "conf"],
       ["检查与控费", T(["环节","处理","结果"],[
         ["① 首诊","多期增强 CT（输入检查一次通过）","S7 占位，LI-RADS LR-5"],
         ["② CT 异常","只补 AFP 抽血 + 调取既往病历","AFP 860 ng/mL，佐证肝细胞癌"],
@@ -1221,6 +1467,10 @@ pancreas: {
     E("E-02","胰管","远端胰管扩张（p=0.84）","RADAR · CT","工具","已入账"),
     S("sub"),
     L("kb","知识库 SubAgent","沿「鉴别」边取出候选疾病，并找鉴别点。",{tool:{name:"expand_differential → find_discriminators",args:{disease:"胰腺导管腺癌"},result:{differential:["胰腺导管腺癌","肿块型慢性胰腺炎","自身免疫性胰腺炎"],discriminators:[{item:"血清 IgG4",note:"自身免疫性胰腺炎常升高"},{item:"多点取材组织学",note:"定性的关键证据"}]}}}),
+    K("kg","K-01","知识图谱 · 鉴别扩展",KP("胰腺导管腺癌","鉴别","肿块型慢性胰腺炎")+"<br>"+KP("胰腺导管腺癌","鉴别","自身免疫性胰腺炎")+"<br>鉴别点：血清 IgG4、多点取材组织学","KG · expand_differential"),
+    K("tb","K-02","教科书图文对 · 胰腺低密度占位","图注：胰体尾乏血供低密度肿块伴上游胰管扩张，导管腺癌典型表现。<br>与本例 CT 相似度 <b>0.84</b>；肿块型胰腺炎对照图 0.61","《医学影像学》插图（示意）"),
+    E("K-01","鉴别诊断","候选：导管腺癌 / 肿块型慢性胰腺炎 / 自身免疫性胰腺炎","知识图谱","图谱","已入账"),
+    E("K-02","典型表现","教科书典型图：导管腺癌 0.84 ＞ 肿块型胰腺炎 0.61","《医学影像学》图文对","图文对","已入账"),
     S("gate"),
     L("main","阶段门控：CT 异常 → 需要组织学定性",GATE("胰体尾占位 + 胰管扩张（E-01 / E-02），鉴别涉及癌与胰腺炎 → 只推荐定性所必需的检查"),{tone:"warn"}),
     L("rec","检查推荐 Agent（Skill ④ 最小必要检查）",`<table class="mini">
@@ -1247,8 +1497,11 @@ pancreas: {
     V("ct",{tool:"detect_conflict", tags:[{text:"与活检结论冲突（E-03）",tone:"bad"}]}),
     L("ledger","① 冲突检测","跨模态：组织学不一致 —— E-01 倾向导管腺癌，E-03 未见癌",{tone:"warn"}),
     L("main","① 冲突检测：判断真假（LLM）","可能是取样部位不同（穿刺未命中病灶），但<b>无法确认</b> → 不能按假冲突处理，按<b>真冲突</b>进入裁决。"),
-    L("judge","② 裁决 Agent（独立上下文，只看 E-01 / E-03 / E-04）","层级上病理检测 › CT AI，但 E-03 受取材量限制：「未见癌」不等于「排除癌」；E-04 CA19-9 升高支持 E-01。<br>→ 双方都不足以压倒对方，<b>不能裁决</b>。",{tone:"warn"}),
-    L("judge","④ 上报医生（流程中断）",`结论直接决定「手术评估」还是「随访」，属于<b>不能裁决且影响治疗</b>，按 Skill ⑥ 上报。<div class="tri"><div><b>条件化建议</b>若为导管腺癌 → 可切除性评估、MDT；若为肿块型胰腺炎 → 随访复查</div><div><b>破局检查</b>① 重复 EUS-FNB 多点取材（首选）② 血清 IgG4</div><div><b>需要医生决定</b>选择后写回账本</div></div>`,{tone:"bad"}),
+    L("kb","知识库 SubAgent（为裁决取证）","检索「影像高度怀疑 + 活检阴性」的指南处理意见，供裁决 Agent 引用。",{tool:{name:"query_kb",args:{text:"EUS 活检阴性 影像怀疑胰腺癌"},result:{doc:"NCCN Pancreatic Adenocarcinoma",version:"示意",hit:"negative biopsy does not exclude malignancy → repeat EUS-guided sampling"}}}),
+    K("gl","K-03","NCCN 胰腺癌指南 · 活检阴性的处理","影像高度怀疑而 EUS 活检阴性时，不能据此排除恶性，建议重复 EUS 引导取材。","NCCN Pancreatic Adenocarcinoma（要点摘要 · 版本示意）"),
+    E("K-03","活检阴性","活检阴性不排除恶性，建议重复 EUS 取材","NCCN 指南 · 知识库","指南","已入账"),
+    L("judge","② 裁决 Agent（独立上下文，只看 E-01 / E-03 / E-04 / K-03）","层级上病理检测 › CT AI，但 E-03 受取材量限制：「未见癌」不等于「排除癌」（K-03）；E-04 CA19-9 升高支持 E-01。<br>→ 双方都不足以压倒对方，<b>不能裁决</b>。",{tone:"warn"}),
+    L("judge","④ 上报医生（流程中断）",`结论直接决定「手术评估」还是「随访」，属于<b>不能裁决且影响治疗</b>，按 Skill ⑥ 上报。<div class="tri"><div><b>条件化建议</b>若为导管腺癌 → 可切除性评估、MDT；若为肿块型胰腺炎 → 随访复查</div><div><b>破局检查</b>① 重复 EUS-FNB 多点取材（首选，K-03）② 血清 IgG4</div><div><b>需要医生决定</b>选择后写回账本</div></div>`,{tone:"bad"}),
     E("R-01","病变性质","组织学冲突无法裁决，已上报医生","裁决 Agent","裁决","待定"),
     ASK("冲突无法自动裁决，请医生决定下一步","",[
       {label:"重复 EUS-FNB 多点取材（模拟回报）", set:{rebiopsy:true}, steps:[
@@ -1284,13 +1537,13 @@ pancreas: {
         ["胰体尾","3.1 cm 低密度占位，边界不清（图 1）","p = 0.86，倾向导管腺癌",C("E-01")],
         ["胰管","病灶远端胰管扩张","p = 0.84",C("E-02")]])],
       ["病理学发现", T(["标本","结果","局限","证据"],[
-        ["EUS-FNA（首次）","纤维组织增生伴慢性炎，未见肿瘤细胞","送检组织少量，「未见癌」≠「排除癌」",C(c.rebiopsy ? "E-03 · 未采信" : "E-03")],
+        ["EUS-FNA（首次）","纤维组织增生伴慢性炎，未见肿瘤细胞","送检组织少量，「未见癌」≠「排除癌」" + C("K-03"),C(c.rebiopsy ? "E-03 · 未采信" : "E-03")],
         ...(c.rebiopsy ? [["EUS-FNB（重复，3 处）","<b>导管腺癌，中分化</b>；2/3 处阳性（图 2）","—",C("E-05")]] : [])])],
       ["实验室检查", T(["项目","结果","参考范围","证据"],[["CA19-9","<b>286 U/mL ↑</b>","＜ 37 U/mL",C("E-04")]])],
       ["鉴别诊断", T(["候选","支持点","不支持点 / 待查"],[
         ["胰腺导管腺癌","低密度占位 + 远端胰管扩张 + CA19-9 升高" + (c.rebiopsy ? " + FNB 阳性" : ""),c.rebiopsy ? "—" : "首次活检未见癌（组织量少）"],
         ["肿块型慢性胰腺炎","首次活检见纤维化伴慢性炎",c.rebiopsy ? "FNB 已见癌，排除" : "CA19-9 明显升高不典型"],
-        ["自身免疫性胰腺炎","—",c.rebiopsy ? "FNB 已见癌，排除" : "血清 IgG4 未检测"]])],
+        ["自身免疫性胰腺炎","—",c.rebiopsy ? "FNB 已见癌，排除" : "血清 IgG4 未检测"]]) + `<p class="imp">鉴别候选来自知识图谱${C("K-01")}；CT 与导管腺癌教科书典型图更相似${C("K-02")}。</p>`],
       ["综合诊断意见", c.rebiopsy
         ? `<ol><li>胰体尾导管腺癌，中分化（<b>病理确诊</b>）${C("E-05")}</li><li>CA19-9 升高${C("E-04")}</li><li>可切除性待评估</li></ol>`
         : `<b>诊断待定</b>：胰腺导管腺癌与肿块型胰腺炎待鉴别${C("R-01","D-01")}，需 MDT 决定。`],
@@ -1304,7 +1557,7 @@ pancreas: {
         ["未开具","PET-CT；血清 IgG4（备选）","不改变当前决策","—"]])],
       ["后续建议", c.rebiopsy
         ? T(["建议","优先级","依据"],[["胰腺薄层 CT / MRI 评估血管侵犯","必须","可切除性分级"],["胸部 CT","必须","排除远处转移"],["MDT 讨论：手术或新辅助治疗","必须","病理确诊导管腺癌"]])
-        : T(["条件","建议","依据"],[["若为导管腺癌","可切除性评估 → MDT","E-01 / E-04"],["若为肿块型胰腺炎","3 个月后复查 CT 与 CA19-9","E-03"],["破局检查（首选）","重复 EUS-FNB 多点取材","定性的关键证据"],["破局检查（补充）","血清 IgG4","鉴别自身免疫性胰腺炎"]])],
+        : T(["条件","建议","依据"],[["若为导管腺癌","可切除性评估 → MDT","E-01 / E-04"],["若为肿块型胰腺炎","3 个月后复查 CT 与 CA19-9","E-03"],["破局检查（首选）","重复 EUS-FNB 多点取材","活检阴性不排除恶性（K-03）"],["破局检查（补充）","血清 IgG4","鉴别自身免疫性胰腺炎"]])],
       ["免责声明","本报告为辅助决策参考，诊断与治疗以临床医生判断为准。"]
     ]})
 }
@@ -1314,7 +1567,10 @@ pancreas: {
 const RAIL = [["input","输入检查"],["main","主 Agent"],["sub","模态取证"],["post","PostToolUse"],["ledger","证据账本"],["conflict","冲突处理"],["gate","阶段门控"],["draft","起草报告"],["stop","Stop 终检"],["sign","医生签发"]];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const STC = {"已入账":"s-in","并存":"s-in","不确定":"s-warn","待确认":"s-warn","待定":"s-warn","OOD":"s-bad","偏离":"s-bad","采信":"s-ok","已消解":"s-ok","未采信":"s-off"};
-const TYC = {"LLM 推断":"ty-llm","裁决":"ty-adj","医生":"ty-doc","指南":"ty-gl"};
+const TYC = {"LLM 推断":"ty-llm","裁决":"ty-adj","医生":"ty-doc","指南":"ty-gl","图文对":"ty-tb","图谱":"ty-kg"};
+const SUBS = [["img","影像"],["path","病理"],["emr","病历"],["mol","分子"],["kb","知识库","kb"],["judge","裁决","dec"],["rec","检查推荐","dec"]];
+const KBT = {gl:"指南", tb:"教科书图文对", kg:"知识图谱"};
+const TBIMG = `<svg viewBox="0 0 54 42"><rect width="54" height="42" fill="#2a2f2c"/><ellipse cx="27" cy="21" rx="20" ry="15" fill="#5b625d"/><ellipse cx="22" cy="19" rx="7" ry="6" fill="#8a918b"/><circle cx="33" cy="24" r="4" fill="#c9cec6"/><rect x="3" y="3" width="14" height="4" rx="1" fill="#0f766e"/></svg>`;
 let cur = "colon", runId = 0, ledger = [], ctx = {}, nSteps = 0, visited = new Set(), railOn = null, railWarn = false;
 let vlist = [], vcur = null, vmarks = {}, vbad = new Set(), vwarn = new Set();
 const spd = () => parseFloat($("#speed").value);
@@ -1394,10 +1650,16 @@ function moveInk(){
 addEventListener("resize", moveInk);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveInk);
 
+function renderSabar(){
+  $("#sabar").innerHTML = `<b>SubAgent 调度</b>${SUBS.map(([k, n, cls]) => { const c = ctx.sub[k] || 0, ev = ctx.subEv[k] || 0;
+    return `<span class="sa ${cls || ""} ${ctx.subOn === k ? "on" : c ? "done" : ""}"><i></i>${n}<em>${c ? `${c} 次${ev ? ` · ${ev} 条证据` : ""}` : "待命"}</em></span>`; }).join("")}<small>每个 SubAgent 独立上下文，只交回摘要 + 证据 ID</small>`;
+}
 function reset(){
-  runId++; ledger = []; ctx = {stops:0, stopFail:0, orders:[]}; nSteps = 0; visited = new Set(); railOn = null;
+  runId++; ledger = []; ctx = {stops:0, stopFail:0, orders:[], sub:{}, subEv:{}, subOn:null, kb:0}; nSteps = 0; visited = new Set(); railOn = null;
   vlist = [...CASES[cur].init]; vcur = null; vmarks = {}; vbad = new Set(); vwarn = new Set();
-  renderTabs(); renderOrders(); setRail(null); renderStrip(); renderViewer(null);
+  renderTabs(); renderOrders(); setRail(null); renderStrip(); renderViewer(null); renderSabar();
+  $("#kbhits").innerHTML = `<div class="idle">知识库 SubAgent 检索到的指南段落、教科书图文对与图谱路径显示在这里</div>`;
+  $("#kcount").textContent = "指南 · 教科书图文对 · 知识图谱";
   $("#log").innerHTML = `<div class="idle">点击「开始演示」</div>`;
   $("#ledger").innerHTML = `<div class="idle">证据入账后显示在这里</div>`;
   $("#report").innerHTML = ""; $("#clock").textContent = "0 步"; $("#lcount").textContent = "0 条";
@@ -1416,11 +1678,12 @@ function reportHTML(r){
   const c = CASES[cur];
   const figs = (r.figs || []).filter(([k]) => vlist.includes(k) && c.imgs[k].src);
   const cnt = st => ledger.filter(e => e.st === st).length;
+  const kk = ledger.filter(e => /^K-/.test(e.id)).length;
   const ev = ledger.filter(e => /^E-/.test(e.id)).length, rr = ledger.filter(e => /^R-/.test(e.id)).length, dd = ledger.filter(e => /^D-/.test(e.id)).length;
   const now = new Date(), pad = n => String(n).padStart(2, "0");
   const ts = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
   const trace = `<div class="trace">
-    <span><b>${ev}</b>条证据</span><span><b>${rr}</b>条裁决记录</span>${dd ? `<span><b>${dd}</b>条医生决定</span>` : ""}
+    <span><b>${ev}</b>条患者证据</span><span><b>${kk}</b>条知识证据</span><span><b>${rr}</b>条裁决记录</span>${dd ? `<span><b>${dd}</b>条医生决定</span>` : ""}
     <span class="bd s-ok">采信 ${cnt("采信")}</span><span class="bd s-off">未采信 ${cnt("未采信")}</span>
     <span class="bd s-warn">不确定 / 待确认 ${cnt("不确定") + cnt("待确认") + cnt("待定")}</span>
     <span class="bd s-in">LLM 推断 ${ledger.filter(e => e.type === "LLM 推断").length}</span>
@@ -1479,9 +1742,22 @@ async function exec(s, my){
       $("#clock").textContent = (++nSteps) + " 步";
       if (/^Stop 终检/.test(s.title)) { ctx.stops++; if (s.tone === "bad") ctx.stopFail++; }
       const r = railFor(s); if (r) setRail(r, s.tone === "bad");
+      if (SUBS.some(x => x[0] === s.who)) { ctx.sub[s.who] = (ctx.sub[s.who] || 0) + 1; ctx.subOn = s.who; renderSabar(); }
+      else if (s.who === "main" || s.who === "doctor") { ctx.subOn = null; renderSabar(); }
       await wait(s.tone === "bad" ? 1000 : 720, my); break;
     }
-    case "add": ledger.push({...s.e}); renderLedger(s.e.id); await wait(300, my); break;
+    case "add":
+      ledger.push({...s.e}); renderLedger(s.e.id);
+      if (ctx.subOn) { ctx.subEv[ctx.subOn] = (ctx.subEv[ctx.subOn] || 0) + 1; renderSabar(); }
+      await wait(300, my); break;
+    case "kb": {
+      const box = $("#kbhits"); if (!ctx.kb) box.innerHTML = "";
+      const body = s.kind === "tb" ? `<div class="tbrow">${TBIMG}<div>${s.body}</div></div>` : s.body;
+      box.insertAdjacentHTML("beforeend", `<div class="kc ${s.kind}"><div class="kh"><em>${KBT[s.kind]}</em><b>${s.title}</b><span class="kid">${s.id}</span></div>${body}<span class="ks">${s.src}</span></div>`);
+      box.scrollTop = box.scrollHeight;
+      $("#kcount").textContent = `${++ctx.kb} 条命中`;
+      await wait(650, my); break;
+    }
     case "upd": { const e = ledger.find(x => x.id === s.id); Object.assign(e, s.p); renderLedger(s.id); await wait(300, my); break; }
     case "ask": {
       const el = push(`<div class="ask"><b>⏸ ${s.q}</b>${s.body ? `<div>${s.body}</div>` : ""}<div class="opts">${s.opts.map((o, i) => `<button class="btn btn--sm ${i ? "btn--ghost" : ""}" data-i="${i}">${o.label}</button>`).join("")}</div></div>`);
