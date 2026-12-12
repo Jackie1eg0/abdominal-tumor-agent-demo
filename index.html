@@ -582,12 +582,12 @@ table.led td.nd{font-family:var(--sans);font-weight:700;font-size:.72rem}
     </div>
     <figure class="fig arch-fig reveal">
       <div class="fig-scroll">
-<svg class="lineart" viewBox="0 0 1100 700" role="img" aria-label="总体架构线稿：病例诊断与证据冲突处理两条流程，经证据账本相连">
+<svg class="lineart" viewBox="0 0 1100 670" role="img" aria-label="总体架构线稿：病例诊断与证据冲突处理两条流程，经证据账本相连">
 <defs>
 <marker id="aG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2452c8"/></marker>
 <marker id="aW" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#d1502b"/></marker>
 </defs>
-<rect x="12" y="26" width="1076" height="666" rx="16" fill="none" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="6 5"/>
+<rect x="12" y="26" width="1076" height="636" rx="16" fill="none" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="6 5"/>
 <rect x="32" y="13" width="292" height="26" rx="13" fill="#0f172a"/>
 <g fill="none" stroke="#fff" stroke-width="1.4"><circle cx="50" cy="26" r="3.5"/><path d="M50,22.5 V18 M53.5,26 H58 M50,29.5 V34 M46.5,26 H42"/></g>
 <text class="tx tab" x="66" y="30.5">主 Agent · 7 Skills × 17 MCP · 3 Hooks</text>
@@ -595,8 +595,8 @@ table.led td.nd{font-family:var(--sans);font-weight:700;font-size:.72rem}
 <!-- 两个泳道面板 -->
 <rect x="36" y="50" width="1028" height="190" rx="12" fill="#f5f8fe" stroke="#dbe4f7"/>
 <circle cx="980" cy="70" r="4" fill="#2452c8"/><text class="tx lane g" x="1048" y="74.5" text-anchor="end">病例诊断</text>
-<rect x="290" y="392" width="620" height="240" rx="12" fill="#fdf6f2" stroke="#f3d3c4"/>
-<circle cx="806" cy="412" r="4" fill="#d1502b"/><text class="tx lane w" x="896" y="416.5" text-anchor="end">证据冲突处理</text>
+<rect x="150" y="384" width="900" height="214" rx="12" fill="#fdf6f2" stroke="#f3d3c4"/>
+<circle cx="928" cy="404" r="4" fill="#d1502b"/><text class="tx lane w" x="1034" y="408.5" text-anchor="end">证据冲突处理</text>
 
 <!-- 唯一的长回路：阶段门控补检 → 回到资料入口 -->
 <path d="M720,104 V66 H110 V98" fill="none" stroke="#d1502b" stroke-width="1.3" stroke-dasharray="5 4" opacity=".85" marker-end="url(#aW)"/>
@@ -666,70 +666,69 @@ table.led td.nd{font-family:var(--sans);font-weight:700;font-size:.72rem}
 <text class="tx small" x="835" y="118" text-anchor="middle" fill="#b45309">Stop 终检</text>
 
 <!-- 证据账本（S2 写入，S3 读取） -->
-<g class="step" data-s="ledger"><g transform="translate(600,290)">
-<rect x="-170" y="-42" width="340" height="84" rx="10" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
-<text x="-154" y="-20" font-size="13" font-weight="800" fill="#0f172a">证据账本</text>
-<text x="-90" y="-20" font-size="10" fill="#94a3b8">证据 ID · 来源 · 状态</text>
-<g font-size="8.5" font-weight="800" fill="#475569" font-family="ui-monospace,Menlo,monospace"><text x="-154" y="2">E-01</text><text x="-154" y="20">E-04</text><text x="-154" y="37">R-02</text></g>
-<path d="M-110,-1 h150 M-110,17 h120 M-110,34 h140" stroke="#e2e8f0" stroke-width="2.4" stroke-linecap="round"/>
-<rect x="96" y="-8" width="56" height="13" rx="3" fill="#e8eefc" stroke="#b8c8f3"/><text x="124" y="1.5" text-anchor="middle" font-size="8" font-weight="800" fill="#183a8e">采信</text>
-<rect x="96" y="10" width="56" height="13" rx="3" fill="#f7efdc" stroke="#ddc88f"/><text x="124" y="19.5" text-anchor="middle" font-size="8" font-weight="800" fill="#7a5f1f">不确定</text>
-<rect x="96" y="27" width="56" height="13" rx="3" fill="#fdf0ea" stroke="#f3c4b0"/><text x="124" y="36.5" text-anchor="middle" font-size="8" font-weight="800" fill="#a23a17">裁决</text>
+<g class="step" data-s="ledger"><g transform="translate(600,307)">
+<rect x="-280" y="-55" width="560" height="110" rx="10" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+<text x="-262" y="-32" font-size="14" font-weight="800" fill="#0f172a">证据账本</text>
+<text x="-194" y="-32" font-size="10" fill="#94a3b8">每条证据：证据 ID · 检测项 · 内容 · 来源 · 状态</text>
+<g font-size="8.5" font-weight="800" fill="#94a3b8"><text x="-262" y="-14">ID</text><text x="-216" y="-14">检测项</text><text x="-146" y="-14">证据内容</text><text x="98" y="-14">来源</text><text x="216" y="-14">状态</text></g>
+<path d="M-268,10 H268" stroke="#f1f5f9"/><text x="-262" y="7" font-size="9.5" font-weight="800" fill="#475569" font-family="ui-monospace,Menlo,monospace">E-01</text><text x="-216" y="7" font-size="10" font-weight="800" fill="#2452c8">病变性质</text><text x="-146" y="7" font-size="10.5" fill="#334155">升结肠肿块，倾向恶性 p=0.91</text><text x="98" y="7" font-size="9.5" fill="#94a3b8">RADAR · CT</text><rect x="200" y="-3" width="62" height="15" rx="7.5" fill="#e8eefc" stroke="#b8c8f3"/><text x="231" y="7.5" text-anchor="middle" font-size="9" font-weight="800" fill="#183a8e">采信</text>
+<path d="M-268,29 H268" stroke="#f1f5f9"/><text x="-262" y="26" font-size="9.5" font-weight="800" fill="#475569" font-family="ui-monospace,Menlo,monospace">E-04</text><text x="-216" y="26" font-size="10" font-weight="800" fill="#2452c8">MMR 状态</text><text x="-146" y="26" font-size="10.5" fill="#334155">AI 预测 MSS（越出适用范围）</text><text x="98" y="26" font-size="9.5" fill="#94a3b8">MSI 模型</text><rect x="200" y="16" width="62" height="15" rx="7.5" fill="#f1f5f9" stroke="#cbd5e1"/><text x="231" y="26.5" text-anchor="middle" font-size="9" font-weight="800" fill="#64748b">未采信</text>
+<text x="-262" y="45" font-size="9.5" font-weight="800" fill="#475569" font-family="ui-monospace,Menlo,monospace">R-02</text><text x="-216" y="45" font-size="10" font-weight="800" fill="#2452c8">MMR 状态</text><text x="-146" y="45" font-size="10.5" fill="#334155">采信 IHC（dMMR）</text><text x="98" y="45" font-size="9.5" fill="#94a3b8">裁决 Agent</text><rect x="200" y="35" width="62" height="15" rx="7.5" fill="#fdf0ea" stroke="#f3c4b0"/><text x="231" y="45.5" text-anchor="middle" font-size="9" font-weight="800" fill="#a23a17">裁决</text>
 </g></g>
 <g fill="none" stroke="#2452c8" stroke-width="1.7" marker-end="url(#aG)">
-<path data-r="l-in" data-to="ledger" d="M480,230 V246"/>
-<path data-r="l-g" data-to="gate" d="M720,247 V232"/>
+<path data-r="l-in" data-to="ledger" d="M480,230 V249"/>
+<path data-r="l-g" data-to="gate" d="M720,250 V232"/>
 </g>
-<text class="tx small g" x="490" y="243">写入</text>
-<text class="tx small g" x="730" y="243">证据充分性</text>
+<text class="tx small g" x="490" y="245">写入</text>
+<text class="tx small g" x="730" y="245">证据充分性</text>
 
-<!-- 冲突处理：2×2，只连相邻 -->
+<!-- 冲突处理：扁平 2×2，只连相邻 -->
 <g fill="none" stroke="#d1502b" stroke-width="1.7" marker-end="url(#aW)">
-<path data-r="l-c" data-to="c1" d="M480,333 V408"/>
-<path data-r="c12" data-to="c2" d="M480,476 V550"/>
-<path data-r="c23" data-to="c3" d="M512,558 L690,474"/>
-<path data-r="c4l" data-to="ledger" d="M720,408 V335"/>
-<path d="M516,584 H680"/>
+<path data-r="l-c" data-to="c1" d="M360,364 V408"/>
+<path data-r="c12" data-to="c2" d="M360,476 V512"/>
+<path data-r="c23" data-to="c3" d="M398,528 L806,470"/>
+<path data-r="c4l" data-to="ledger" d="M840,408 V366"/>
+<path d="M398,548 H802"/>
 </g>
-<path d="M522,440 H686" fill="none" stroke="#2452c8" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#aG)"/>
-<path d="M720,552 V484" fill="none" stroke="#d1502b" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#aW)"/>
-<text class="tx small w" x="490" y="374">入账即检测</text>
-<text class="tx small w" x="710" y="374" text-anchor="end">写回账本</text>
+<path d="M402,440 H806" fill="none" stroke="#2452c8" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#aG)"/>
+<path d="M840,520 V486" fill="none" stroke="#d1502b" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#aW)"/>
+<text class="tx small w" x="370" y="378">入账即检测</text>
+<text class="tx small w" x="830" y="378" text-anchor="end">写回账本</text>
 <text class="tx small g" x="604" y="430" text-anchor="middle">假冲突 · 对齐纠错</text>
-<text class="tx small w" x="470" y="518" text-anchor="end">真冲突</text>
-<text class="tx small w" x="616" y="498" text-anchor="middle">能裁决</text>
-<text class="tx small w" x="598" y="604" text-anchor="middle">不能裁决且影响治疗</text>
-<text class="tx small w" x="730" y="522">医生决定</text>
+<text class="tx small w" x="350" y="500" text-anchor="end">真冲突</text>
+<text class="tx small w" x="604" y="490" text-anchor="middle">能裁决</text>
+<text class="tx small w" x="604" y="568" text-anchor="middle">不能裁决且影响治疗</text>
+<text class="tx small w" x="850" y="508">医生决定</text>
 
-<g class="step" data-s="c1"><g class="la" transform="translate(480,440)">
+<g class="step" data-s="c1"><g class="la" transform="translate(360,440)">
 <rect x="-38" y="-26" width="30" height="40" rx="3" fill="#e8eefc" stroke="#2452c8"/><rect x="8" y="-26" width="30" height="40" rx="3" fill="#fdf0ea" stroke="#d1502b"/>
 <path d="M-32,-17 h18 M-32,-10 h18 M-32,-3 h12" stroke="#2452c8" stroke-width="1.1"/><path d="M14,-17 h18 M14,-10 h18 M14,-3 h12" stroke="#d1502b" stroke-width="1.1"/>
-</g><circle cx="480" cy="460" r="11" fill="#d1502b"/><text class="tx" x="480" y="465" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">≠</text>
-<text class="tx lbl" x="434" y="446" style="text-anchor:end">① 冲突检测</text></g>
+</g><circle cx="360" cy="460" r="11" fill="#d1502b"/><text class="tx" x="360" y="465" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">≠</text>
+<text class="tx lbl" x="314" y="446" style="text-anchor:end">① 冲突检测</text></g>
 
-<g class="step" data-s="c2"><g class="la" transform="translate(480,584)">
+<g class="step" data-s="c2"><g class="la" transform="translate(360,545)">
 <path d="M0,-26 V20 M-12,22 H12 M-28,-16 H28 M-28,-16 L-35,4 M-28,-16 L-21,4 M28,-16 L21,4 M28,-16 L35,4"/>
 <path d="M-38,4 Q-28,15 -18,4 Z M18,4 Q28,15 38,4 Z" fill="#fff"/>
 <circle cx="0" cy="-27" r="3" fill="#0f172a" stroke="none"/>
-</g><text class="tx lbl" x="434" y="590" style="text-anchor:end">② 裁决 Agent</text></g>
+</g><text class="tx lbl" x="314" y="551" style="text-anchor:end">② 裁决 Agent</text></g>
 
-<g class="step" data-s="c3"><g class="la" transform="translate(720,440)">
+<g class="step" data-s="c3"><g class="la" transform="translate(840,440)">
 <rect x="-24" y="-30" width="40" height="54" rx="3" fill="#fff"/>
 <path d="M-18,-21 h26 M-18,-14 h20 M-18,-7 h26 M-18,0 h14" stroke-width="1.1"/>
 <circle cx="12" cy="16" r="12" fill="#e8eefc" stroke="#2452c8"/><path d="M6,16 l4,4 l8,-9" stroke="#2452c8" stroke-width="2"/>
-</g><text class="tx lbl" x="756" y="446" style="text-anchor:start">③ 写裁决记录</text></g>
+</g><text class="tx lbl" x="876" y="446" style="text-anchor:start">③ 写裁决记录</text></g>
 
-<g class="step" data-s="c4"><g class="la" transform="translate(720,586)">
+<g class="step" data-s="c4"><g class="la" transform="translate(840,548)">
 <circle cx="0" cy="-14" r="10" fill="#fdf0ea" stroke="#d1502b"/><path d="M-18,24 v-4 a18,16 0 0 1 36,0 v4 z" fill="#fdf0ea" stroke="#d1502b"/>
 <path d="M0,10 v10 M-5,15 h10" stroke="#d1502b" stroke-width="1.8"/>
-</g><circle cx="738" cy="564" r="8" fill="#d1502b"/><text class="tx" x="738" y="568" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">!</text>
-<text class="tx lbl" x="756" y="592" style="text-anchor:start">④ 上报医生</text></g>
+</g><circle cx="858" cy="526" r="8" fill="#d1502b"/><text class="tx" x="858" y="530" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">!</text>
+<text class="tx lbl" x="876" y="556" style="text-anchor:start">④ 上报医生</text></g>
 
 <!-- MCP layer -->
-<rect x="36" y="652" width="1028" height="30" rx="8" fill="#f1f5f9" stroke="#e2e8f0"/>
-<text class="tx mcp" x="52" y="672">MCP × 17</text>
-<g transform="translate(150,667)" fill="none" stroke="#2452c8" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#e8eefc"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="170" y="671" font-size="11" fill="#475569">M1 CT 影像</text><g transform="translate(268,667)" fill="none" stroke="#2452c8" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#e8eefc"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="288" y="671" font-size="11" fill="#475569">M2 病理切片</text><g transform="translate(386,667)" fill="none" stroke="#2452c8" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#e8eefc"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="406" y="671" font-size="11" fill="#475569">M3 病历抽取</text><g transform="translate(504,667)" fill="none" stroke="#7a4fd0" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#f3eefd"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="524" y="671" font-size="11" fill="#475569">M4 分子解读</text><g transform="translate(622,667)" fill="none" stroke="#7a4fd0" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#f3eefd"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="642" y="671" font-size="11" fill="#475569">M5 知识图谱</text><g transform="translate(740,667)" fill="none" stroke="#d1502b" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#fdf0ea"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="760" y="671" font-size="11" fill="#475569">M6 证据账本</text>
-<text class="tx small n" x="1048" y="671.5" text-anchor="end">3 Hooks · 7 Skills 按需加载</text>
+<rect x="36" y="618" width="1028" height="30" rx="8" fill="#f1f5f9" stroke="#e2e8f0"/>
+<text class="tx mcp" x="52" y="638">MCP × 17</text>
+<g transform="translate(150,633)" fill="none" stroke="#2452c8" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#e8eefc"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="170" y="637" font-size="11" fill="#475569">M1 CT 影像</text><g transform="translate(268,633)" fill="none" stroke="#2452c8" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#e8eefc"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="288" y="637" font-size="11" fill="#475569">M2 病理切片</text><g transform="translate(386,633)" fill="none" stroke="#2452c8" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#e8eefc"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="406" y="637" font-size="11" fill="#475569">M3 病历抽取</text><g transform="translate(504,633)" fill="none" stroke="#7a4fd0" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#f3eefd"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="524" y="637" font-size="11" fill="#475569">M4 分子解读</text><g transform="translate(622,633)" fill="none" stroke="#7a4fd0" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#f3eefd"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="642" y="637" font-size="11" fill="#475569">M5 知识图谱</text><g transform="translate(740,633)" fill="none" stroke="#d1502b" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#fdf0ea"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="760" y="637" font-size="11" fill="#475569">M6 证据账本</text>
+<text class="tx small n" x="1048" y="637.5" text-anchor="end">3 Hooks · 7 Skills 按需加载</text>
 
 <g class="runner" style="opacity:0;transition:opacity .3s"><circle r="10" fill="#2452c8" opacity=".16"/><circle r="5" fill="#2452c8" stroke="#ffffff" stroke-width="2"/></g>
 </svg>
