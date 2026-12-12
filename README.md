@@ -6,7 +6,7 @@
 
 ## 页面结构
 
-　　页面的版式、配色（纸白底 + 墨绿 + 赭红）、字体（DM Sans / Manrope）和交互方式参照 [MediPrism](https://baitian1234.github.io/MediPrism/) 项目页，内容全部替换为本方案。
+　　页面采用「临床蓝」视觉：深色网格首屏，白底与浅灰蓝分区，主色为临床蓝（`#2452c8`），冲突与警示用珊瑚橙（`#d1502b`）；字体为 Plus Jakarta Sans / Inter / JetBrains Mono，内容区统一使用圆角卡片。
 
 <div align="center">
 

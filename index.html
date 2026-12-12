@@ -7,14 +7,14 @@
 <meta name="description" content="腹部肿瘤诊断 Agent：Harness 守卫 + 证据冲突处理，让每一条诊断结论都有据可查。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#171916;--muted:#5f635c;--faint:#92968e;--paper:#fdfdfb;--wash:#f3f4ef;--line:#dfe2da;--line-dark:#c9cdc3;
-  --accent:#28645a;--accent-dark:#194b43;--accent-pale:#e4efeb;--warm:#a05d47;--warm-dark:#7d4433;--warm-pale:#f6ece7;
-  --olive:#8a7f4d;--olive-pale:#f4f2e7;--data:#0e8a70;
-  --sans:"DM Sans","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
-  --display:"Manrope","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+  --ink:#0f172a;--muted:#475569;--faint:#94a3b8;--paper:#ffffff;--wash:#f1f5f9;--line:#e2e8f0;--line-dark:#cbd5e1;
+  --accent:#2452c8;--accent-dark:#183a8e;--accent-pale:#e8eefc;--warm:#d1502b;--warm-dark:#a23a17;--warm-pale:#fdf0ea;
+  --olive:#7a4fd0;--olive-pale:#f3eefd;--data:#0ea5c6;
+  --sans:"Inter","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+  --display:"Plus Jakarta Sans","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
   --ease:cubic-bezier(.2,.8,.2,1);
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -23,13 +23,13 @@ body{margin:0;color:var(--ink);background:var(--paper);font-family:var(--sans);l
 a{color:var(--accent);text-decoration:none}
 h1,h2,h3,p,figure{margin:0}
 b,strong{color:var(--ink);font-weight:700}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:var(--wash);padding:1px 5px;border-radius:4px}
+code{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:var(--wash);padding:1px 5px;border-radius:4px}
 .container{width:100%;max-width:1120px;margin:0 auto;padding:0 1.5rem}
 .narrow{max-width:900px}.centered{text-align:center}
 
 /* nav */
 .progress{position:fixed;top:0;left:0;right:0;z-index:120;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
-.topnav{position:fixed;inset:0 0 auto 0;z-index:90;height:54px;display:flex;align-items:center;background:rgba(253,253,251,.88);border-bottom:1px solid var(--line);backdrop-filter:blur(10px);transform:translateY(-100%);transition:transform 220ms ease}
+.topnav{position:fixed;inset:0 0 auto 0;z-index:90;height:54px;display:flex;align-items:center;background:rgba(255,255,255,.88);border-bottom:1px solid var(--line);backdrop-filter:blur(10px);transform:translateY(-100%);transition:transform 220ms ease}
 .topnav.visible{transform:none}
 .topnav .container{display:flex;align-items:center;justify-content:space-between}
 .topnav-brand{font-family:var(--display);font-weight:800;color:var(--ink)}
@@ -45,10 +45,10 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;bac
 .scroll-to-top svg{width:16px;height:16px;fill:currentColor}
 
 /* hero */
-.hero{position:relative;overflow:hidden;padding:7rem 0 5.5rem;text-align:center;background:#f7f8f4;border-bottom:1px solid var(--line)}
+.hero{position:relative;overflow:hidden;padding:7rem 0 5.5rem;text-align:center;background:#0b1220;border-bottom:1px solid var(--line)}
 .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
-.hero::before{width:520px;height:520px;top:-300px;right:-100px;border:95px solid rgba(40,100,90,.07)}
-.hero::after{width:240px;height:240px;left:-150px;bottom:-120px;background:rgba(160,93,71,.07)}
+.hero::before{width:520px;height:520px;top:-300px;right:-100px;border:95px solid rgba(36,82,200,.07)}
+.hero::after{width:240px;height:240px;left:-150px;bottom:-120px;background:rgba(209,80,43,.07)}
 .hero .container{position:relative;z-index:1}
 .eyebrow-line{display:inline-flex;align-items:center;gap:.65rem;margin-bottom:1.5rem;color:var(--accent);font-family:var(--display);font-size:.8rem;font-weight:800;letter-spacing:.18em}
 .eyebrow-line span{width:28px;height:2px;background:currentColor}
@@ -73,7 +73,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;bac
 .section-title{margin-bottom:.8rem;font-family:var(--display);font-size:2.2rem;font-weight:800;letter-spacing:-.03em;line-height:1.25}
 .section-head{margin-bottom:2.6rem;max-width:940px}
 .section-sub{color:var(--muted);font-size:1.04rem;line-height:1.85}
-.lead{color:#454941;font-size:1.08rem;line-height:2;text-align:left}
+.lead{color:#334155;font-size:1.08rem;line-height:2;text-align:left}
 .lead--short{text-align:center;font-size:1.1rem;line-height:1.9}
 .ov-points{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;margin-top:2rem;text-align:left}
 .ov-points>div{padding-top:.9rem;border-top:2px solid var(--line)}
@@ -94,8 +94,8 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;bac
 .fig-scroll{overflow-x:auto;padding:.5rem 0}
 .lineart{display:block;width:100%;min-width:820px;height:auto;font-family:var(--sans)}
 .lineart [fill="#fff"]{fill:var(--fig-bg)}
-.lineart [fill="#f3f4ef"]{fill:rgba(23,25,22,.04)}
-.lineart .la{fill:none;stroke:#2b2f2a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.lineart [fill="#f1f5f9"]{fill:rgba(15,23,42,.04)}
+.lineart .la{fill:none;stroke:#1e293b;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .lineart .tx{stroke:none;fill:var(--ink)}
 .lineart .lbl{font-size:14px;font-weight:700;text-anchor:middle}
 .lineart .small{font-size:12px;font-weight:700}
@@ -147,9 +147,9 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;bac
 .tech p{color:var(--muted);font-size:.9rem;line-height:1.8}
 .path{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin-top:.9rem;font-size:.8rem;font-weight:700}
 .path span{padding:.22rem .55rem;border-radius:4px;border:1px solid;transition:transform 300ms var(--ease)}
-.path .e{background:var(--accent-pale);border-color:#aac3ba;color:var(--accent-dark)}
-.path .m{background:var(--olive-pale);border-color:#cfc8a5;color:#6b6233}
-.path .d{background:var(--warm-pale);border-color:#dcbcae;color:var(--warm-dark)}
+.path .e{background:var(--accent-pale);border-color:#b8c8f3;color:var(--accent-dark)}
+.path .m{background:var(--olive-pale);border-color:#d8c9f6;color:#5a37a8}
+.path .d{background:var(--warm-pale);border-color:#f3c4b0;color:var(--warm-dark)}
 .path i{color:var(--faint);font-style:normal}
 .tech:hover .path span{transform:translateY(-2px)}
 .stat::before,.tech::before,.metric::before{content:"";position:absolute;top:-1px;left:0;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform 450ms var(--ease)}
@@ -167,20 +167,20 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;bac
 .casebar .pt{flex:1;color:var(--muted);font-size:.95rem;line-height:1.8}
 .casebar .pt b{color:var(--ink)}
 .focus{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
-.focus span{font-size:.8rem;font-weight:700;padding:.18rem .55rem;border-radius:4px;border:1px solid #dcbcae;background:var(--warm-pale);color:var(--warm-dark)}
+.focus span{font-size:.8rem;font-weight:700;padding:.18rem .55rem;border-radius:4px;border:1px solid #f3c4b0;background:var(--warm-pale);color:var(--warm-dark)}
 .ctrl{display:flex;gap:.5rem;align-items:center;flex:none}
 .ctrl select{height:36px;font-family:var(--sans);font-size:.86rem;padding:0 .5rem;border:1px solid var(--line-dark);border-radius:5px;background:var(--paper);color:var(--ink)}
 .rail{display:flex;margin:1.6rem 0 1.4rem;position:relative}
 .rail::before{content:"";position:absolute;left:5%;right:5%;top:7px;height:1.5px;background:var(--line-dark)}
 .rs{flex:1;text-align:center;position:relative;font-size:.76rem;color:var(--faint);font-weight:700;line-height:1.35}
-.rs i{display:block;width:15px;height:15px;margin:0 auto .45rem;border-radius:50%;border:1.5px solid var(--line-dark);background:var(--fig-bg,#f3f4ef);position:relative;transition:background 300ms,border-color 300ms}
+.rs i{display:block;width:15px;height:15px;margin:0 auto .45rem;border-radius:50%;border:1.5px solid var(--line-dark);background:var(--fig-bg,#f1f5f9);position:relative;transition:background 300ms,border-color 300ms}
 .rs.done i{background:var(--accent);border-color:var(--accent)}
 .rs.done{color:var(--muted)}
 .rs.on{color:var(--accent)}
-.rs.on i{background:var(--paper);border-color:var(--accent);border-width:4px;box-shadow:0 0 0 0 rgba(40,100,90,.4);animation:ping 1.4s ease-out infinite}
+.rs.on i{background:var(--paper);border-color:var(--accent);border-width:4px;box-shadow:0 0 0 0 rgba(36,82,200,.4);animation:ping 1.4s ease-out infinite}
 .rs.warn.on{color:var(--warm)}.rs.warn.on i{border-color:var(--warm);animation-name:pingw}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(40,100,90,.45)}100%{box-shadow:0 0 0 12px rgba(40,100,90,0)}}
-@keyframes pingw{0%{box-shadow:0 0 0 0 rgba(160,93,71,.45)}100%{box-shadow:0 0 0 12px rgba(160,93,71,0)}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(36,82,200,.45)}100%{box-shadow:0 0 0 12px rgba(36,82,200,0)}}
+@keyframes pingw{0%{box-shadow:0 0 0 0 rgba(209,80,43,.45)}100%{box-shadow:0 0 0 12px rgba(209,80,43,0)}}
 .stage{display:grid;grid-template-columns:1.08fr 1fr;gap:1.6rem}
 .pane{display:flex;flex-direction:column;height:400px;border-top:2px solid var(--ink)}
 .pane .ph{display:flex;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--line);font-family:var(--display);font-weight:800;font-size:.86rem}
@@ -197,48 +197,48 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;bac
 .evb ul{margin:.2rem 0;padding-left:1.1rem}
 .ev details{margin-top:.3rem}
 .ev summary{cursor:pointer;font-size:.78rem;color:var(--accent);font-weight:700}
-.ev pre{background:rgba(23,25,22,.035);border:1px solid var(--line);border-radius:4px;padding:.5rem .7rem;font-size:.74rem;margin:.35rem 0 0;overflow:auto;max-height:220px;line-height:1.5}
+.ev pre{background:rgba(15,23,42,.035);border:1px solid var(--line);border-radius:4px;padding:.5rem .7rem;font-size:.74rem;margin:.35rem 0 0;overflow:auto;max-height:220px;line-height:1.5}
 .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin-top:.4rem}
 .tri div{border:1px solid var(--line);border-radius:4px;padding:.4rem .55rem;font-size:.8rem}
 .tri b{display:block;font-size:.74rem;color:var(--accent)}
 table.mini{border-collapse:collapse;font-size:.8rem;margin-top:.3rem;width:100%}
 table.mini td{border-top:1px solid var(--line);padding:.2rem .4rem}
 table.mini td:first-child{color:var(--faint);white-space:nowrap;width:76px}
-.ask{border:1px solid #dcbcae;background:var(--warm-pale);border-radius:6px;padding:.7rem .85rem;margin:.4rem 0 .6rem;font-size:.88rem;animation:fin .35s}
+.ask{border:1px solid #f3c4b0;background:var(--warm-pale);border-radius:6px;padding:.7rem .85rem;margin:.4rem 0 .6rem;font-size:.88rem;animation:fin .35s}
 .ask>b{color:var(--warm-dark)}
 .ask .opts{display:flex;gap:.45rem;margin-top:.55rem;flex-wrap:wrap}
 .ask .chosen{margin-top:.4rem;color:var(--accent);font-weight:700}
 table.led{width:100%;border-collapse:collapse;font-size:.74rem}
-table.led th{position:sticky;top:-13px;background:var(--fig-bg,#f3f4ef);text-align:left;color:var(--faint);font-weight:700;padding:.3rem .35rem;border-bottom:1px solid var(--line)}
+table.led th{position:sticky;top:-13px;background:var(--fig-bg,#f1f5f9);text-align:left;color:var(--faint);font-weight:700;padding:.3rem .35rem;border-bottom:1px solid var(--line)}
 table.led td{padding:.45rem .35rem;border-bottom:1px solid var(--line);vertical-align:top}
-table.led td.id{font-family:ui-monospace,Menlo,monospace;font-weight:700;white-space:nowrap}
-table.led td.nd{font-family:ui-monospace,Menlo,monospace;color:var(--accent);font-size:.72rem;white-space:nowrap}
+table.led td.id{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-weight:700;white-space:nowrap}
+table.led td.nd{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;color:var(--accent);font-size:.72rem;white-space:nowrap}
 table.led .src{color:var(--faint);font-size:.72rem}
 tr.flash td{animation:fl 1.4s ease}
 @keyframes fl{0%{background:#f3e9c9}100%{background:transparent}}
 .bd{display:inline-block;font-size:.7rem;font-weight:700;padding:0 .4rem;border-radius:3px;white-space:nowrap;line-height:1.5rem;border:1px solid}
-.s-in{border-color:var(--line-dark);color:var(--muted)}.s-ok{border-color:#aac3ba;background:var(--accent-pale);color:var(--accent-dark)}
-.s-warn{border-color:#ddc88f;background:#f7efdc;color:#7a5f1f}.s-bad{border-color:#dcbcae;background:var(--warm-pale);color:var(--warm-dark)}
+.s-in{border-color:var(--line-dark);color:var(--muted)}.s-ok{border-color:#b8c8f3;background:var(--accent-pale);color:var(--accent-dark)}
+.s-warn{border-color:#ddc88f;background:#f7efdc;color:#7a5f1f}.s-bad{border-color:#f3c4b0;background:var(--warm-pale);color:var(--warm-dark)}
 .s-off{border-color:var(--line);color:var(--faint);text-decoration:line-through}
-.ty-llm{color:#3a6789}.ty-adj{font-weight:700}.ty-doc{color:var(--warm)}.ty-gl{color:var(--accent)}
+.ty-llm{color:#0e7490}.ty-adj{font-weight:700}.ty-doc{color:var(--warm)}.ty-gl{color:var(--accent)}
 #report{margin-top:2.4rem}
 .report{border-top:2px solid var(--ink);animation:fin .5s}
 .rh{display:flex;align-items:center;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
 .rh h4{margin:0;font-family:var(--display);font-size:1.2rem;font-weight:800}
 .rh span{color:var(--faint);font-size:.82rem}
 .stamp{margin-left:auto;border:2px solid var(--warm);color:var(--warm);border-radius:4px;padding:0 .6rem;font-weight:800;font-size:.85rem;transform:rotate(-4deg)}
-.rsec{display:grid;grid-template-columns:150px 1fr;gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--line);font-size:.92rem;color:#454941}
+.rsec{display:grid;grid-template-columns:150px 1fr;gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--line);font-size:.92rem;color:#334155}
 .rsec>b{font-family:var(--display)}
 .rsec.conf{background:var(--warm-pale);padding:.85rem 1rem;border-bottom:0;margin:.4rem 0;border-left:3px solid var(--warm)}
 .rsec.conf>b{color:var(--warm-dark)}
 .rsec ol,.rsec ul{margin:0;padding-left:1.1rem}
-cite{font-style:normal;font-size:.7rem;font-family:ui-monospace,Menlo,monospace;color:var(--accent);border:1px solid #aac3ba;background:var(--accent-pale);padding:0 .3rem;border-radius:3px;margin-left:.25rem;white-space:nowrap}
+cite{font-style:normal;font-size:.7rem;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;color:var(--accent);border:1px solid #b8c8f3;background:var(--accent-pale);padding:0 .3rem;border-radius:3px;margin-left:.25rem;white-space:nowrap}
 .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
 .cols3>div{border:1px solid var(--line);border-radius:4px;padding:.5rem .7rem}
 .cols3 h5{margin:0 0 .2rem;font-size:.74rem;color:var(--faint)}
 
 /* workbench */
-.workbench{border:1px solid var(--line-dark);border-radius:12px;background:var(--paper);padding:.9rem 1.1rem 1.1rem;box-shadow:0 12px 32px -24px rgba(23,25,22,.35);--fig-bg:var(--paper)}
+.workbench{border:1px solid var(--line-dark);border-radius:12px;background:var(--paper);padding:.9rem 1.1rem 1.1rem;box-shadow:0 12px 32px -24px rgba(15,23,42,.35);--fig-bg:var(--paper)}
 .wbh{display:flex;align-items:baseline;gap:.8rem;padding:0 .1rem .75rem}
 .wbh b{font-family:var(--display);font-weight:800;font-size:.95rem}
 .wbh span{color:var(--faint);font-size:.8rem}
@@ -261,17 +261,17 @@ cite{font-style:normal;font-size:.7rem;font-family:ui-monospace,Menlo,monospace;
 .heat{position:absolute;width:5.56%;height:8.34%;background:rgba(214,68,48,var(--a))}
 .heat.anim{animation:hin .5s ease both}
 @keyframes hin{from{opacity:0}}
-.scan{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none;background:linear-gradient(rgba(79,195,161,.09) 1px,transparent 1px) 0 0/100% 16px,linear-gradient(90deg,rgba(79,195,161,.09) 1px,transparent 1px) 0 0/16px 100%}
-.scan::after{content:"";position:absolute;left:0;right:0;height:26%;top:-26%;background:linear-gradient(180deg,transparent,rgba(79,195,161,.28) 85%,#4fc3a1);animation:sweep 1.4s linear infinite}
+.scan{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none;background:linear-gradient(rgba(56,189,248,.09) 1px,transparent 1px) 0 0/100% 16px,linear-gradient(90deg,rgba(56,189,248,.09) 1px,transparent 1px) 0 0/16px 100%}
+.scan::after{content:"";position:absolute;left:0;right:0;height:26%;top:-26%;background:linear-gradient(180deg,transparent,rgba(56,189,248,.28) 85%,#4fc3a1);animation:sweep 1.4s linear infinite}
 @keyframes sweep{to{top:100%}}
-.scan span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(10,12,11,.85);color:#8fe0c6;font:700 .74rem/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;padding:.45rem .75rem;border-radius:4px;border:1px solid rgba(79,195,161,.5);white-space:nowrap}
-.hud{position:absolute;z-index:3;font:600 .7rem/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;color:#8d958f;max-width:48%}
+.scan span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(10,12,11,.85);color:#a5e3fb;font:700 .74rem/1.5 "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;padding:.45rem .75rem;border-radius:4px;border:1px solid rgba(56,189,248,.5);white-space:nowrap}
+.hud{position:absolute;z-index:3;font:600 .7rem/1.45 "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;color:#8d958f;max-width:48%}
 .hud.tl{top:9px;left:14px;color:#e6eae4}.hud.tr{top:9px;right:14px;text-align:right}
 .hud.tr em{font-style:normal;color:#4fc3a1}
 .hud.bl{bottom:7px;left:14px;display:flex;gap:.35rem;flex-wrap:wrap;max-width:68%}
 .hud.br{bottom:7px;right:14px;font-size:.6rem;color:#5f6761;text-align:right;line-height:1.35}
 .tg{font:700 .68rem/1.6 var(--sans);padding:0 .45rem;border-radius:3px;border:1px solid rgba(143,179,217,.5);color:#a9c6e6;background:rgba(13,15,14,.7);animation:fin .35s}
-.tg.warn{color:#e9c15a;border-color:rgba(233,193,90,.5)}.tg.bad{color:#ef8a6a;border-color:rgba(239,138,106,.55)}.tg.ok{color:#4fc3a1;border-color:rgba(79,195,161,.5)}
+.tg.warn{color:#e9c15a;border-color:rgba(233,193,90,.5)}.tg.bad{color:#ef8a6a;border-color:rgba(239,138,106,.55)}.tg.ok{color:#4fc3a1;border-color:rgba(56,189,248,.5)}
 .vidle{color:#7d847e;text-align:center;line-height:1.9;font-size:.88rem}
 .vph{position:relative;height:100%;aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;border:1px dashed #3a3f3b;border-radius:4px;color:#8a918b;text-align:center;padding:1rem;line-height:1.6;animation:vin .45s ease}
 .vph span{font:800 1.6rem/1 var(--display);color:#3a3f3b;letter-spacing:.06em}
@@ -286,12 +286,12 @@ cite{font-style:normal;font-size:.7rem;font-family:ui-monospace,Menlo,monospace;
 .vt:hover{border-color:#3a3f3b}
 .vt img,.vtph{width:64px;height:46px;object-fit:cover;border-radius:3px;display:flex;align-items:center;justify-content:center;background:#1b1e1c;color:#5f6761;font-weight:800}
 .vt b{display:block;color:#e6eae4;font-size:.72rem;letter-spacing:.04em}
-.vt.on{border-color:#4fc3a1;background:rgba(79,195,161,.08)}
+.vt.on{border-color:#4fc3a1;background:rgba(56,189,248,.08)}
 .vt.done b::after{content:" ✓";color:#4fc3a1}
 .vt.warn{border-color:rgba(233,193,90,.4)}.vt.warn b::after{content:" ⚠ 组织少";color:#e9c15a;font-weight:700}
 .vt.bad{border-color:rgba(239,138,106,.45)}.vt.bad b::after{content:" ✕ 已拦截";color:#ef8a6a;font-weight:700}
 /* report extras */
-.rmeta{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);font-size:.84rem;color:#454941}
+.rmeta{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);font-size:.84rem;color:#334155}
 .rmeta div{padding:.65rem .8rem .65rem 0}
 .rmeta span{display:block;color:var(--faint);font-size:.72rem;font-weight:700}
 .rfigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem;padding:1.2rem 0;border-bottom:1px solid var(--line)}
@@ -305,7 +305,7 @@ table.rt{width:100%;border-collapse:collapse;font-size:.85rem;margin:.1rem 0 .2r
 table.rt th{text-align:left;color:var(--faint);font-weight:700;font-size:.74rem;border-bottom:1px solid var(--line-dark);padding:.3rem .5rem .3rem 0}
 table.rt td{border-bottom:1px solid var(--line);padding:.4rem .5rem .4rem 0;vertical-align:top}
 table.rt tr:last-child td{border-bottom:0}
-.rsec p.imp{margin-top:.5rem;color:#454941}
+.rsec p.imp{margin-top:.5rem;color:#334155}
 .trace{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
 .trace .s-off{text-decoration:none}
 .trace>span:not(.bd){font-size:.84rem;margin-right:.4rem}.trace>span b{font-family:var(--display);font-size:1.05rem;margin-right:.15rem}
@@ -321,15 +321,15 @@ table.rt tr:last-child td{border-bottom:0}
 }
 
 /* report card */
-.rcard{border:1px solid var(--line-dark)!important;border-radius:12px;background:var(--paper);padding:.4rem 1.3rem 1rem;box-shadow:0 12px 32px -24px rgba(23,25,22,.35)}
+.rcard{border:1px solid var(--line-dark)!important;border-radius:12px;background:var(--paper);padding:.4rem 1.3rem 1rem;box-shadow:0 12px 32px -24px rgba(15,23,42,.35)}
 .rcard .rh{padding:.8rem 0}
 .rcard .rfigs{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.9rem;padding:1rem 0}
 .rcard .rfw{height:170px;padding:20px 8px 8px}
 .rcard .rfig figcaption{font-size:.76rem}
 .rsum{display:grid;grid-template-columns:1.15fr 1fr;gap:1rem;padding:1rem 0 .4rem}
-.rbox{border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;font-size:.88rem;color:#454941;background:var(--wash)}
+.rbox{border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;font-size:.88rem;color:#334155;background:var(--wash)}
 .rbox ol,.rbox ul{margin:0;padding-left:1.1rem}
-.rbox.conf{background:var(--warm-pale);border-color:#e6cfc4;border-left:3px solid var(--warm)}
+.rbox.conf{background:var(--warm-pale);border-color:#f3d3c4;border-left:3px solid var(--warm)}
 .rcard h5{margin:0 0 .45rem;font-family:var(--display);font-size:.8rem;font-weight:800;letter-spacing:.04em;color:var(--accent-dark)}
 .rbox.conf h5{color:var(--warm-dark)}
 .rtrace{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.7rem 0;border-bottom:1px solid var(--line)}
@@ -340,7 +340,7 @@ table.rt tr:last-child td{border-bottom:0}
 .rtab{border:1px solid var(--line-dark);background:transparent;border-radius:999px;padding:.2rem .8rem;font:700 .8rem/1.5 var(--sans);color:var(--muted);cursor:pointer;transition:all .2s}
 .rtab:hover{border-color:var(--accent);color:var(--accent)}
 .rtab.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.rpanel{font-size:.86rem;color:#454941;max-height:300px;overflow:auto;animation:fin .3s}
+.rpanel{font-size:.86rem;color:#334155;max-height:300px;overflow:auto;animation:fin .3s}
 .rcard .rsign{border-bottom:0;padding:.8rem 0 .2rem;font-size:.82rem}
 p.rfoot{color:var(--faint);font-size:.76rem;margin-top:.2rem}
 @media (max-width:860px){.rsum{grid-template-columns:1fr}.rtabs span{display:none}}
@@ -402,6 +402,55 @@ table.data td:last-child,table.data th:last-child{text-align:right}
   .casebar{flex-direction:column}.rs{font-size:.62rem}.rsec{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal,.stagger>*{opacity:1!important;transform:none!important}}
+
+/* ===== theme v2：临床蓝 · 深色网格首屏 · 圆角卡片 ===== */
+body{background:#fff}
+.tinted{background:#f4f7fb;--fig-bg:#f4f7fb}
+.topnav{background:rgba(255,255,255,.86)}
+.topnav-links a.active,.topnav-links a:hover{color:var(--accent)}
+.hero{text-align:left;background:#0b1220;color:#e2e8f0;padding:8rem 0 6.5rem;border-bottom:0}
+.hero::before{inset:0;width:auto;height:auto;border:0;border-radius:0;background-image:linear-gradient(rgba(148,163,184,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.09) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 72% 38%,#000 15%,transparent 72%);mask-image:radial-gradient(ellipse at 72% 38%,#000 15%,transparent 72%)}
+.hero::after{width:680px;height:680px;left:auto;right:-200px;top:-260px;bottom:auto;background:radial-gradient(circle,rgba(59,130,246,.38),rgba(14,165,198,.12) 45%,transparent 68%)}
+.eyebrow-line{color:#7dd3fc;border:1px solid rgba(125,211,252,.35);border-radius:999px;padding:.32rem .95rem;letter-spacing:.12em;background:rgba(125,211,252,.07)}
+.eyebrow-line span{width:7px;height:7px;border-radius:50%;background:#38bdf8;box-shadow:0 0 0 4px rgba(56,189,248,.18)}
+.eyebrow-line span:last-child{display:none}
+.hero-title strong{color:#fff;font-size:clamp(2.7rem,5.8vw,4.6rem);letter-spacing:-.03em}
+.hero-title span{max-width:780px;background:linear-gradient(90deg,#93c5fd,#5eead4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-authors{color:#e2e8f0}.hero-affil{color:#94a3b8}
+.hero-links{justify-content:flex-start;gap:.7rem}
+.hero .btn{background:#fff;color:#0b1220;border-color:#fff}
+.hero .btn:hover{background:#7dd3fc;border-color:#7dd3fc;color:#0b1220}
+.hero .btn--ghost{background:transparent;color:#e2e8f0;border-color:rgba(226,232,240,.35)}
+.btn{border-radius:999px}
+.scroll-to-top{border-radius:50%}
+.eyebrow{display:inline-flex;align-items:center;gap:.45rem;padding:.24rem .75rem;border-radius:999px;background:var(--accent-pale);letter-spacing:.1em;font-size:.7rem}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.section-title{letter-spacing:-.02em}
+#overview .centered{text-align:left}
+#overview .lead--short{text-align:left}
+.ov-points{gap:1rem}
+.ov-points>div{border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.15rem 1.25rem;background:#fff;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
+.ov-points>div:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 16px 32px -22px rgba(36,82,200,.5)}
+.ov-points span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--accent-pale);letter-spacing:0}
+.stat-band,.tech-grid,.metric-row{border:0!important;gap:1rem}
+.stat,.tech,.metric{border:1px solid var(--line)!important;border-radius:14px;background:#fff;overflow:hidden}
+.stat:hover,.tech:hover,.metric:hover{box-shadow:0 16px 32px -24px rgba(15,23,42,.35)}
+.tabs{width:fit-content;max-width:100%;gap:.3rem;padding:.35rem;border:0;border-radius:14px;background:#e6ecf5}
+.tab{position:relative;z-index:1;padding:.5rem 1.05rem;margin:0;border-radius:10px;text-align:left}
+.tab-ink{top:.35rem;bottom:.35rem;height:auto;border-radius:10px;background:#fff;box-shadow:0 2px 8px -2px rgba(15,23,42,.18);z-index:0}
+.focus span{border-radius:999px}
+.ctrl select{border-radius:999px;padding:0 .8rem}
+.casebar{border-bottom:0}
+.rail{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem .5rem .8rem}
+.rail::before{top:calc(1rem + 7px)}
+.workbench,.rcard{border-radius:16px;border-color:var(--line)!important;box-shadow:0 20px 44px -30px rgba(15,23,42,.4)}
+.viewer{border-radius:12px}
+.pane{border-top:2px solid var(--accent)}
+.rbox{border-radius:12px}
+table.led th,table.led td:nth-child(4),table.led td:nth-child(5){white-space:nowrap}
+.footer{background:#0b1220;border-top:0}
+.footer p{color:#94a3b8}.footer p+p{color:#64748b}
+@media (max-width:720px){.hero{padding:6rem 0 4.5rem}.tabs{width:100%}}
 </style>
 </head>
 <body>
@@ -467,10 +516,10 @@ table.data td:last-child,table.data th:last-child{text-align:right}
       <div class="fig-scroll">
         <svg class="lineart" viewBox="0 0 1100 470" role="img" aria-label="四项核心痛点：阅片能力不均、知识更新滞后、检查路径混乱、决策依据不可见">
           <g>
-            <rect x="120" y="14" width="170" height="26" rx="13" fill="#e4efeb" stroke="#aac3ba"/><text class="tx tag g" x="205" y="31.5">能力痛点 · 阅片与知识</text>
-            <rect x="810" y="14" width="170" height="26" rx="13" fill="#f6ece7" stroke="#dcbcae"/><text class="tx tag w" x="895" y="31.5">信任痛点 · 路径与依据</text>
+            <rect x="120" y="14" width="170" height="26" rx="13" fill="#e8eefc" stroke="#b8c8f3"/><text class="tx tag g" x="205" y="31.5">能力痛点 · 阅片与知识</text>
+            <rect x="810" y="14" width="170" height="26" rx="13" fill="#fdf0ea" stroke="#f3c4b0"/><text class="tx tag w" x="895" y="31.5">信任痛点 · 路径与依据</text>
           </g>
-          <g stroke="#c9cdc3" stroke-width="1.4" stroke-dasharray="4 5" fill="none">
+          <g stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 5" fill="none">
             <path class="conn c1" d="M550,230 L330,120"/><path class="conn c2" d="M550,230 L330,345"/>
             <path class="conn c3" d="M550,230 L770,120"/><path class="conn c4" d="M550,230 L770,345"/>
           </g>
@@ -481,71 +530,71 @@ table.data td:last-child,table.data th:last-child{text-align:right}
             <g class="x4" transform="translate(668,292)"><circle r="9"/><path d="M-3.5,-3.5 L3.5,3.5 M3.5,-3.5 L-3.5,3.5"/></g>
           </g>
           <!-- hub: abdominal CT -->
-          <circle cx="550" cy="230" r="92" fill="#fff" stroke="#2b2f2a" stroke-width="1.6"/>
-          <circle class="hub-ring" cx="550" cy="230" r="80" fill="none" stroke="#c9cdc3" stroke-width="1.2" stroke-dasharray="2 5"/>
+          <circle cx="550" cy="230" r="92" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+          <circle class="hub-ring" cx="550" cy="230" r="80" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="2 5"/>
           <g class="la">
             <circle cx="550" cy="206" r="30" fill="#fff"/>
-            <circle cx="550" cy="206" r="16" fill="#f3f4ef"/>
+            <circle cx="550" cy="206" r="16" fill="#f1f5f9"/>
             <path d="M510,236 H590 M518,236 v6 M582,236 v6" stroke-width="2"/>
-            <path d="M541,203 q-6,-9 2,-12 q8,2 5,10 z" fill="#e4efeb" stroke="#28645a" stroke-width="1.3"/>
-            <path d="M554,199 q8,-4 9,4 q-3,7 -9,3 z" fill="#f4f2e7" stroke="#8a7f4d" stroke-width="1.3"/>
-            <circle cx="553" cy="214" r="3.2" fill="#a05d47" stroke="none"/>
+            <path d="M541,203 q-6,-9 2,-12 q8,2 5,10 z" fill="#e8eefc" stroke="#2452c8" stroke-width="1.3"/>
+            <path d="M554,199 q8,-4 9,4 q-3,7 -9,3 z" fill="#f3eefd" stroke="#7a4fd0" stroke-width="1.3"/>
+            <circle cx="553" cy="214" r="3.2" fill="#d1502b" stroke="none"/>
           </g>
           <text class="tx hub-t" x="550" y="268">腹部肿瘤诊疗</text>
           <text class="tx hub-s" x="550" y="288">CT → 病理 → 分子</text>
           <!-- 01 阅片能力不均 -->
           <g class="sat s1"><g transform="translate(300,110)">
-            <circle r="44" fill="#e4efeb" stroke="#28645a" stroke-width="1.6"/>
+            <circle r="44" fill="#e8eefc" stroke="#2452c8" stroke-width="1.6"/>
             <g class="la">
               <circle cx="-4" cy="-2" r="20" fill="#fff"/>
               <path d="M-13,-4 q-4,-10 5,-11 q7,3 3,12 z M3,-9 q8,-3 9,5 q-3,6 -9,2 z" stroke-width="1.2"/>
-              <circle cx="-2" cy="9" r="4" stroke="#a05d47" stroke-dasharray="2 2"/>
+              <circle cx="-2" cy="9" r="4" stroke="#d1502b" stroke-dasharray="2 2"/>
               <path d="M12,14 L24,26" stroke-width="3"/>
             </g>
-            <circle cx="-33" cy="-33" r="12" fill="#28645a"/><text class="tx badge" x="-33" y="-29.5">01</text>
+            <circle cx="-33" cy="-33" r="12" fill="#2452c8"/><text class="tx badge" x="-33" y="-29.5">01</text>
           </g>
           <text class="tx p-title" x="240" y="96" text-anchor="end">阅片能力不均</text>
           <text class="tx p-stat g" x="240" y="126" text-anchor="end">易漏诊 · 误诊</text>
           <text class="tx p-lbl" x="240" y="146" text-anchor="end">基层缺少腹部影像专科医师</text></g>
           <!-- 02 知识更新滞后 -->
           <g class="sat s2"><g transform="translate(300,355)">
-            <circle r="44" fill="#e4efeb" stroke="#28645a" stroke-width="1.6"/>
+            <circle r="44" fill="#e8eefc" stroke="#2452c8" stroke-width="1.6"/>
             <g class="la">
               <path d="M-24,-2 C-16,-6 -6,-6 0,-1 C6,-6 16,-6 24,-2 V22 C16,18 6,18 0,23 C-6,18 -16,18 -24,22 Z" fill="#fff"/>
               <path d="M0,-1 V23"/>
               <path d="M-18,6 q8,-3 14,0 M-18,12 q8,-3 14,0 M4,6 q8,-3 14,0 M4,12 q8,-3 14,0" stroke-width="1.1"/>
-              <path d="M8.5,-14 A9,9 0 1 1 5.5,-24" stroke="#28645a" stroke-width="1.8"/>
-              <path d="M5.5,-24 l0.8,-5 M5.5,-24 l-4.8,-1.2" stroke="#28645a" stroke-width="1.8"/>
+              <path d="M8.5,-14 A9,9 0 1 1 5.5,-24" stroke="#2452c8" stroke-width="1.8"/>
+              <path d="M5.5,-24 l0.8,-5 M5.5,-24 l-4.8,-1.2" stroke="#2452c8" stroke-width="1.8"/>
             </g>
-            <circle cx="-33" cy="-33" r="12" fill="#28645a"/><text class="tx badge" x="-33" y="-29.5">02</text>
+            <circle cx="-33" cy="-33" r="12" fill="#2452c8"/><text class="tx badge" x="-33" y="-29.5">02</text>
           </g>
           <text class="tx p-title" x="240" y="341" text-anchor="end">知识更新滞后</text>
           <text class="tx p-stat g" x="240" y="371" text-anchor="end">指南持续更新</text>
           <text class="tx p-lbl" x="240" y="391" text-anchor="end">基层医生难以跟进新证据</text></g>
           <!-- 03 检查路径混乱 -->
           <g class="sat s3"><g transform="translate(800,110)">
-            <circle r="44" fill="#f6ece7" stroke="#a05d47" stroke-width="1.6"/>
+            <circle r="44" fill="#fdf0ea" stroke="#d1502b" stroke-width="1.6"/>
             <g class="la">
               <rect x="-27" y="-20" width="16" height="12" rx="3" fill="#fff"/><rect x="-8" y="-4" width="16" height="12" rx="3" fill="#fff"/><rect x="11" y="12" width="16" height="12" rx="3" fill="#fff"/>
               <path d="M-11,-14 h6 v10 M8,2 h7 v10" stroke-width="1.3"/>
-              <path d="M-19,-8 C-30,10 -10,26 11,18" stroke="#a05d47" stroke-dasharray="3 3" stroke-width="1.4"/>
-              <path d="M19,-14 l8,-8 M27,-14 l-8,-8" stroke="#a05d47" stroke-width="1.8"/>
+              <path d="M-19,-8 C-30,10 -10,26 11,18" stroke="#d1502b" stroke-dasharray="3 3" stroke-width="1.4"/>
+              <path d="M19,-14 l8,-8 M27,-14 l-8,-8" stroke="#d1502b" stroke-width="1.8"/>
             </g>
-            <circle cx="33" cy="-33" r="12" fill="#a05d47"/><text class="tx badge" x="33" y="-29.5">03</text>
+            <circle cx="33" cy="-33" r="12" fill="#d1502b"/><text class="tx badge" x="33" y="-29.5">03</text>
           </g>
           <text class="tx p-title" x="860" y="96">检查路径混乱</text>
           <text class="tx p-stat w" x="860" y="126">过度与不足并存</text>
           <text class="tx p-lbl" x="860" y="146">患者负担重，诊断被延误</text></g>
           <!-- 04 决策依据不可见 -->
           <g class="sat s4"><g transform="translate(800,355)">
-            <circle r="44" fill="#f6ece7" stroke="#a05d47" stroke-width="1.6"/>
+            <circle r="44" fill="#fdf0ea" stroke="#d1502b" stroke-width="1.6"/>
             <g class="la">
               <rect x="-22" y="-26" width="34" height="44" rx="3" fill="#fff"/>
               <path d="M-16,-17 h20 M-16,-10 h16 M-16,-3 h20 M-16,4 h12" stroke-width="1.1"/>
-              <path d="M-26,-14 h-6 M-26,0 h-6" stroke="#a05d47" stroke-width="1.4"/>
+              <path d="M-26,-14 h-6 M-26,0 h-6" stroke="#d1502b" stroke-width="1.4"/>
             </g>
-            <circle cx="13" cy="14" r="11" fill="#a05d47"/><text class="tx" x="13" y="19" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">?</text>
-            <circle cx="33" cy="-33" r="12" fill="#a05d47"/><text class="tx badge" x="33" y="-29.5">04</text>
+            <circle cx="13" cy="14" r="11" fill="#d1502b"/><text class="tx" x="13" y="19" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">?</text>
+            <circle cx="33" cy="-33" r="12" fill="#d1502b"/><text class="tx badge" x="33" y="-29.5">04</text>
           </g>
           <text class="tx p-title" x="860" y="341">决策依据不可见</text>
           <text class="tx p-stat w" x="860" y="371">证据矛盾难取舍</text>
@@ -569,74 +618,74 @@ table.data td:last-child,table.data th:last-child{text-align:right}
       <div class="fig-scroll">
 <svg class="lineart" viewBox="0 0 1100 620" role="img" aria-label="总体架构线稿：病例诊断与证据冲突处理两条流程，经证据账本相连">
 <defs>
-<marker id="aG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#28645a"/></marker>
-<marker id="aW" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a05d47"/></marker>
+<marker id="aG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2452c8"/></marker>
+<marker id="aW" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#d1502b"/></marker>
 </defs>
-<rect x="12" y="26" width="1076" height="582" rx="16" fill="none" stroke="#c9cdc3" stroke-width="1.4" stroke-dasharray="6 5"/>
-<rect x="32" y="13" width="292" height="26" rx="13" fill="#171916"/>
+<rect x="12" y="26" width="1076" height="582" rx="16" fill="none" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="6 5"/>
+<rect x="32" y="13" width="292" height="26" rx="13" fill="#0f172a"/>
 <g fill="none" stroke="#fff" stroke-width="1.4"><circle cx="50" cy="26" r="3.5"/><path d="M50,22.5 V18 M53.5,26 H58 M50,29.5 V34 M46.5,26 H42"/></g>
 <text class="tx tab" x="66" y="30.5">主 Agent · 7 Skills × 17 MCP · 3 Hooks</text>
-<circle cx="40" cy="70" r="4" fill="#28645a"/><text class="tx lane g" x="52" y="74.5">病例诊断</text>
-<circle cx="130" cy="372" r="4" fill="#a05d47"/><text class="tx lane w" x="142" y="376.5">证据冲突处理</text>
+<circle cx="40" cy="70" r="4" fill="#2452c8"/><text class="tx lane g" x="52" y="74.5">病例诊断</text>
+<circle cx="130" cy="372" r="4" fill="#d1502b"/><text class="tx lane w" x="142" y="376.5">证据冲突处理</text>
 
 <!-- loops (top) -->
-<path d="M790,100 C790,50 110,50 110,100" fill="none" stroke="#a05d47" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#aW)"/>
-<circle cx="450" cy="63" r="13" fill="#f6ece7" stroke="#a05d47" stroke-width="1.5"/><text class="tx" x="450" y="68.5" text-anchor="middle" font-size="16" font-weight="800" fill="#a05d47">+</text>
+<path d="M790,100 C790,50 110,50 110,100" fill="none" stroke="#d1502b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#aW)"/>
+<circle cx="450" cy="63" r="13" fill="#fdf0ea" stroke="#d1502b" stroke-width="1.5"/><text class="tx" x="450" y="68.5" text-anchor="middle" font-size="16" font-weight="800" fill="#d1502b">+</text>
 <text class="tx small w" x="450" y="42" text-anchor="middle">检查推荐 · 补检回报后增量重评</text>
-<path d="M534,103 Q425,80 318,104" fill="none" stroke="#28645a" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#aG)"/>
+<path d="M534,103 Q425,80 318,104" fill="none" stroke="#2452c8" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#aG)"/>
 <text class="tx small g" x="425" y="80" text-anchor="middle">退回补证</text>
 
 <!-- inputs -->
 <g class="step" data-s="inputs"><g class="la" transform="translate(110,140)">
 <g transform="rotate(-8)"><rect x="-44" y="-34" width="32" height="42" rx="3" fill="#fff"/><path d="M-38,-25 h20 M-38,-18 h20 M-38,-11 h14 M-38,-4 h18" stroke-width="1.1"/></g>
-<circle cx="6" cy="-10" r="24" fill="#fff"/><circle cx="6" cy="-10" r="13" fill="#f3f4ef"/>
-<path d="M-1,-12 q-5,-8 2,-10 q7,2 4,9 z" fill="#e4efeb" stroke="#28645a" stroke-width="1.2"/>
-<circle cx="10" cy="-4" r="2.6" fill="#a05d47" stroke="none"/>
+<circle cx="6" cy="-10" r="24" fill="#fff"/><circle cx="6" cy="-10" r="13" fill="#f1f5f9"/>
+<path d="M-1,-12 q-5,-8 2,-10 q7,2 4,9 z" fill="#e8eefc" stroke="#2452c8" stroke-width="1.2"/>
+<circle cx="10" cy="-4" r="2.6" fill="#d1502b" stroke="none"/>
 <rect x="-10" y="14" width="42" height="20" rx="3" fill="#fff"/>
-<path d="M-2,26 q4,-7 9,-3 t8,1 q-1,6 -9,5 t-8,-3z" fill="#f6ece7" stroke="#a05d47" stroke-width="1.1"/>
+<path d="M-2,26 q4,-7 9,-3 t8,1 q-1,6 -9,5 t-8,-3z" fill="#fdf0ea" stroke="#d1502b" stroke-width="1.1"/>
 </g><text class="tx lbl" x="110" y="205">多源资料</text><text class="tx sub" x="110" y="222">CT · WSI · 病历 · 检验</text></g>
 
 <!-- S1 modal subagents -->
 <g class="step" data-s="s1"><g class="la" transform="translate(300,140)">
-<path d="M0,0 L-20,-18 M0,0 L20,-18 M0,0 L-20,18 M0,0 L20,18" stroke="#c9cdc3" stroke-width="1.2"/>
+<path d="M0,0 L-20,-18 M0,0 L20,-18 M0,0 L-20,18 M0,0 L20,18" stroke="#cbd5e1" stroke-width="1.2"/>
 <circle cx="-20" cy="-18" r="15" fill="#fff" stroke-dasharray="3 3"/><circle cx="20" cy="-18" r="15" fill="#fff" stroke-dasharray="3 3"/>
 <circle cx="-20" cy="18" r="15" fill="#fff" stroke-dasharray="3 3"/><circle cx="20" cy="18" r="15" fill="#fff" stroke-dasharray="3 3"/>
-<circle cx="-20" cy="-18" r="6" stroke="#28645a" stroke-width="1.4"/><circle cx="-21" cy="-18" r="2" fill="#28645a" stroke="none"/>
-<path d="M13,-19 q3,-6 7,-3 t6,1 q-1,5 -7,4 t-6,-2z" fill="#f6ece7" stroke="#a05d47" stroke-width="1.2"/>
+<circle cx="-20" cy="-18" r="6" stroke="#2452c8" stroke-width="1.4"/><circle cx="-21" cy="-18" r="2" fill="#2452c8" stroke="none"/>
+<path d="M13,-19 q3,-6 7,-3 t6,1 q-1,5 -7,4 t-6,-2z" fill="#fdf0ea" stroke="#d1502b" stroke-width="1.2"/>
 <path d="M-26,13 h12 M-26,18 h12 M-26,23 h8" stroke-width="1.2"/>
-<path d="M14,23 L20,13 L26,21" stroke="#8a7f4d" stroke-width="1.3"/>
-<circle cx="0" cy="0" r="4" fill="#171916" stroke="none"/>
+<path d="M14,23 L20,13 L26,21" stroke="#7a4fd0" stroke-width="1.3"/>
+<circle cx="0" cy="0" r="4" fill="#0f172a" stroke="none"/>
 </g><text class="tx lbl" x="300" y="205">S1 模态取证</text><text class="tx sub" x="300" y="222">独立上下文 SubAgent</text></g>
 
 <!-- S2 evidence norm (PostToolUse) -->
 <g class="step" data-s="s2"><g transform="translate(550,140)">
 <path d="M0,-36 L30,-25 V0 Q30,24 0,36 Q-30,24 -30,0 V-25Z" fill="#f7efdc" stroke="#b08a3a" stroke-width="1.7"/>
 <path d="M-11,0 l7,8 l15,-17" fill="none" stroke="#b08a3a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="14" y="14" width="28" height="15" rx="3" fill="#e4efeb" stroke="#28645a" stroke-width="1.2"/><text class="tx" x="28" y="25" text-anchor="middle" font-size="9.5" font-weight="800" fill="#28645a">ID</text>
+<rect x="14" y="14" width="28" height="15" rx="3" fill="#e8eefc" stroke="#2452c8" stroke-width="1.2"/><text class="tx" x="28" y="25" text-anchor="middle" font-size="9.5" font-weight="800" fill="#2452c8">ID</text>
 </g><text class="tx lbl" x="550" y="205">S2 证据规范</text><text class="tx sub" x="550" y="222">H2 · PostToolUse</text></g>
 
 <!-- S3 gate -->
 <g class="step" data-s="gate"><g transform="translate(790,148)">
-<path d="M-32,0 A32,32 0 0 1 -16,-27.7" fill="none" stroke="#a05d47" stroke-width="6"/>
+<path d="M-32,0 A32,32 0 0 1 -16,-27.7" fill="none" stroke="#d1502b" stroke-width="6"/>
 <path d="M-16,-27.7 A32,32 0 0 1 16,-27.7" fill="none" stroke="#c9b26a" stroke-width="6"/>
-<path d="M16,-27.7 A32,32 0 0 1 32,0" fill="none" stroke="#28645a" stroke-width="6"/>
-<path d="M0,0 L18,-20" stroke="#171916" stroke-width="2.4" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="-80 0 0;0 0 0;0 0 0;-80 0 0" keyTimes="0;0.4;0.75;1" dur="5s" repeatCount="indefinite"/></path>
-<circle r="4" fill="#171916"/><path d="M-40,12 H40" stroke="#2b2f2a" stroke-width="1.6"/>
+<path d="M16,-27.7 A32,32 0 0 1 32,0" fill="none" stroke="#2452c8" stroke-width="6"/>
+<path d="M0,0 L18,-20" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="-80 0 0;0 0 0;0 0 0;-80 0 0" keyTimes="0;0.4;0.75;1" dur="5s" repeatCount="indefinite"/></path>
+<circle r="4" fill="#0f172a"/><path d="M-40,12 H40" stroke="#1e293b" stroke-width="1.6"/>
 </g><text class="tx lbl" x="790" y="205">S3 阶段门控</text><text class="tx sub" x="790" y="222">充分则早停 · 不足则补检</text></g>
 
 <!-- S4 report & sign -->
 <g class="step" data-s="report"><g class="la" transform="translate(985,140)">
 <rect x="-46" y="-36" width="46" height="60" rx="3" fill="#fff"/>
 <path d="M-40,-27 h32 M-40,-20 h26" stroke-width="1.1"/>
-<rect x="-40" y="-13" width="34" height="9" fill="#f6ece7" stroke="#a05d47" stroke-width="1"/>
+<rect x="-40" y="-13" width="34" height="9" fill="#fdf0ea" stroke="#d1502b" stroke-width="1"/>
 <path d="M-40,2 h30 M-40,9 h22" stroke-width="1.1"/>
-<circle cx="26" cy="-14" r="9" fill="#e4efeb"/><path d="M10,24 v-4 a16,14 0 0 1 32,0 v4 z" fill="#e4efeb"/>
-<path d="M26,9 v9 M21.5,13.5 h9" stroke="#28645a" stroke-width="1.8"/>
-<path d="M-38,32 q5,-8 9,-1 t9,-2" stroke="#a05d47" stroke-width="1.4"/>
+<circle cx="26" cy="-14" r="9" fill="#e8eefc"/><path d="M10,24 v-4 a16,14 0 0 1 32,0 v4 z" fill="#e8eefc"/>
+<path d="M26,9 v9 M21.5,13.5 h9" stroke="#2452c8" stroke-width="1.8"/>
+<path d="M-38,32 q5,-8 9,-1 t9,-2" stroke="#d1502b" stroke-width="1.4"/>
 </g><text class="tx lbl" x="985" y="205">S4 报告 · 签发</text><text class="tx sub" x="985" y="222">结论引用证据 ID</text></g>
 
 <!-- top arrows -->
-<g fill="none" stroke="#28645a" stroke-width="1.7" marker-end="url(#aG)">
+<g fill="none" stroke="#2452c8" stroke-width="1.7" marker-end="url(#aG)">
 <path data-r="in" data-to="s1" d="M152,140 H254"/>
 <path data-r="s1" data-to="s2" d="M346,140 H508"/>
 <path data-r="l-in" data-to="ledger" d="M550,230 V244"/>
@@ -644,26 +693,26 @@ table.data td:last-child,table.data th:last-child{text-align:right}
 <path data-r="g-r" data-to="report" d="M834,140 H925"/>
 </g>
 <!-- hooks on arrows -->
-<g transform="translate(203,140)"><path d="M0,-11 L9,-7 V1 Q9,8 0,11 Q-9,8 -9,1 V-7Z" fill="#f7efdc" stroke="#b08a3a" stroke-width="1.4"/><text class="tx" x="0" y="3.5" text-anchor="middle" font-size="8" font-weight="800" fill="#8a6a22">H1</text></g>
-<text class="tx small" x="203" y="118" text-anchor="middle" fill="#8a6a22">输入检查</text>
-<g transform="translate(880,140)"><path d="M0,-11 L9,-7 V1 Q9,8 0,11 Q-9,8 -9,1 V-7Z" fill="#f7efdc" stroke="#b08a3a" stroke-width="1.4"/><text class="tx" x="0" y="3.5" text-anchor="middle" font-size="8" font-weight="800" fill="#8a6a22">H3</text></g>
-<text class="tx small" x="880" y="118" text-anchor="middle" fill="#8a6a22">Stop 终检</text>
+<g transform="translate(203,140)"><path d="M0,-11 L9,-7 V1 Q9,8 0,11 Q-9,8 -9,1 V-7Z" fill="#f7efdc" stroke="#b08a3a" stroke-width="1.4"/><text class="tx" x="0" y="3.5" text-anchor="middle" font-size="8" font-weight="800" fill="#b45309">H1</text></g>
+<text class="tx small" x="203" y="118" text-anchor="middle" fill="#b45309">输入检查</text>
+<g transform="translate(880,140)"><path d="M0,-11 L9,-7 V1 Q9,8 0,11 Q-9,8 -9,1 V-7Z" fill="#f7efdc" stroke="#b08a3a" stroke-width="1.4"/><text class="tx" x="0" y="3.5" text-anchor="middle" font-size="8" font-weight="800" fill="#b45309">H3</text></g>
+<text class="tx small" x="880" y="118" text-anchor="middle" fill="#b45309">Stop 终检</text>
 <text class="tx small g" x="722" y="274" text-anchor="middle">证据充分性</text>
 
 <!-- ledger -->
 <g class="step" data-s="ledger"><g transform="translate(550,290)">
-<rect x="-100" y="-40" width="200" height="80" rx="8" fill="#fff" stroke="#2b2f2a" stroke-width="1.6"/>
-<g stroke="#2b2f2a" stroke-width="1.2" fill="#fff">
+<rect x="-100" y="-40" width="200" height="80" rx="8" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+<g stroke="#1e293b" stroke-width="1.2" fill="#fff">
 <rect x="-88" y="-30" width="100" height="16" rx="3"/><rect x="-88" y="-8" width="100" height="16" rx="3"/><rect x="-88" y="14" width="100" height="16" rx="3"/></g>
-<circle cx="-80" cy="-22" r="3.2" fill="#28645a"/><circle cx="-80" cy="0" r="3.2" fill="#c9b26a"/><circle cx="-80" cy="22" r="3.2" fill="#a05d47"/>
-<g font-size="8.5" font-weight="800" fill="#5f635c" font-family="ui-monospace,Menlo,monospace"><text x="-72" y="-19">E-01</text><text x="-72" y="3">E-04</text><text x="-72" y="25">R-02</text></g>
-<path d="M-40,-22 h40 M-40,0 h32 M-40,22 h40" stroke="#c9cdc3" stroke-width="1.6"/>
-<g fill="none" stroke="#92968e" stroke-width="1"><path d="M12,-22 L50,-20 M12,0 L74,2 M12,22 L52,24 M50,-20 L74,2 L52,24"/></g>
-<circle cx="50" cy="-20" r="6" fill="#e4efeb" stroke="#28645a" stroke-width="1.4"/><circle cx="74" cy="2" r="6" fill="#f4f2e7" stroke="#8a7f4d" stroke-width="1.4"/><circle cx="52" cy="24" r="6" fill="#f6ece7" stroke="#a05d47" stroke-width="1.4"/>
+<circle cx="-80" cy="-22" r="3.2" fill="#2452c8"/><circle cx="-80" cy="0" r="3.2" fill="#c9b26a"/><circle cx="-80" cy="22" r="3.2" fill="#d1502b"/>
+<g font-size="8.5" font-weight="800" fill="#475569" font-family="ui-monospace,Menlo,monospace"><text x="-72" y="-19">E-01</text><text x="-72" y="3">E-04</text><text x="-72" y="25">R-02</text></g>
+<path d="M-40,-22 h40 M-40,0 h32 M-40,22 h40" stroke="#cbd5e1" stroke-width="1.6"/>
+<g fill="none" stroke="#94a3b8" stroke-width="1"><path d="M12,-22 L50,-20 M12,0 L74,2 M12,22 L52,24 M50,-20 L74,2 L52,24"/></g>
+<circle cx="50" cy="-20" r="6" fill="#e8eefc" stroke="#2452c8" stroke-width="1.4"/><circle cx="74" cy="2" r="6" fill="#f3eefd" stroke="#7a4fd0" stroke-width="1.4"/><circle cx="52" cy="24" r="6" fill="#fdf0ea" stroke="#d1502b" stroke-width="1.4"/>
 </g><text class="tx lbl" x="550" y="352">证据账本</text><text class="tx sub" x="550" y="368">证据 ID ↔ 图谱节点 ID</text></g>
 
 <!-- ledger -> conflict lane -->
-<g fill="none" stroke="#a05d47" stroke-width="1.7" marker-end="url(#aW)">
+<g fill="none" stroke="#d1502b" stroke-width="1.7" marker-end="url(#aW)">
 <path data-r="l-c" data-to="c1" d="M448,290 H110 V400"/>
 <path data-r="c12" data-to="c2" d="M154,440 H254"/>
 <path data-r="c23" data-to="c3" d="M352,440 H446"/>
@@ -674,52 +723,52 @@ table.data td:last-child,table.data th:last-child{text-align:right}
 <text class="tx small w" x="586" y="430" text-anchor="middle">能裁决</text>
 <text class="tx small w" x="772" y="378">写回账本</text>
 <!-- conflict branches -->
-<path d="M300,402 C300,386 680,386 680,402" fill="none" stroke="#28645a" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#aG)"/>
+<path d="M300,402 C300,386 680,386 680,402" fill="none" stroke="#2452c8" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#aG)"/>
 <text class="tx small g" x="402" y="384" text-anchor="middle">假冲突 · 对齐纠错</text>
-<path d="M524,470 C566,540 840,540 874,470" fill="none" stroke="#a05d47" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#aW)"/>
+<path d="M524,470 C566,540 840,540 874,470" fill="none" stroke="#d1502b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#aW)"/>
 <text class="tx small w" x="712" y="552" text-anchor="middle">不能裁决且影响治疗 → 中断上报</text>
-<path d="M858,452 H730" fill="none" stroke="#a05d47" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#aW)"/>
+<path d="M858,452 H730" fill="none" stroke="#d1502b" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#aW)"/>
 <text class="tx small w" x="804" y="468" text-anchor="middle">医生决定</text>
 
 <g class="step" data-s="c1"><g class="la" transform="translate(110,440)">
-<rect x="-38" y="-26" width="30" height="40" rx="3" fill="#e4efeb" stroke="#28645a"/><rect x="8" y="-26" width="30" height="40" rx="3" fill="#f6ece7" stroke="#a05d47"/>
-<path d="M-32,-17 h18 M-32,-10 h18 M-32,-3 h12" stroke="#28645a" stroke-width="1.1"/><path d="M14,-17 h18 M14,-10 h18 M14,-3 h12" stroke="#a05d47" stroke-width="1.1"/>
-</g><circle cx="110" cy="460" r="11" fill="#a05d47"/><text class="tx" x="110" y="465" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">≠</text>
+<rect x="-38" y="-26" width="30" height="40" rx="3" fill="#e8eefc" stroke="#2452c8"/><rect x="8" y="-26" width="30" height="40" rx="3" fill="#fdf0ea" stroke="#d1502b"/>
+<path d="M-32,-17 h18 M-32,-10 h18 M-32,-3 h12" stroke="#2452c8" stroke-width="1.1"/><path d="M14,-17 h18 M14,-10 h18 M14,-3 h12" stroke="#d1502b" stroke-width="1.1"/>
+</g><circle cx="110" cy="460" r="11" fill="#d1502b"/><text class="tx" x="110" y="465" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">≠</text>
 <text class="tx lbl" x="110" y="500">① 冲突检测</text></g>
 
 <g class="step" data-s="c2"><g transform="translate(300,440)">
-<path d="M-36,0 H-6 M-6,0 C6,0 8,-18 24,-18 M-6,0 C6,0 8,18 24,18" fill="none" stroke="#2b2f2a" stroke-width="1.7" stroke-linecap="round"/>
-<circle cx="-36" cy="0" r="4" fill="#fff" stroke="#2b2f2a" stroke-width="1.6"/>
-<circle cx="32" cy="-18" r="10" fill="#e4efeb" stroke="#28645a" stroke-width="1.5"/><text class="tx" x="32" y="-14.5" text-anchor="middle" font-size="10" font-weight="800" fill="#28645a">假</text>
-<circle cx="32" cy="18" r="10" fill="#f6ece7" stroke="#a05d47" stroke-width="1.5"/><text class="tx" x="32" y="21.5" text-anchor="middle" font-size="10" font-weight="800" fill="#a05d47">真</text>
+<path d="M-36,0 H-6 M-6,0 C6,0 8,-18 24,-18 M-6,0 C6,0 8,18 24,18" fill="none" stroke="#1e293b" stroke-width="1.7" stroke-linecap="round"/>
+<circle cx="-36" cy="0" r="4" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+<circle cx="32" cy="-18" r="10" fill="#e8eefc" stroke="#2452c8" stroke-width="1.5"/><text class="tx" x="32" y="-14.5" text-anchor="middle" font-size="10" font-weight="800" fill="#2452c8">假</text>
+<circle cx="32" cy="18" r="10" fill="#fdf0ea" stroke="#d1502b" stroke-width="1.5"/><text class="tx" x="32" y="21.5" text-anchor="middle" font-size="10" font-weight="800" fill="#d1502b">真</text>
 </g><text class="tx lbl" x="300" y="500">② 分型</text></g>
 
 <g class="step" data-s="c3"><g class="la" transform="translate(490,440)">
 <path d="M0,-26 V20 M-12,22 H12 M-28,-16 H28 M-28,-16 L-35,4 M-28,-16 L-21,4 M28,-16 L21,4 M28,-16 L35,4"/>
 <path d="M-38,4 Q-28,15 -18,4 Z M18,4 Q28,15 38,4 Z" fill="#fff"/>
-<circle cx="0" cy="-27" r="3" fill="#171916" stroke="none"/>
+<circle cx="0" cy="-27" r="3" fill="#0f172a" stroke="none"/>
 
 </g><text class="tx lbl" x="490" y="500">③ 裁决 Agent</text></g>
 
 <g class="step" data-s="c4"><g class="la" transform="translate(680,440)">
 <rect x="-24" y="-30" width="40" height="54" rx="3" fill="#fff"/>
 <path d="M-18,-21 h26 M-18,-14 h20 M-18,-7 h26 M-18,0 h14" stroke-width="1.1"/>
-<circle cx="12" cy="16" r="12" fill="#e4efeb" stroke="#28645a"/><path d="M6,16 l4,4 l8,-9" stroke="#28645a" stroke-width="2"/>
+<circle cx="12" cy="16" r="12" fill="#e8eefc" stroke="#2452c8"/><path d="M6,16 l4,4 l8,-9" stroke="#2452c8" stroke-width="2"/>
 </g><text class="tx lbl" x="680" y="500">④ 写裁决记录</text></g>
 
 <g class="step" data-s="c5"><g class="la" transform="translate(900,440)">
-<circle cx="0" cy="-14" r="10" fill="#f6ece7" stroke="#a05d47"/><path d="M-18,24 v-4 a18,16 0 0 1 36,0 v4 z" fill="#f6ece7" stroke="#a05d47"/>
-<path d="M0,10 v10 M-5,15 h10" stroke="#a05d47" stroke-width="1.8"/>
-</g><circle cx="918" cy="418" r="9" fill="#a05d47"/><text class="tx" x="918" y="422.5" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">!</text>
+<circle cx="0" cy="-14" r="10" fill="#fdf0ea" stroke="#d1502b"/><path d="M-18,24 v-4 a18,16 0 0 1 36,0 v4 z" fill="#fdf0ea" stroke="#d1502b"/>
+<path d="M0,10 v10 M-5,15 h10" stroke="#d1502b" stroke-width="1.8"/>
+</g><circle cx="918" cy="418" r="9" fill="#d1502b"/><text class="tx" x="918" y="422.5" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">!</text>
 <text class="tx lbl" x="900" y="500">⑤ 上报医生</text></g>
 
 <!-- MCP layer -->
-<rect x="36" y="570" width="1028" height="30" rx="8" fill="#f3f4ef" stroke="#dfe2da"/>
+<rect x="36" y="570" width="1028" height="30" rx="8" fill="#f1f5f9" stroke="#e2e8f0"/>
 <text class="tx mcp" x="52" y="590">MCP × 17</text>
-<g transform="translate(150,585)" fill="none" stroke="#28645a" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#e4efeb"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="170" y="589" font-size="11" fill="#5f635c">M1 CT 影像</text><g transform="translate(268,585)" fill="none" stroke="#28645a" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#e4efeb"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="288" y="589" font-size="11" fill="#5f635c">M2 病理切片</text><g transform="translate(386,585)" fill="none" stroke="#28645a" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#e4efeb"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="406" y="589" font-size="11" fill="#5f635c">M3 病历抽取</text><g transform="translate(504,585)" fill="none" stroke="#8a7f4d" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#f4f2e7"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="524" y="589" font-size="11" fill="#5f635c">M4 分子解读</text><g transform="translate(622,585)" fill="none" stroke="#8a7f4d" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#f4f2e7"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="642" y="589" font-size="11" fill="#5f635c">M5 知识图谱</text><g transform="translate(740,585)" fill="none" stroke="#a05d47" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#f6ece7"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="760" y="589" font-size="11" fill="#5f635c">M6 证据账本</text>
+<g transform="translate(150,585)" fill="none" stroke="#2452c8" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#e8eefc"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="170" y="589" font-size="11" fill="#475569">M1 CT 影像</text><g transform="translate(268,585)" fill="none" stroke="#2452c8" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#e8eefc"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="288" y="589" font-size="11" fill="#475569">M2 病理切片</text><g transform="translate(386,585)" fill="none" stroke="#2452c8" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#e8eefc"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="406" y="589" font-size="11" fill="#475569">M3 病历抽取</text><g transform="translate(504,585)" fill="none" stroke="#7a4fd0" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#f3eefd"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="524" y="589" font-size="11" fill="#475569">M4 分子解读</text><g transform="translate(622,585)" fill="none" stroke="#7a4fd0" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#f3eefd"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="642" y="589" font-size="11" fill="#475569">M5 知识图谱</text><g transform="translate(740,585)" fill="none" stroke="#d1502b" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#fdf0ea"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="760" y="589" font-size="11" fill="#475569">M6 证据账本</text>
 <text class="tx small n" x="1048" y="589.5" text-anchor="end">3 Hooks · 7 Skills 按需加载</text>
 
-<g class="runner" style="opacity:0;transition:opacity .3s"><circle r="10" fill="#28645a" opacity=".16"/><circle r="5" fill="#28645a" stroke="#fdfdfb" stroke-width="2"/></g>
+<g class="runner" style="opacity:0;transition:opacity .3s"><circle r="10" fill="#2452c8" opacity=".16"/><circle r="5" fill="#2452c8" stroke="#ffffff" stroke-width="2"/></g>
 </svg>
       </div>
       <figcaption><b>图 2.</b> 总体架构。　<span class="lg"></span>病例诊断　<span class="lg w"></span>证据冲突处理　<span class="lg d"></span>回流（补证 · 补检 · 上报）　<span class="lg h"></span>Hook 强制检查</figcaption>
@@ -933,9 +982,9 @@ const SIGN = () => [S("sign"), ASK("医生终审", "报告已通过 Stop 终检�
 const T = (head, rows) => `<table class="rt"><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
 const C = (...ids) => ids.map(i => `<cite>${i}</cite>`).join("");
 const WHO = {
-  hook:["HOOK","#8a6a22"], main:["主 AGENT","#171916"], img:["影像 SUBAGENT","#28645a"], path:["病理 SUBAGENT","#28645a"],
-  emr:["病历 SUBAGENT","#28645a"], kb:["知识库 SUBAGENT","#28645a"], mol:["分子 SUBAGENT","#28645a"],
-  ledger:["证据账本","#5f635c"], judge:["裁决 AGENT","#a05d47"], rec:["检查推荐 AGENT","#8a7f4d"], doctor:["医生","#a05d47"]
+  hook:["HOOK","#b45309"], main:["主 AGENT","#0f172a"], img:["影像 SUBAGENT","#2452c8"], path:["病理 SUBAGENT","#2452c8"],
+  emr:["病历 SUBAGENT","#2452c8"], kb:["知识库 SUBAGENT","#2452c8"], mol:["分子 SUBAGENT","#2452c8"],
+  ledger:["证据账本","#475569"], judge:["裁决 AGENT","#d1502b"], rec:["检查推荐 AGENT","#7a4fd0"], doctor:["医生","#d1502b"]
 };
 
 const CASES = {
