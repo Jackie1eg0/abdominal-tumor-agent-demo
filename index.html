@@ -457,6 +457,7 @@ table.led th,table.led td:nth-child(4),table.led td:nth-child(5){white-space:now
 .od.skip{border-color:var(--line-dark);color:var(--faint);background:#fff}
 .od.hold{border-color:#ddc88f;color:#7a5f1f;background:#fff}
 .od.bad,.od.dev{border-color:#f3c4b0;color:var(--warm-dark);background:var(--warm-pale)}
+table.led td.nd{font-family:var(--sans);font-weight:700;font-size:.72rem}
 .footer{background:#0b1220;border-top:0}
 .footer p{color:#94a3b8}.footer p+p{color:#64748b}
 @media (max-width:720px){.hero{padding:6rem 0 4.5rem}.tabs{width:100%}}
@@ -501,7 +502,7 @@ table.led th,table.led td:nth-child(4),table.led td:nth-child(5){white-space:now
     <div class="ov-points reveal stagger">
       <div><span>01</span><b>分阶段取证</b><p>主 Agent 按 SOP 派发影像、病理、病历、知识库 SubAgent</p></div>
       <div><span>02</span><b>三道 Hook 守卫</b><p>输入、工具返回、报告提交时强制检查</p></div>
-      <div><span>03</span><b>证据挂图谱节点</b><p>写入证据账本，带证据 ID 与节点 ID</p></div>
+      <div><span>03</span><b>证据统一入账</b><p>写入证据账本，带证据 ID、来源与适用范围</p></div>
       <div><span>04</span><b>冲突分层裁决</b><p>先排假冲突再裁决，裁决不了交医生</p></div>
     </div>
     <div class="stat-band reveal stagger">
@@ -621,7 +622,7 @@ table.led th,table.led td:nth-child(4),table.led td:nth-child(5){white-space:now
     <div class="section-head reveal">
       <p class="eyebrow">Our approach</p>
       <h2 class="section-title">一条诊断流，一本证据账本</h2>
-      <p class="section-sub">病例诊断与证据冲突处理两条流程，经「挂图谱节点的证据账本」相连；三道 Hook 在关键关口强制检查，运行在主 Agent 的 Skill × MCP 编排之上。</p>
+      <p class="section-sub">病例诊断与证据冲突处理两条流程，经「证据账本」相连；三道 Hook 在关键关口强制检查，运行在主 Agent 的 Skill × MCP 编排之上。</p>
     </div>
     <figure class="fig arch-fig reveal">
       <div class="fig-scroll">
@@ -718,7 +719,7 @@ table.led th,table.led td:nth-child(4),table.led td:nth-child(5){white-space:now
 <path d="M-40,-22 h40 M-40,0 h32 M-40,22 h40" stroke="#cbd5e1" stroke-width="1.6"/>
 <g fill="none" stroke="#94a3b8" stroke-width="1"><path d="M12,-22 L50,-20 M12,0 L74,2 M12,22 L52,24 M50,-20 L74,2 L52,24"/></g>
 <circle cx="50" cy="-20" r="6" fill="#e8eefc" stroke="#2452c8" stroke-width="1.4"/><circle cx="74" cy="2" r="6" fill="#f3eefd" stroke="#7a4fd0" stroke-width="1.4"/><circle cx="52" cy="24" r="6" fill="#fdf0ea" stroke="#d1502b" stroke-width="1.4"/>
-</g><text class="tx lbl" x="550" y="352">证据账本</text><text class="tx sub" x="550" y="368">证据 ID ↔ 图谱节点 ID</text></g>
+</g><text class="tx lbl" x="550" y="352">证据账本</text><text class="tx sub" x="550" y="368">证据 ID · 来源 · 状态</text></g>
 
 <!-- ledger -> conflict lane -->
 <g fill="none" stroke="#d1502b" stroke-width="1.7" marker-end="url(#aW)">
@@ -786,14 +787,14 @@ table.led th,table.led td:nth-child(4),table.led td:nth-child(5){white-space:now
       <article class="tech">
         <span class="tech-no">01 · 过程可控</span>
         <h3>Harness 三道 Hook</h3>
-        <p>Skill 写「怎么做」，Hook 负责强制检查：输入时校验脱敏与 CT 期相，每次工具返回后校验<b>证据字段、图谱节点、适用范围</b>，报告提交前逐条核对证据 ID，不依赖大模型自觉。</p>
+        <p>Skill 写「怎么做」，Hook 负责强制检查：输入时校验脱敏与 CT 期相，每次工具返回后校验<b>证据字段、来源、适用范围</b>，报告提交前逐条核对证据 ID，不依赖大模型自觉。</p>
         <div class="path"><span class="e">输入检查</span><i>→</i><span class="m">PostToolUse</span><i>→</i><span class="d">Stop 终检</span></div>
       </article>
       <article class="tech">
         <span class="tech-no">02 · 证据治理</span>
-        <h3>节点化证据账本</h3>
-        <p>每条证据记录<b>证据 ID ↔ 图谱节点 ID</b>、来源、方法与适用范围；越界标 OOD、概率 0.4–0.6 标「不确定」、无工具证据标「LLM 推断」。CT 与病理在图谱节点上汇合。</p>
-        <div class="path"><span class="e">RADAR · KEEP</span><i>→</i><span class="m">实体链接</span><i>→</i><span class="d">DOID:234</span></div>
+        <h3>统一证据账本</h3>
+        <p>每条证据记录<b>证据 ID</b>、检测项、来源、方法与适用范围；越界标 OOD、概率 0.4–0.6 标「不确定」、无工具证据标「LLM 推断」。CT、病理与检验在同一本账本中汇合、互相比对。</p>
+        <div class="path"><span class="e">RADAR · KEEP</span><i>→</i><span class="m">证据规范</span><i>→</i><span class="d">E-01 入账</span></div>
       </article>
       <article class="tech">
         <span class="tech-no">03 · 算法创新</span>
@@ -827,7 +828,7 @@ table.led th,table.led td:nth-child(4),table.led td:nth-child(5){white-space:now
     <div class="viewer" aria-label="影像与切片阅片区"><div class="vmain" id="vmain"></div><div class="vside"><div class="vsh">本例影像与切片 <span id="vcount"></span></div><div class="vstrip" id="vstrip"></div></div></div>
     <div class="stage">
       <div class="pane"><div class="ph">Agent 执行过程 <span id="clock">0 步</span></div><div class="pb" id="log"><div class="idle">点击「开始演示」</div></div></div>
-      <div class="pane"><div class="ph">证据账本 · 挂图谱节点 <span id="lcount">0 条</span></div><div class="pb" id="ledger"><div class="idle">证据入账后显示在这里</div></div></div>
+      <div class="pane"><div class="ph">证据账本 <span id="lcount">0 条</span></div><div class="pb" id="ledger"><div class="idle">证据入账后显示在这里</div></div></div>
     </div>
     </div>
     <div id="report"></div>
@@ -870,7 +871,7 @@ table.led th,table.led td:nth-child(4),table.led td:nth-child(5){white-space:now
 <footer class="footer">
   <div class="container">
     <p>© 2026 腹部肿瘤诊断 Agent 团队　|　系统定位为医生的辅助决策工具，诊断与治疗以临床医生判断为准。</p>
-    <p>交互演示为剧本式模拟，病例、证据 ID、图谱节点 ID 与模型输出均为示意；RADAR、TITAN 等模型权重限非商用，本项目仅用于科研、比赛与课题演示。</p>
+    <p>交互演示为剧本式模拟，病例、证据 ID 与模型输出均为示意；RADAR、TITAN 等模型权重限非商用，本项目仅用于科研、比赛与课题演示。</p>
     <p>演示中的 CT、病理与细胞学图像为 Wikimedia Commons 上的真实开放授权图像，经裁剪后叠加示意标注（标注与概率均为演示用）：Hellerhoff（CC BY-SA 4.0 / 3.0）、CoRus13（CC BY-SA 4.0）、Kristie Guite, Louis Hinshaw &amp; Fred Lee（CC BY 3.0）、Ed Uthman（CC BY 2.0）。详见 README。</p>
   </div>
 </footer>
@@ -1016,17 +1017,17 @@ colon: {
     L("hook","输入检查：通过","脱敏 ✓　格式 ✓　CT 期相：门脉期增强 ✓",{tone:"ok",tool:{name:"check_ct_phase",args:{file:"obs://case-a/ct/"},result:{phase:"portal_venous",contrast:true,radar_applicable:true}}}),
     O(["腹部增强 CT","done"]),
     S("main"),
-    L("main","加载 Skill ① 分阶段诊疗 SOP","首诊只有 CT，处于<b>CT 影像筛查阶段</b>。只派发影像、知识库 SubAgent；没有病理资料，不派病理 SubAgent。主 Agent 只接收「证据摘要 + 证据 ID + 节点 ID」。"),
+    L("main","加载 Skill ① 分阶段诊疗 SOP","首诊只有 CT，处于<b>CT 影像筛查阶段</b>。只派发影像、知识库 SubAgent；没有病理资料，不派病理 SubAgent。主 Agent 只接收「证据摘要 + 证据 ID」。"),
     S("sub"),
     V("ct",{tool:"submit_ct_analysis", scan:"TotalSegmentator 器官分割 → RADAR 病灶检测", marks:[
       {x:13,y:22,w:29,h:46,tone:"bad",label:"升结肠 · 肠壁增厚伴肿块 p=0.91"},
       {x:38.5,y:46,w:6.5,h:9,tone:"warn",ring:1,label:"淋巴结 p=0.52"}], tags:[{text:"肝内占位 p=0.04",tone:"ok"}]}),
     L("img","影像 SubAgent","升结肠肠壁不规则增厚伴软组织肿块（p=0.91）；肠系膜淋巴结肿大（p=0.52）；肝内未见占位。",{tool:{name:"submit_ct_analysis → get_ct_result",args:{ct:"obs://case-a/ct/",models:["TotalSegmentator","RADAR"]},result:{findings:[{organ:"ascending_colon",finding:"irregular_wall_thickening_with_mass",prob:0.91},{organ:"mesentery",finding:"lymph_node_enlarged",prob:0.52},{organ:"liver",finding:"mass",prob:0.04}],model_version:"RADAR-v1"}}}),
     S("post"),
-    L("hook","PostToolUse 证据规范","字段完整 ✓　节点链接 ✓<br>「淋巴结肿大」阳性概率 0.52，落在 0.4–0.6 → 记为<b>不确定</b>",{tone:"warn"}),
+    L("hook","PostToolUse 证据规范","字段完整 ✓　来源 ✓<br>「淋巴结肿大」阳性概率 0.52，落在 0.4–0.6 → 记为<b>不确定</b>",{tone:"warn"}),
     S("ledger"),
-    E("E-01","DOID:234","升结肠肠壁不规则增厚伴肿块，倾向恶性（p=0.91）","RADAR · CT","工具","已入账"),
-    E("E-02","SIGN:LN","肠系膜淋巴结肿大（p=0.52）","RADAR · CT","工具","不确定"),
+    E("E-01","病变性质","升结肠肠壁不规则增厚伴肿块，倾向恶性（p=0.91）","RADAR · CT","工具","已入账"),
+    E("E-02","淋巴结","肠系膜淋巴结肿大（p=0.52）","RADAR · CT","工具","不确定"),
     S("gate"),
     L("main","阶段门控：CT 异常 → 需要组织学确认",GATE("升结肠肿块 p=0.91（E-01）→ 只推荐确诊所必需的检查"),{tone:"warn"}),
     L("rec","检查推荐 Agent（Skill ④ 最小必要检查）",`<table class="mini">
@@ -1041,43 +1042,43 @@ colon: {
       L("main","阶段门控：资料到位，进入病理阶段","只对<b>新增资料</b>派发病理、病历 SubAgent；CT 证据 E-01 / E-02 沿用，不重复分析。",{tone:"ok"})]}]),
     S("sub"),
     V("he",{tool:"submit_wsi_analysis", scan:"TRIDENT 组织切块 → TITAN 编码 → KEEP 分类", heat:1, marks:[{x:33,y:7,w:63,h:86,tone:"bad",label:"腺癌区域 · 癌概率 0.97"}]}),
-    L("path","病理 SubAgent","癌概率 0.97，亚型：中分化腺癌。",{tool:{name:"submit_wsi_analysis → get_wsi_result",args:{wsi:"obs://case-a/wsi/biopsy-01.svs"},result:{pipeline:"TRIDENT → TITAN + KEEP",cancer_prob:0.97,subtype:"adenocarcinoma, moderately differentiated",node_id:null}}}),
+    L("path","病理 SubAgent","癌概率 0.97，亚型：中分化腺癌。",{tool:{name:"submit_wsi_analysis → get_wsi_result",args:{wsi:"obs://case-a/wsi/biopsy-01.svs"},result:{pipeline:"TRIDENT → TITAN + KEEP",cancer_prob:0.97,subtype:"adenocarcinoma, moderately differentiated"}}}),
     S("post"),
-    L("hook","PostToolUse：拦截","亚型结论<b>缺少图谱节点 ID</b> → 退回病理 SubAgent 补证",{tone:"bad"}),
+    L("hook","PostToolUse：拦截","亚型结论<b>缺少置信度与模型版本字段</b> → 退回病理 SubAgent 补证",{tone:"bad"}),
     S("sub"),
-    L("path","病理 SubAgent（补证）","实体链接到「结肠腺癌」节点。",{tool:{name:"link_entity",args:{text:"adenocarcinoma, moderately differentiated",organ:"colon"},result:{node_id:"DOID:234",name:"colon adenocarcinoma",score:0.94}}}),
+    L("path","病理 SubAgent（补证）","补充置信度、模型版本与切片区域坐标。",{tool:{name:"get_wsi_result",args:{fields:["confidence","model_version","roi"]},result:{confidence:0.97,model_version:"TITAN-KEEP-v1",roi:"tiles 312–388"}}}),
     V("he",{tool:"predict_msi", tags:[{text:"MSI 预测：MSS p=0.81",tone:"info"},{text:"OOD：模型只适用切除标本",tone:"warn"}]}),
     L("path","病理 SubAgent","MSI 预测：MSS（p=0.81）。",{tool:{name:"predict_msi",args:{wsi:"obs://case-a/wsi/biopsy-01.svs"},result:{prediction:"MSS",prob:0.81,model_scope:"surgical_resection",input_type:"endoscopic_biopsy"}}}),
     S("post"),
-    L("hook","PostToolUse 证据规范","亚型节点 ✓<br>工具说明卡：MSI 模型适用范围是<b>手术切除标本</b>，本例为肠镜活检 → 标 <b>OOD</b>",{tone:"warn"}),
+    L("hook","PostToolUse 证据规范","补证字段 ✓<br>工具说明卡：MSI 模型适用范围是<b>手术切除标本</b>，本例为肠镜活检 → 标 <b>OOD</b>",{tone:"warn"}),
     S("ledger"),
-    E("E-03","DOID:234","腺癌，中分化（癌概率 0.97）","TITAN + KEEP · WSI","工具","已入账"),
-    E("E-04","BIO:MMR","AI 预测 MSS（p=0.81）","MSI 模型 · WSI","工具","OOD"),
+    E("E-03","病变性质","腺癌，中分化（癌概率 0.97）","TITAN + KEEP · WSI","工具","已入账"),
+    E("E-04","MMR 状态","AI 预测 MSS（p=0.81）","MSI 模型 · WSI","工具","OOD"),
     S("sub"),
     V("mlh1",{tool:"extract_document", scan:"病理报告 OCR → 附图核对", marks:[
       {x:40,y:4,w:57,h:68,tone:"bad",label:"肿瘤细胞核 MLH1 阴性"},
       {x:2,y:52,w:30,h:44,tone:"ok",label:"间质细胞阳性（内对照）"}], tags:[{text:"PMS2 同步缺失 · MSH2/MSH6 保留",tone:"bad"}]}),
     L("emr","病历 SubAgent","从病理报告和两张检验单中抽取免疫组化与 CEA。",{tool:{name:"extract_document",args:{files:["病理报告.pdf","CEA-外院.jpg","CEA-本院.pdf"]},result:{ihc:{MLH1:"loss",PMS2:"loss",MSH2:"intact",MSH6:"intact",CK20:"+",CK7:"-",CDX2:"+"},labs:[{item:"CEA",value:"8.6 ng/mL",date:"2026-10-02",site:"外院"},{item:"CEA",value:"12.1 ng/mL",date:"2026-11-28",site:"本院"}]}}}),
     S("ledger"),
-    E("E-05","BIO:MMR","IHC：MLH1、PMS2 表达缺失 → dMMR","病理报告 · IHC","工具","已入账"),
-    E("E-06","IHC:CK20","CK20+ / CK7− / CDX2+，支持结直肠来源","病理报告 · IHC","工具","已入账"),
-    E("E-07","LAB:CEA","CEA 8.6 ng/mL（外院，10-02）","检验单 · OCR","检验","已入账"),
-    E("E-08","LAB:CEA","CEA 12.1 ng/mL（本院，11-28）","检验单 · OCR","检验","已入账"),
+    E("E-05","MMR 状态","IHC：MLH1、PMS2 表达缺失 → dMMR","病理报告 · IHC","工具","已入账"),
+    E("E-06","组织来源","CK20+ / CK7− / CDX2+，支持结直肠来源","病理报告 · IHC","工具","已入账"),
+    E("E-07","CEA","CEA 8.6 ng/mL（外院，10-02）","检验单 · OCR","检验","已入账"),
+    E("E-08","CEA","CEA 12.1 ng/mL（本院，11-28）","检验单 · OCR","检验","已入账"),
     S("sub"),
-    L("kb","知识库 SubAgent","查询结直肠癌必检项，并检索指南段落作为引用。",{tool:{name:"expand_differential + 指南检索",args:{node:"DOID:234"},result:{required_tests:["MMR/MSI","KRAS/NRAS","BRAF"],guideline:"CSCO 结直肠癌诊疗指南（版本示意）"}}}),
-    E("E-09","DOID:234","结直肠癌必检：MMR/MSI、RAS、BRAF","CSCO 指南 · 知识库","指南","已入账"),
+    L("kb","知识库 SubAgent","查询结直肠癌必检项，并检索指南段落作为引用。",{tool:{name:"expand_differential + 指南检索",args:{disease:"结肠腺癌"},result:{required_tests:["MMR/MSI","KRAS/NRAS","BRAF"],guideline:"CSCO 结直肠癌诊疗指南（版本示意）"}}}),
+    E("E-09","必检项","结直肠癌必检：MMR/MSI、RAS、BRAF","CSCO 指南 · 知识库","指南","已入账"),
     S("conflict"),
     L("ledger","① 冲突检测","<ul><li>患者层：<code>LAB:CEA</code> 有两个值（E-07 / E-08）</li><li>跨模态：<code>BIO:MMR</code> 结论相反（E-04 MSS vs E-05 dMMR）</li><li>RAS / BRAF 无证据 → <b>证据缺口，不算冲突</b>，转检查推荐</li></ul>",{tone:"warn"}),
     L("main","② 分型（LLM）","E-07 / E-08：检测时间不同 → <b>假冲突</b><br>E-04 / E-05：方法可靠性不同 → <b>真冲突</b>"),
     L("ledger","假冲突 → 对齐","两条并存，当前评估取最新值 E-08；写入裁决记录 R-01。",{tone:"ok"}),
     U("E-07",{st:"并存"}),
-    E("R-01","LAB:CEA","两次 CEA 时间不同，并存，取新值","冲突分型","裁决","已消解"),
+    E("R-01","CEA","两次 CEA 时间不同，并存，取新值","冲突分型","裁决","已消解"),
     V("mlh1",{tool:"record_adjudication", tags:[{text:"裁决：采信 IHC（dMMR）",tone:"ok"}]}),
     L("judge","③ 裁决 Agent（独立上下文，只看 E-04 与 E-05）","裁决层级：正式检测（IHC）› 适用范围内的 AI › <u>越出范围的 AI</u> › LLM 推断<br>→ <b>采信 E-05（dMMR）</b>，不采信 E-04（MSS，OOD）",{tone:"ok",tool:{name:"record_adjudication",args:{conflict:["E-04","E-05"],rule:"patient_level_hierarchy"},result:{adopted:"E-05",rejected:"E-04",reason:"IHC 为正式检测；AI 模型越出适用范围",id:"R-02"}}}),
     U("E-05",{st:"采信"}), U("E-04",{st:"未采信"}),
     L("ledger","④ 写裁决记录 R-02",`<div class="tri"><div><b>冲突点</b>IHC = dMMR，病理 AI = MSS</div><div><b>可能原因</b>AI 模型越出适用范围（活检 vs 切除标本）</div><div><b>取舍与下一步</b>采信 IHC；dMMR 提示 Lynch 综合征可能，建议胚系检测</div></div>`),
-    E("R-02","BIO:MMR","采信 IHC（dMMR），不采信 AI（OOD）","裁决 Agent","裁决","已入账"),
-    E("E-10","DOID:3883","Lynch 综合征可能，建议胚系检测","由 dMMR 推断","LLM 推断","待确认"),
+    E("R-02","MMR 状态","采信 IHC（dMMR），不采信 AI（OOD）","裁决 Agent","裁决","已入账"),
+    E("E-10","遗传风险","Lynch 综合征可能，建议胚系检测","由 dMMR 推断","LLM 推断","待确认"),
     S("gate"),
     L("main","阶段门控","病理已确诊腺癌；结直肠癌必检的 RAS / BRAF <b>缺失</b> → 交检查推荐 Agent。"),
     O(["RAS / BRAF","todo"]),
@@ -1095,16 +1096,16 @@ colon: {
         S("input"), L("hook","输入检查：通过","新上传：基因检测报告 ✓",{tone:"ok"}),
         S("sub"), L("mol","分子 SubAgent","KRAS / NRAS / BRAF 均为野生型。",{tool:{name:"annotate_variants",args:{report:"obs://case-a/ngs.pdf"},result:{KRAS:"wild_type",NRAS:"wild_type",BRAF:"wild_type (V600E negative)",source:"CIViC"}}}),
         O(["RAS / BRAF","done"]),
-        S("ledger"), E("E-11","GENE:RAS","KRAS / NRAS / BRAF 均为野生型","基因检测报告","工具","已入账"),
+        S("ledger"), E("E-11","RAS / BRAF","KRAS / NRAS / BRAF 均为野生型","基因检测报告","工具","已入账"),
         S("gate"), L("main","阶段门控：增量重评","必检项齐全。<b>结论变化点</b>：分子分型补全为「dMMR + RAS/BRAF 野生型」。",{tone:"ok"})]},
       {label:"暂不送检（记录偏离）", set:{ras:false}, steps:[
         L("doctor","医生","患者暂不送检。"),
         O(["RAS / BRAF","dev"]),
-        E("D-01","GENE:RAS","医生选择暂不检测 RAS / BRAF","医生决定","医生","偏离"),
+        E("D-01","RAS / BRAF","医生选择暂不检测 RAS / BRAF","医生决定","医生","偏离"),
         L("main","记录偏离","分子结论置信度下调；报告中把 RAS / BRAF 标为<b>「不可省略」</b>。",{tone:"warn"})]}
     ]),
     S("draft"),
-    L("main","起草报告（Skill ⑦ 报告规范）","每条结论引用证据 ID + 节点 ID，附关键影像与切片标注图、「冲突说明」区块。"),
+    L("main","起草报告（Skill ⑦ 报告规范）","每条结论引用证据 ID，附关键影像与切片标注图、「冲突说明」区块。"),
     S("stop"),
     L("hook","Stop 终检：不通过","结论「区域淋巴结转移（cN1）」<b>没有可用证据</b>（E-02 为不确定）→ 退回主 Agent",{tone:"bad",tool:{name:"final_check",args:{report:"draft-v1"},result:{passed:false,issues:[{claim:"区域淋巴结转移 cN1",reason:"仅有不确定证据 E-02"}]}}}),
     S("draft"),
@@ -1122,7 +1123,7 @@ colon: {
         ["升结肠","肠壁不规则增厚伴软组织肿块，强化不均（图 1）","p = 0.91，倾向恶性",C("E-01")],
         ["肠系膜","淋巴结肿大","p = 0.52，<b>不确定</b>",C("E-02")],
         ["肝脏","未见占位","p = 0.04","—"]]) + `<p class="imp"><b>印象：</b>升结肠占位，<b>倾向</b>恶性；区域淋巴结性质待定；腹部范围内未见远处转移征象。</p>`],
-      ["病理学发现", `肠镜活检：<b>腺癌，中分化</b>（病理确诊）。腺管结构不规则、背靠背排列，间质促纤维增生（图 2）${C("E-03 · DOID:234")}` + T(["免疫组化","结果","判读","证据"],[
+      ["病理学发现", `肠镜活检：<b>腺癌，中分化</b>（病理确诊）。腺管结构不规则、背靠背排列，间质促纤维增生（图 2）${C("E-03")}` + T(["免疫组化","结果","判读","证据"],[
         ["MLH1","肿瘤细胞核<b>缺失</b>（内对照阳性，图 3）","dMMR",C("E-05")],
         ["PMS2","<b>缺失</b>","dMMR",C("E-05")],
         ["MSH2 / MSH6","保留","—",C("E-05")],
@@ -1178,15 +1179,15 @@ liver: {
     V("pv",{tool:"submit_ct_analysis", scan:"RADAR 门脉期对照", marks:[{x:5,y:40,w:34,h:39,tone:"bad",label:"廓清 p=0.88"}], tags:[{text:"肝硬化背景 p=0.90",tone:"warn"}]}),
     L("img","影像 SubAgent","肝右叶 S7 段 4.2 cm 占位：动脉期非环形高强化（p=0.93），门脉期廓清（p=0.88）；肝硬化背景（p=0.90）。",{tool:{name:"submit_ct_analysis → get_ct_result",args:{ct:"obs://case-b/ct-enhanced/",models:["TotalSegmentator","RADAR"]},result:{findings:[{organ:"liver_S7",finding:"nonrim_arterial_hyperenhancement",size_cm:4.2,prob:0.93},{organ:"liver_S7",finding:"portal_venous_washout",prob:0.88},{organ:"liver",finding:"cirrhosis",prob:0.90}]}}}),
     S("post"),
-    L("hook","PostToolUse 证据规范","字段完整 ✓　节点链接 ✓　概率均不在 0.4–0.6 区间 ✓",{tone:"ok"}),
+    L("hook","PostToolUse 证据规范","字段完整 ✓　来源 ✓　概率均不在 0.4–0.6 区间 ✓",{tone:"ok"}),
     S("ledger"),
-    E("E-01","SIGN:APHE","肝 S7 4.2 cm 占位，动脉期非环形高强化（p=0.93）","RADAR · CT","工具","已入账"),
-    E("E-02","SIGN:WASHOUT","门脉期廓清（p=0.88）","RADAR · CT","工具","已入账"),
-    E("E-03","DOID:5082","肝硬化背景（p=0.90）","RADAR · CT","工具","已入账"),
+    E("E-01","动脉期强化","肝 S7 4.2 cm 占位，动脉期非环形高强化（p=0.93）","RADAR · CT","工具","已入账"),
+    E("E-02","门脉期廓清","门脉期廓清（p=0.88）","RADAR · CT","工具","已入账"),
+    E("E-03","肝脏背景","肝硬化背景（p=0.90）","RADAR · CT","工具","已入账"),
     S("sub"),
-    L("kb","知识库 SubAgent（Agentic RAG）","① 定位入口 → ② 扩展鉴别 → ③ 找鉴别点：非环形强化 + 廓清指向肝细胞癌而非肝内胆管癌；乙肝 20 年（问诊）属高危人群，LI-RADS 适用。",{tool:{name:"link_entity → expand_differential → find_discriminators",args:{text:"肝 占位 动脉期非环形高强化 门脉期廓清"},result:{candidates:[{node:"DOID:684",name:"肝细胞癌",score:0.91},{node:"DOID:4928",name:"肝内胆管癌",score:0.22}],discriminators:[{feature:"动脉期强化",HCC:"非环形",ICC:"环形",observed:"非环形"},{feature:"AFP",HCC:"常升高",ICC:"—",observed:"860 ng/mL"}],li_rads:"LR-5"}}}),
+    L("kb","知识库 SubAgent（Agentic RAG）","① 定位入口 → ② 扩展鉴别 → ③ 找鉴别点：非环形强化 + 廓清指向肝细胞癌而非肝内胆管癌；乙肝 20 年（问诊）属高危人群，LI-RADS 适用。",{tool:{name:"query_kb → expand_differential → find_discriminators",args:{text:"肝 占位 动脉期非环形高强化 门脉期廓清"},result:{candidates:[{name:"肝细胞癌",score:0.91},{name:"肝内胆管癌",score:0.22}],discriminators:[{feature:"动脉期强化",HCC:"非环形",ICC:"环形",observed:"非环形"},{feature:"AFP",HCC:"常升高",ICC:"—",observed:"860 ng/mL"}],li_rads:"LR-5"}}}),
     V("art",{tool:"find_discriminators", tags:[{text:"LI-RADS LR-5",tone:"bad"}]}),
-    E("E-06","DOID:684","LI-RADS LR-5（≥ 2 cm + 非环形高强化 + 廓清）","LI-RADS v2018 · 知识库","指南","已入账"),
+    E("E-06","诊断名称","LI-RADS LR-5（≥ 2 cm + 非环形高强化 + 廓清）","LI-RADS v2018 · 知识库","指南","已入账"),
     S("gate"),
     L("main","阶段门控：CT 异常，但影像已很典型",GATE("LR-5：高危人群中肝细胞癌可凭影像临床诊断，<b>不需要穿刺</b>；只差一项血清学佐证"),{tone:"warn"}),
     L("rec","检查推荐 Agent（Skill ④ 最小必要检查）",`<table class="mini">
@@ -1200,11 +1201,11 @@ liver: {
       O(["AFP","done"],["既往病历","done"])]}]),
     S("sub"),
     L("emr","病历 SubAgent","AFP 860 ng/mL；慢性乙肝 20 年；既往诊断记录写「肝癌待排」。",{tool:{name:"extract_document",args:{files:["AFP.pdf","病历.pdf"]},result:{labs:[{item:"AFP",value:"860 ng/mL",flag:"high"}],history:["慢性乙型肝炎 20 年"],prior_dx:"肝癌待排"}}}),
-    E("E-04","LAB:AFP","AFP 860 ng/mL（明显升高）","检验单 · OCR","检验","已入账"),
-    E("E-05","DOID:3571","既往病历：肝癌待排","病历 · 抽取","工具","已入账"),
+    E("E-04","AFP","AFP 860 ng/mL（明显升高）","检验单 · OCR","检验","已入账"),
+    E("E-05","诊断名称","既往病历：肝癌待排","病历 · 抽取","工具","已入账"),
     S("conflict"),
-    L("ledger","① 冲突检测","跨模态：病历节点「肝癌」（E-05）≠ 影像节点「肝细胞癌」（E-06）",{tone:"warn"}),
-    L("main","② 分型：图谱层级校验","肝细胞癌 <code>is_a</code> 肝癌，上位路径可达 → 父子疾病<b>不算冲突</b>，采用更具体的子类。",{tone:"ok",tool:{name:"check_hierarchy",args:{a:"DOID:3571",b:"DOID:684"},result:{reachable:true,path:"肝细胞癌 → 肝癌"}}}),
+    L("ledger","① 冲突检测","同一检测项「诊断名称」：病历写「肝癌」（E-05），影像判读为「肝细胞癌」（E-06）",{tone:"warn"}),
+    L("main","② 分型：知识库层级校验","查询知识图谱：肝细胞癌 <code>is_a</code> 肝癌，上位路径可达 → 父子疾病<b>不算冲突</b>，采用更具体的子类。",{tone:"ok",tool:{name:"check_hierarchy",args:{a:"肝癌",b:"肝细胞癌"},result:{reachable:true,path:"肝细胞癌 → 肝癌"}}}),
     U("E-05",{st:"已消解"}),
     S("gate"),
     L("main","阶段门控：早停","CT 特征典型（E-01 / E-02 / E-06）+ 肝硬化背景（E-03）+ AFP 升高（E-04），三者一致 → <b>已达决策充分性阈值</b>。<br>不推荐肝穿刺活检和分子检测。",{tone:"ok"}),
@@ -1222,18 +1223,18 @@ liver: {
       ["影像学发现", T(["部位","所见","模型输出","证据"],[
         ["肝右叶 S7","4.2 cm 占位，动脉期<b>非环形</b>高强化（图 1）","p = 0.93",C("E-01")],
         ["同一病灶","门脉期<b>廓清</b>（图 2）","p = 0.88",C("E-02")],
-        ["肝脏背景","肝硬化表现：轮廓不规则、肝裂增宽","p = 0.90",C("E-03 · DOID:5082")]])],
+        ["肝脏背景","肝硬化表现：轮廓不规则、肝裂增宽","p = 0.90",C("E-03")]])],
       ["LI-RADS 判读", T(["主要特征","本例","是否满足"],[
         ["病灶大小","4.2 cm（≥ 2 cm）","✓"],
         ["动脉期非环形高强化","有","✓"],
         ["非周边廓清","有","✓"],
         ["包膜强化","延迟期未评估","—"]]) + `<p class="imp"><b>判读：</b>LR-5（确定为肝细胞癌）${C("E-06")}，适用前提：肝硬化 / 慢性乙肝高危人群 ✓</p>`],
       ["实验室检查", T(["项目","结果","参考范围","证据"],[["AFP","<b>860 ng/mL ↑</b>","＜ 20 ng/mL",C("E-04")]])],
-      ["综合诊断意见",`<ol><li>肝右叶 S7 肝细胞癌（<b>临床诊断</b>，LI-RADS LR-5）${C("E-06 · DOID:684")}；AFP 显著升高佐证${C("E-04")}</li><li>乙肝相关肝硬化${C("E-03")}</li></ol>`],
+      ["综合诊断意见",`<ol><li>肝右叶 S7 肝细胞癌（<b>临床诊断</b>，LI-RADS LR-5）${C("E-06")}；AFP 显著升高佐证${C("E-04")}</li><li>乙肝相关肝硬化${C("E-03")}</li></ol>`],
       ["鉴别诊断", T(["候选","鉴别要点","结论"],[
         ["肝内胆管癌","典型为环形强化、延迟期渐进强化；本例非环形强化且 AFP 明显升高","不支持"],
         ["肝血管瘤","典型为周边结节样强化、向心性填充、无廓清；本例有廓清","不支持"]])],
-      ["证据冲突说明",`病历「肝癌」与影像「肝细胞癌」为图谱父子节点，层级可达，<b>不算冲突</b>，采用更具体的子类。`, "conf"],
+      ["证据冲突说明",`病历「肝癌」与影像「肝细胞癌」在知识图谱中为父子疾病（肝细胞癌属于肝癌），<b>不算冲突</b>，采用更具体的子类。`, "conf"],
       ["检查与控费", T(["环节","处理","结果"],[
         ["① 首诊","增强 CT（平扫被拦截后补传）","S7 占位，LI-RADS LR-5"],
         ["② CT 异常","只补 AFP 抽血 + 调取既往病历","AFP 860 ng/mL，佐证肝细胞癌"],
@@ -1269,12 +1270,12 @@ pancreas: {
     V("ct",{tool:"submit_ct_analysis", scan:"TotalSegmentator 胰腺分割 → RADAR 病灶检测", marks:[{x:46,y:25,w:24,h:32,tone:"bad",label:"胰体尾 · 3.1 cm 低密度 p=0.86"}], tags:[{text:"远端胰管扩张 p=0.84",tone:"warn"}]}),
     L("img","影像 SubAgent","胰体尾 3.1 cm 低密度占位（p=0.86），远端胰管扩张（p=0.84）。",{tool:{name:"submit_ct_analysis → get_ct_result",args:{ct:"obs://case-c/ct/"},result:{findings:[{organ:"pancreas_body_tail",finding:"hypodense_mass",size_cm:3.1,prob:0.86},{organ:"pancreatic_duct",finding:"upstream_dilation",prob:0.84}]}}}),
     S("post"),
-    L("hook","PostToolUse 证据规范","字段完整 ✓　节点链接 ✓",{tone:"ok"}),
+    L("hook","PostToolUse 证据规范","字段完整 ✓　来源 ✓",{tone:"ok"}),
     S("ledger"),
-    E("E-01","DOID:3498","胰体尾 3.1 cm 低密度占位，倾向导管腺癌（p=0.86）","RADAR · CT","工具","已入账"),
-    E("E-02","SIGN:DUCT","远端胰管扩张（p=0.84）","RADAR · CT","工具","已入账"),
+    E("E-01","病变性质","胰体尾 3.1 cm 低密度占位，倾向导管腺癌（p=0.86）","RADAR · CT","工具","已入账"),
+    E("E-02","胰管","远端胰管扩张（p=0.84）","RADAR · CT","工具","已入账"),
     S("sub"),
-    L("kb","知识库 SubAgent","沿「鉴别」边取出候选疾病，并找鉴别点。",{tool:{name:"expand_differential → find_discriminators",args:{node:"DOID:3498"},result:{differential:["胰腺导管腺癌","肿块型慢性胰腺炎","自身免疫性胰腺炎"],discriminators:[{item:"血清 IgG4",note:"自身免疫性胰腺炎常升高"},{item:"多点取材组织学",note:"定性的关键证据"}]}}}),
+    L("kb","知识库 SubAgent","沿「鉴别」边取出候选疾病，并找鉴别点。",{tool:{name:"expand_differential → find_discriminators",args:{disease:"胰腺导管腺癌"},result:{differential:["胰腺导管腺癌","肿块型慢性胰腺炎","自身免疫性胰腺炎"],discriminators:[{item:"血清 IgG4",note:"自身免疫性胰腺炎常升高"},{item:"多点取材组织学",note:"定性的关键证据"}]}}}),
     S("gate"),
     L("main","阶段门控：CT 异常 → 需要组织学定性",GATE("胰体尾占位 + 胰管扩张（E-01 / E-02），鉴别涉及癌与胰腺炎 → 只推荐定性所必需的检查"),{tone:"warn"}),
     L("rec","检查推荐 Agent（Skill ④ 最小必要检查）",`<table class="mini">
@@ -1289,21 +1290,21 @@ pancreas: {
       L("main","阶段门控：资料到位，进入病理阶段","只对新增资料派发病理、病历 SubAgent；CT 证据沿用。",{tone:"ok"})]}]),
     S("sub"),
     V("fna",{tool:"submit_wsi_analysis", scan:"TRIDENT 组织检测", block:["可分析组织不足","仅检出少量纤维组织与炎细胞 · 癌概率 0.08"], warn:1}),
-    L("path","病理 SubAgent","癌概率 0.08：纤维组织增生伴慢性炎，未见肿瘤细胞；送检组织量少。",{tool:{name:"submit_wsi_analysis → get_wsi_result",args:{wsi:"obs://case-c/wsi/eus-fna-01.svs"},result:{cancer_prob:0.08,finding:"fibrosis with chronic inflammation",tumor_cells:"not found",tissue_amount:"scant",node_id:"DOID:4989"}}}),
+    L("path","病理 SubAgent","癌概率 0.08：纤维组织增生伴慢性炎，未见肿瘤细胞；送检组织量少。",{tool:{name:"submit_wsi_analysis → get_wsi_result",args:{wsi:"obs://case-c/wsi/eus-fna-01.svs"},result:{cancer_prob:0.08,finding:"fibrosis with chronic inflammation",tumor_cells:"not found",tissue_amount:"scant"}}}),
     S("post"),
-    L("hook","PostToolUse 证据规范","字段完整 ✓　节点链接 ✓　原文引用「送检组织少量」已记录",{tone:"ok"}),
+    L("hook","PostToolUse 证据规范","字段完整 ✓　来源 ✓　原文引用「送检组织少量」已记录",{tone:"ok"}),
     S("ledger"),
-    E("E-03","DOID:4989","活检：纤维化伴慢性炎，未见癌（组织量少）","TITAN · WSI","工具","已入账"),
+    E("E-03","病变性质","活检：纤维化伴慢性炎，未见癌（组织量少）","TITAN · WSI","工具","已入账"),
     S("sub"),
     L("emr","病历 SubAgent","CA19-9 286 U/mL；病理报告原文：「送检组织少，未见明确癌」。",{tool:{name:"extract_document",args:{files:["CA19-9.pdf","病理报告.pdf"]},result:{labs:[{item:"CA19-9",value:"286 U/mL",flag:"high"}],pathology_text:"送检组织少，未见明确癌"}}}),
-    E("E-04","LAB:CA199","CA19-9 286 U/mL（升高）","检验单 · OCR","检验","已入账"),
+    E("E-04","CA19-9","CA19-9 286 U/mL（升高）","检验单 · OCR","检验","已入账"),
     S("conflict"),
     V("ct",{tool:"detect_conflict", tags:[{text:"与活检结论冲突（E-03）",tone:"bad"}]}),
     L("ledger","① 冲突检测","跨模态：组织学不一致 —— E-01 倾向导管腺癌，E-03 未见癌",{tone:"warn"}),
     L("main","② 分型（LLM）","可能是取样部位不同（穿刺未命中病灶），但<b>无法确认</b> → 不能按假冲突处理，按<b>真冲突</b>进入裁决。"),
     L("judge","③ 裁决 Agent（独立上下文，只看 E-01 / E-03 / E-04）","层级上病理检测 › CT AI，但 E-03 受取材量限制：「未见癌」不等于「排除癌」；E-04 CA19-9 升高支持 E-01。<br>→ 双方都不足以压倒对方，<b>不能裁决</b>。",{tone:"warn"}),
     L("judge","⑤ 上报医生（流程中断）",`结论直接决定「手术评估」还是「随访」，属于<b>不能裁决且影响治疗</b>，按 Skill ⑥ 上报。<div class="tri"><div><b>条件化建议</b>若为导管腺癌 → 可切除性评估、MDT；若为肿块型胰腺炎 → 随访复查</div><div><b>破局检查</b>① 重复 EUS-FNB 多点取材（首选）② 血清 IgG4</div><div><b>需要医生决定</b>选择后写回账本</div></div>`,{tone:"bad"}),
-    E("R-01","DOID:3498","组织学冲突无法裁决，已上报医生","裁决 Agent","裁决","待定"),
+    E("R-01","病变性质","组织学冲突无法裁决，已上报医生","裁决 Agent","裁决","待定"),
     ASK("冲突无法自动裁决，请医生决定下一步","",[
       {label:"重复 EUS-FNB 多点取材（模拟回报）", set:{rebiopsy:true}, steps:[
         L("doctor","医生","选择重复穿刺，多点取材。"), O(["重复 EUS-FNB","done"]),
@@ -1313,14 +1314,14 @@ pancreas: {
           {x:1,y:31,w:19,h:48,tone:"bad",label:"异型导管上皮团"},
           {x:48,y:30,w:16,h:35,tone:"bad",label:"癌细胞团"},
           {x:86,y:59,w:13.5,h:27,tone:"bad",label:"癌细胞团"}], tags:[{text:"3 处取材 2 处阳性 · 癌概率 0.95",tone:"bad"}]}),
-        L("path","病理 SubAgent","3 处取材中 2 处见导管腺癌，中分化。",{tool:{name:"submit_wsi_analysis → get_wsi_result",args:{wsi:["fnb-01","fnb-02","fnb-03"]},result:{cancer_prob:0.95,subtype:"pancreatic ductal adenocarcinoma, moderately differentiated",positive_cores:"2/3",node_id:"DOID:3498"}}}),
-        S("ledger"), E("E-05","DOID:3498","EUS-FNB：导管腺癌，中分化（2/3 处阳性）","TITAN + KEEP · WSI","工具","采信"),
+        L("path","病理 SubAgent","3 处取材中 2 处见导管腺癌，中分化。",{tool:{name:"submit_wsi_analysis → get_wsi_result",args:{wsi:["fnb-01","fnb-02","fnb-03"]},result:{cancer_prob:0.95,subtype:"pancreatic ductal adenocarcinoma, moderately differentiated",positive_cores:"2/3"}}}),
+        S("ledger"), E("E-05","病变性质","EUS-FNB：导管腺癌，中分化（2/3 处阳性）","TITAN + KEEP · WSI","工具","采信"),
         S("conflict"), L("judge","重新裁决","E-05 与 E-01 一致，冲突消解：E-03 解释为首次穿刺未命中病灶（取样部位不同）。",{tone:"ok"}),
         U("E-03",{st:"未采信"}), U("R-01",{st:"已消解"}),
         S("gate"), L("main","阶段门控：增量重评","病理确诊导管腺癌。<b>结论变化点</b>：「性质待定」→「病理确诊」；下一步建议可切除性评估与 MDT。",{tone:"ok"})]},
       {label:"提交 MDT 讨论", set:{rebiopsy:false}, steps:[
         L("doctor","医生","暂不重复穿刺，提交 MDT 讨论。"), O(["重复 EUS-FNB","hold"]),
-        E("D-01","DOID:3498","医生决定提交 MDT，诊断暂定","医生决定","医生","待定"),
+        E("D-01","病变性质","医生决定提交 MDT，诊断暂定","医生决定","医生","待定"),
         S("gate"), L("main","阶段门控","诊断仍待定；报告标注「需 MDT 决定」，保留两种条件化建议。",{tone:"warn"})]}
     ]),
     S("draft"),
@@ -1335,11 +1336,11 @@ pancreas: {
     sec:[
       ["临床摘要",`女，66 岁。主诉：上腹痛伴消瘦 3 个月。<br>首诊资料：腹部增强 CT（胰腺期 + 门脉期）。CT 异常后按需补充：EUS-FNA 活检、CA19-9${c.rebiopsy ? "；冲突上报后医生决定补充重复 EUS-FNB 多点取材 ×3" : ""}。`],
       ["影像学发现", T(["部位","所见","模型输出","证据"],[
-        ["胰体尾","3.1 cm 低密度占位，边界不清（图 1）","p = 0.86，倾向导管腺癌",C("E-01 · DOID:3498")],
+        ["胰体尾","3.1 cm 低密度占位，边界不清（图 1）","p = 0.86，倾向导管腺癌",C("E-01")],
         ["胰管","病灶远端胰管扩张","p = 0.84",C("E-02")]])],
       ["病理学发现", T(["标本","结果","局限","证据"],[
         ["EUS-FNA（首次）","纤维组织增生伴慢性炎，未见肿瘤细胞","送检组织少量，「未见癌」≠「排除癌」",C(c.rebiopsy ? "E-03 · 未采信" : "E-03")],
-        ...(c.rebiopsy ? [["EUS-FNB（重复，3 处）","<b>导管腺癌，中分化</b>；2/3 处阳性（图 2）","—",C("E-05 · DOID:3498")]] : [])])],
+        ...(c.rebiopsy ? [["EUS-FNB（重复，3 处）","<b>导管腺癌，中分化</b>；2/3 处阳性（图 2）","—",C("E-05")]] : [])])],
       ["实验室检查", T(["项目","结果","参考范围","证据"],[["CA19-9","<b>286 U/mL ↑</b>","＜ 37 U/mL",C("E-04")]])],
       ["鉴别诊断", T(["候选","支持点","不支持点 / 待查"],[
         ["胰腺导管腺癌","低密度占位 + 远端胰管扩张 + CA19-9 升高" + (c.rebiopsy ? " + FNB 阳性" : ""),c.rebiopsy ? "—" : "首次活检未见癌（组织量少）"],
@@ -1461,7 +1462,7 @@ function wait(ms, my){ return new Promise((res, rej) => setTimeout(() => my === 
 function push(html){ const box = $("#log"), d = document.createElement("div"); d.innerHTML = html; const el = d.firstElementChild; box.appendChild(el); box.scrollTop = box.scrollHeight; return el; }
 function renderLedger(flashId){
   $("#lcount").textContent = ledger.length + " 条";
-  $("#ledger").innerHTML = `<table class="led"><tr><th>ID</th><th>节点</th><th>证据内容</th><th>类型</th><th>状态</th></tr>${
+  $("#ledger").innerHTML = `<table class="led"><tr><th>ID</th><th>检测项</th><th>证据内容</th><th>类型</th><th>状态</th></tr>${
     ledger.map(e => `<tr class="${e.id===flashId?"flash":""}" id="row-${e.id}"><td class="id">${e.id}</td><td class="nd">${e.node}</td><td>${esc(e.txt)}<div class="src">${esc(e.src)}</div></td><td class="${TYC[e.type]||""}">${e.type}</td><td><span class="bd ${STC[e.st]||"s-in"}">${e.st}</span></td></tr>`).join("")}</table>`;
   const row = document.getElementById("row-" + flashId);
   if (row) { const b = $("#ledger"); b.scrollTop = row.offsetTop - b.clientHeight / 2; }
@@ -1485,7 +1486,7 @@ function reportHTML(r){
   const KEY = ["综合诊断意见","证据冲突说明","免责声明"];
   const tabs = r.sec.filter(x => !KEY.includes(x[0]));
   return `<div class="report rcard">
-    <div class="rh"><h4>${r.title}</h4><span>每条结论引用证据 ID · 节点 ID</span><span class="stamp">医生已签发</span></div>
+    <div class="rh"><h4>${r.title}</h4><span>每条结论引用证据 ID</span><span class="stamp">医生已签发</span></div>
     <div class="rmeta">${c.meta.map(([k, v]) => `<div><span>${k}</span>${v}</div>`).join("")}</div>
     ${figs.length ? `<div class="rfigs">${figs.map(([k, cap], i) => `<figure class="rfig"><div class="rfw">${vimgHTML(k)}</div><figcaption><b>图 ${i + 1}</b>　${cap}<small>${c.imgs[k].credit}</small></figcaption></figure>`).join("")}</div>` : ""}
     <div class="rsum">
