@@ -45,7 +45,7 @@ code{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;fo
 .scroll-to-top svg{width:16px;height:16px;fill:currentColor}
 
 /* hero */
-.hero{position:relative;overflow:hidden;padding:7rem 0 5.5rem;text-align:center;background:#0b1220;border-bottom:1px solid var(--line)}
+.hero{position:relative;overflow:hidden;padding:7rem 0 5.5rem;text-align:center;background:#f5f7fb;border-bottom:1px solid var(--line)}
 .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
 .hero::before{width:520px;height:520px;top:-300px;right:-100px;border:95px solid rgba(36,82,200,.07)}
 .hero::after{width:240px;height:240px;left:-150px;bottom:-120px;background:rgba(209,80,43,.07)}
@@ -403,64 +403,20 @@ table.data td:last-child,table.data th:last-child{text-align:right}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal,.stagger>*{opacity:1!important;transform:none!important}}
 
-/* ===== theme v2：临床蓝 · 深色网格首屏 · 圆角卡片 ===== */
-body{background:#fff}
-.tinted{background:#f4f7fb;--fig-bg:#f4f7fb}
-.topnav{background:rgba(255,255,255,.86)}
-.topnav-links a.active,.topnav-links a:hover{color:var(--accent)}
-.hero{text-align:left;background:#0b1220;color:#e2e8f0;padding:8rem 0 6.5rem;border-bottom:0}
-.hero::before{inset:0;width:auto;height:auto;border:0;border-radius:0;background-image:linear-gradient(rgba(148,163,184,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.09) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 72% 38%,#000 15%,transparent 72%);mask-image:radial-gradient(ellipse at 72% 38%,#000 15%,transparent 72%)}
-.hero::after{width:680px;height:680px;left:auto;right:-200px;top:-260px;bottom:auto;background:radial-gradient(circle,rgba(59,130,246,.38),rgba(14,165,198,.12) 45%,transparent 68%)}
-.eyebrow-line{color:#7dd3fc;border:1px solid rgba(125,211,252,.35);border-radius:999px;padding:.32rem .95rem;letter-spacing:.12em;background:rgba(125,211,252,.07)}
-.eyebrow-line span{width:7px;height:7px;border-radius:50%;background:#38bdf8;box-shadow:0 0 0 4px rgba(56,189,248,.18)}
-.eyebrow-line span:last-child{display:none}
-.hero-title strong{color:#fff;font-size:clamp(2.7rem,5.8vw,4.6rem);letter-spacing:-.03em}
-.hero-title span{max-width:780px;background:linear-gradient(90deg,#93c5fd,#5eead4);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-authors{color:#e2e8f0}.hero-affil{color:#94a3b8}
-.hero-links{justify-content:flex-start;gap:.7rem}
-.hero .btn{background:#fff;color:#0b1220;border-color:#fff}
-.hero .btn:hover{background:#7dd3fc;border-color:#7dd3fc;color:#0b1220}
-.hero .btn--ghost{background:transparent;color:#e2e8f0;border-color:rgba(226,232,240,.35)}
-.btn{border-radius:999px}
-.scroll-to-top{border-radius:50%}
-.eyebrow{display:inline-flex;align-items:center;gap:.45rem;padding:.24rem .75rem;border-radius:999px;background:var(--accent-pale);letter-spacing:.1em;font-size:.7rem}
-.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.section-title{letter-spacing:-.02em}
-#overview .centered{text-align:left}
-#overview .lead--short{text-align:left}
-.ov-points{gap:1rem}
-.ov-points>div{border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.15rem 1.25rem;background:#fff;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
-.ov-points>div:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 16px 32px -22px rgba(36,82,200,.5)}
-.ov-points span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--accent-pale);letter-spacing:0}
-.stat-band,.tech-grid,.metric-row{border:0!important;gap:1rem}
-.stat,.tech,.metric{border:1px solid var(--line)!important;border-radius:14px;background:#fff;overflow:hidden}
-.stat:hover,.tech:hover,.metric:hover{box-shadow:0 16px 32px -24px rgba(15,23,42,.35)}
-.tabs{width:fit-content;max-width:100%;gap:.3rem;padding:.35rem;border:0;border-radius:14px;background:#e6ecf5}
-.tab{position:relative;z-index:1;padding:.5rem 1.05rem;margin:0;border-radius:10px;text-align:left}
-.tab-ink{top:.35rem;bottom:.35rem;height:auto;border-radius:10px;background:#fff;box-shadow:0 2px 8px -2px rgba(15,23,42,.18);z-index:0}
-.focus span{border-radius:999px}
-.ctrl select{border-radius:999px;padding:0 .8rem}
-.casebar{border-bottom:0}
-.rail{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem .5rem .8rem}
-.rail::before{top:calc(1rem + 7px)}
-.workbench,.rcard{border-radius:16px;border-color:var(--line)!important;box-shadow:0 20px 44px -30px rgba(15,23,42,.4)}
-.viewer{border-radius:12px}
-.pane{border-top:2px solid var(--accent)}
-.rbox{border-radius:12px}
+/* ===== 版式参考 MediPrism，配色为临床蓝 + 珊瑚橙 ===== */
+.workbench,.rcard{border-radius:14px;border-color:var(--line-dark)!important}
+.viewer{border-radius:10px}
 table.led th,table.led td:nth-child(4),table.led td:nth-child(5){white-space:nowrap}
+table.led td.nd{font-family:var(--sans);font-weight:700;font-size:.72rem}
 .orders{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin-top:.55rem}
 .orders .ol{font-size:.74rem;font-weight:800;color:var(--accent);letter-spacing:.06em;margin-right:.2rem}
 .orders .oh{font-size:.78rem;color:var(--faint)}
-.od{font-size:.76rem;font-weight:700;padding:.12rem .6rem;border-radius:999px;border:1px solid;animation:fin .35s}
+.od{font-size:.76rem;font-weight:700;padding:.1rem .55rem;border-radius:4px;border:1px solid;animation:fin .35s}
 .od.done{background:var(--accent);border-color:var(--accent);color:#fff}
 .od.todo{background:var(--accent-pale);border-color:#b8c8f3;color:var(--accent-dark)}
-.od.skip{border-color:var(--line-dark);color:var(--faint);background:#fff}
-.od.hold{border-color:#ddc88f;color:#7a5f1f;background:#fff}
+.od.skip{border-color:var(--line-dark);color:var(--faint);background:var(--paper)}
+.od.hold{border-color:#ddc88f;color:#7a5f1f;background:var(--paper)}
 .od.bad,.od.dev{border-color:#f3c4b0;color:var(--warm-dark);background:var(--warm-pale)}
-table.led td.nd{font-family:var(--sans);font-weight:700;font-size:.72rem}
-.footer{background:#0b1220;border-top:0}
-.footer p{color:#94a3b8}.footer p+p{color:#64748b}
-@media (max-width:720px){.hero{padding:6rem 0 4.5rem}.tabs{width:100%}}
 </style>
 </head>
 <body>
