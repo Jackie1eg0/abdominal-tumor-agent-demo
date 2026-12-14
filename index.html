@@ -484,6 +484,40 @@ table.led td.nd{font-family:var(--sans);font-weight:700;font-size:.72rem}
 .ragflow span{padding:.25rem .6rem;border-radius:4px;border:1px solid #d8c9f6;background:var(--olive-pale);color:#5a37a8}
 .ragflow span.k{border-color:#f3c4b0;background:var(--warm-pale);color:var(--warm-dark)}
 .ragflow i{color:var(--faint);font-style:normal}
+/* huawei cloud lifecycle (compact, inside #agents) */
+.hwc{margin-top:3.4rem}
+.hwc .head{border-bottom:0;padding-bottom:0;margin-bottom:1rem}
+.hwc .head>div{flex:none}
+.hwc .head>p{max-width:560px;text-align:right}
+.hwc .head h3 em{font-style:normal;color:#c7000b}
+.hwcard{background:#fff;border:1px solid #e4e7ec;border-radius:10px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 12px 32px -24px rgba(15,23,42,.35);overflow:hidden}
+.hwcard-h{display:flex;align-items:center;gap:.7rem;padding:.75rem 1.1rem;border-bottom:1px solid #eef0f3}
+.hwcard-h b{font-family:var(--display);font-size:.92rem;font-weight:800}
+.hwcard-h .cnt{padding:0 .45rem;border-radius:4px;background:#f2f4f7;color:var(--muted);font-size:.7rem;font-weight:700;line-height:1.5rem}
+.hwcard-h .lg2{margin-left:auto;display:flex;gap:.9rem;font-size:.72rem;color:var(--muted)}
+.hwcard-h .lg2 span{display:inline-flex;align-items:center;gap:.35rem}
+.hwcard-h .lg2 span::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--c)}
+.hwtb-scroll{overflow-x:auto}
+table.hwtb{width:100%;min-width:900px;table-layout:fixed;border-collapse:collapse;font-size:.83rem}
+.hwtb thead th{padding:.55rem 1.1rem;background:#f7f8fa;border-bottom:1px solid #eef0f3;color:#5b6472;font-size:.76rem;font-weight:600;text-align:left;white-space:nowrap}
+.hwtb tr,.lg2 .b{--c:#2f6bff}
+.hwtb tr.r,.lg2 .r{--c:#f0702a}.hwtb tr.s,.lg2 .s{--c:#7a4fd0}
+.hwtb tbody td{padding:.7rem 1.1rem;vertical-align:middle;border-bottom:1px solid #f0f2f5;transition:background 150ms}
+.hwtb tbody tr:nth-child(even) td{background:#fbfcfd}
+.hwtb tbody tr.last td{border-bottom:0}
+.hwtb tbody tr:hover td{background:#f0f5ff}
+.hwtb td.st{white-space:nowrap}
+.hwtb td.st i{display:inline-grid;place-items:center;width:24px;height:24px;margin-right:.65rem;border-radius:6px;background:var(--c);color:#fff;font-style:normal;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:.64rem;font-weight:700;vertical-align:middle;box-shadow:0 2px 6px -2px var(--c)}
+.hwtb td.st b{font-weight:700;font-size:.86rem;color:#1f2937;vertical-align:middle}
+.hwtb td.pd span{display:inline-block;margin:.1rem .3rem .1rem 0;padding:0 .5rem;border:1px solid #dfe3e8;border-radius:4px;background:#fff;color:#3b4350;font-size:.74rem;font-weight:500;line-height:1.45rem;white-space:nowrap}
+.hwtb tr:hover td.pd span{border-color:color-mix(in srgb,var(--c) 40%,#dfe3e8)}
+.hwtb td.ds{color:#5b6472;line-height:1.65}
+.hwtb td.lk{white-space:nowrap;font-size:.76rem}
+.hwtb td.lk a{color:#2f6bff;font-weight:500}
+.hwtb td.lk a:hover{text-decoration:underline}
+.hw-foot{margin-top:.8rem;color:var(--faint);font-size:.76rem}
+.hw-tag{display:inline-block;margin-left:.4rem;font-size:.68rem;font-weight:700;padding:0 .4rem;border-radius:3px;border:1px solid #f3c4b0;background:var(--warm-pale);color:var(--warm-dark);vertical-align:1px}
+@media (max-width:1000px){.hwc .head>p{text-align:left}}
 @media (max-width:1000px){.kb3{grid-template-columns:1fr}.kbsec .head{flex-direction:column;align-items:flex-start}}
 
 /* ===== 演示：SubAgent 状态条 + 知识库命中 ===== */
@@ -995,6 +1029,32 @@ table.led td.nd{font-family:var(--sans);font-weight:700;font-size:.72rem}
       </div>
       <div class="ragflow"><b>多步检索</b><span>① 图谱定位</span><i>→</i><span>② 扩展鉴别</span><i>→</i><span>③ 找鉴别点</span><i>→</i><span>④ 检索指南与图文对</span><i>→</i><span class="k">⑤ K-xx 录入</span></div>
     </div>
+
+    <!-- 华为云全生命周期：以智果（AgentArts）为核心，产品与能力均以华为云官方文档为依据 -->
+    <div class="kbsec hwc reveal" id="huawei">
+      <div class="head">
+        <div><p class="eyebrow">Built on Huawei Cloud</p><h3>基于智果 AgentArts 构建</h3></div>
+        <p>智能体编排在 AgentArts 上完成，每行附华为云官方文档依据。</p>
+      </div>
+      <div class="hwcard">
+        <div class="hwcard-h"><b>AgentArts 能力清单</b><span class="cnt">6 项</span><span class="lg2"><span class="b">智能体构建</span><span class="r">模型与存储</span><span class="s">评估与治理</span></span></div>
+      <div class="hwtb-scroll">
+        <table class="hwtb">
+          <colgroup><col style="width:150px"><col style="width:310px"><col><col style="width:100px"></colgroup>
+          <thead><tr><th>环节</th><th>华为云产品</th><th>在本项目中的作用</th><th>依据</th></tr></thead>
+          <tbody>
+            <tr class=""><td class="st"><i>01</i><b>多智能体编排</b></td><td class="pd"><span>AgentArts 多智能体</span><span>工作流</span></td><td class="ds">主 Agent 与 7 个 SubAgent 编排协作，各诊断阶段用工作流串联</td><td class="lk"><a href="https://support.huaweicloud.com/productdesc-agentarts/agentarts_03_0002.html" target="_blank" rel="noopener">官方文档 ↗</a></td></tr>
+            <tr class=""><td class="st"><i>02</i><b>MCP 工具托管</b></td><td class="pd"><span>Agent / MCP 托管</span><span>Agent 网关</span></td><td class="ds">影像、病理、文档抽取等 MCP 工具统一托管与接入</td><td class="lk"><a href="https://support.huaweicloud.com/productdesc-agentarts/agentarts_03_0002.html" target="_blank" rel="noopener">官方文档 ↗</a></td></tr>
+            <tr class=""><td class="st"><i>03</i><b>知识检索服务</b></td><td class="pd"><span>AgentArts 知识库</span></td><td class="ds">承载上述三类知识，检索结果以 K-xx 录入证据表</td><td class="lk"><a href="https://support.huaweicloud.com/productdesc-agentarts/agentarts_03_0002.html" target="_blank" rel="noopener">官方文档 ↗</a></td></tr>
+            <tr class="r"><td class="st"><i>04</i><b>影像与病理模型</b></td><td class="pd"><span>ModelArts 在线推理</span><span>OBS</span></td><td class="ds">CT 与病理切片模型部署为在线服务，原始影像存放在 OBS</td><td class="lk"><a href="https://support.huaweicloud.com/inference-modelarts/inference2.0-modelarts-0004.html" target="_blank" rel="noopener">官方文档 ↗</a></td></tr>
+            <tr class="s"><td class="st"><i>05</i><b>观测与评估</b></td><td class="pd"><span>Trace</span><span>AgentArts 评估器</span></td><td class="ds">调用链留痕支撑证据追溯，评估器自动打分</td><td class="lk"><a href="https://support.huaweicloud.com/productdesc-agentarts/agentarts_03_0002.html" target="_blank" rel="noopener">官方文档 ↗</a></td></tr>
+            <tr class="s last"><td class="st"><i>06</i><b>托管运行与安全</b></td><td class="pd"><span>运行时托管</span><span>IAM / API Key</span><span>安全沙箱</span></td><td class="ds">平台负责部署与隔离运行，API 经鉴权对外提供</td><td class="lk"><a href="https://support.huaweicloud.com/productdesc-agentarts/agentarts_03_0002.html" target="_blank" rel="noopener">官方文档 ↗</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      </div>
+      <p class="hw-foot">注：此为本项目在华为云智果 AgentArts 上的实现方案。</p>
+    </div>
   </div>
 </section>
 
@@ -1077,6 +1137,18 @@ document.getElementById("authors").innerHTML = TEAM.members ? TEAM.members + (TE
 document.getElementById("affil").textContent = TEAM.school;
 
 const $ = s => document.querySelector(s);
+
+/* ---------- 演示中的工具调用 → 对应的华为云服务（见「华为云」板块） ---------- */
+const HW_MAP = [
+  [/check_ct_phase/, "OBS"],
+  [/submit_ct_analysis|submit_wsi_analysis|get_wsi_result|predict_msi/, "ModelArts 推理"],
+  [/extract_document|annotate_variants/, "MCP 托管"],
+  [/query_kb|search_figure_pairs|find_discriminators/, "AgentArts 知识库"],
+  [/check_hierarchy|expand_differential/, "MCP 托管"],
+  [/record_adjudication|final_check/, "Trace"],
+];
+const hwFor = name => { const hit = new Set(); HW_MAP.forEach(([re, svc]) => { if (re.test(name)) hit.add(svc); }); return [...hit].join(" · "); };
+
 
 /* ---------- 导航、进度条、回到顶部 ---------- */
 (function(){
@@ -1771,7 +1843,8 @@ async function exec(s, my){
     case "log": {
       const [label, color] = WHO[s.who];
       const body = typeof s.body === "function" ? s.body(ctx) : s.body;
-      const tool = s.tool ? `<details><summary>${esc(s.tool.name)} · 展开参数与返回</summary><pre>参数 ${esc(JSON.stringify(s.tool.args,null,2))}</pre><pre>返回 ${esc(JSON.stringify(s.tool.result,null,2))}</pre></details>` : "";
+      const hw = s.tool ? hwFor(s.tool.name) : "";
+      const tool = s.tool ? `<details><summary>${esc(s.tool.name)}${hw ? `<span class="hw-tag" title="对应的华为云服务，见「分工 · 知识库」板块中的「基于智果 AgentArts 构建」">${hw}</span>` : ""} · 展开参数与返回</summary><pre>参数 ${esc(JSON.stringify(s.tool.args,null,2))}</pre><pre>返回 ${esc(JSON.stringify(s.tool.result,null,2))}</pre></details>` : "";
       push(`<div class="ev ${s.tone||""}"><div class="evh"><span class="who" style="--c:${color}">${label}</span><b>${s.title}</b></div><div class="evb">${body}</div>${tool}</div>`);
       $("#clock").textContent = (++nSteps) + " 步";
       if (/^Stop 最终核查/.test(s.title)) { ctx.stops++; if (s.tone === "bad") ctx.stopFail++; }
