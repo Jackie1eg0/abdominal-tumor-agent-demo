@@ -155,6 +155,16 @@ code{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;fo
 .path i{color:var(--faint);font-style:normal}
 #approach .tech{display:flex;flex-direction:column;min-width:0}
 #approach .tech p{flex:1;text-wrap:pretty}
+.hook-checks{flex:1;display:grid;grid-template-columns:auto 1fr;align-content:start;gap:.35rem .6rem;margin:0;font-size:.9rem;line-height:1.55}
+.hook-checks>div{display:contents}
+.hook-checks dt{font-weight:700}
+@media(min-width:841px) and (max-width:1050px),(max-width:365px){
+  .hook-checks{grid-template-columns:1fr;font-size:.86rem}
+  .hook-checks>div{display:block}
+  .hook-checks dt,.hook-checks dd{display:inline}
+  .hook-checks dt{margin-right:.45rem}
+}
+.hook-checks dd{margin:0;color:var(--muted);text-wrap:balance}
 @media(min-width:841px) and (max-width:1020px){
   #approach .tech{padding-inline:1rem}
 }
@@ -1215,7 +1225,11 @@ table.hwtb{width:100%;min-width:900px;table-layout:fixed;border-collapse:collaps
       <article class="tech">
         <span class="tech-no">01 · 过程可控</span>
         <h3>三道 Hook 自动核查</h3>
-        <p>核对 CT 期相，检查病理结果的来源与置信度，缺项时<b>退回补证</b>。签发前逐条核对诊断依据，证据不足时<b>退回修订</b>。</p>
+        <dl class="hook-checks">
+          <div><dt>输入检查</dt><dd>接收资料时，检查是否已脱敏，核对文件格式和 CT 期相。</dd></div>
+          <div><dt lang="en">PostToolUse</dt><dd>工具返回后，核验来源与置信度，缺项则退回补证。</dd></div>
+          <div><dt lang="en">Stop</dt><dd>签发前逐条核对诊断依据，证据不足则退回修订。</dd></div>
+        </dl>
         <div class="path"><span class="e">资料输入</span><i>→</i><span class="m">工具返回</span><i>→</i><span class="d">报告提交</span></div>
       </article>
       <article class="tech">
