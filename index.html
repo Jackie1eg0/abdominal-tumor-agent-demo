@@ -159,18 +159,125 @@ code{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;fo
 .stat:hover b,.metric:hover b{transform:translateY(-3px)}
 
 /* demo */
-.tabs{position:relative;display:flex;gap:2rem;margin-bottom:1.6rem;border-bottom:1px solid var(--line-dark)}
-.tab{padding:.7rem 0;margin-bottom:-1px;border:0;background:transparent;cursor:pointer;color:var(--muted);font-family:var(--sans);font-size:.92rem;font-weight:700;transition:color 160ms ease}
-.tab:hover,.tab.is-active{color:var(--accent)}
-.tab small{display:block;font-weight:500;font-size:.76rem;color:var(--faint)}
-.tab-ink{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--accent);transition:transform 420ms var(--ease),width 420ms var(--ease)}
-.casebar{display:flex;gap:1.5rem;align-items:flex-start;padding-bottom:1.3rem;border-bottom:1px solid var(--line)}
-.casebar .pt{flex:1;color:var(--muted);font-size:.95rem;line-height:1.8}
-.casebar .pt b{color:var(--ink)}
-.focus{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
-.focus span{font-size:.8rem;font-weight:700;padding:.18rem .55rem;border-radius:4px;border:1px solid #f3c4b0;background:var(--warm-pale);color:var(--warm-dark)}
-.ctrl{display:flex;gap:.5rem;align-items:center;flex:none}
-.ctrl select{height:36px;font-family:var(--sans);font-size:.86rem;padding:0 .5rem;border:1px solid var(--line-dark);border-radius:5px;background:var(--paper);color:var(--ink)}
+#demo .section-head{margin-bottom:1.75rem}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-bottom:1rem}
+.tabs .tab{
+  display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-width:0;
+  padding:1rem 1.25rem;border:1px solid #dbe3f1;border-radius:14px;text-align:left;
+  font:inherit;background:linear-gradient(110deg,#fff 36%,#f3f7ff);cursor:pointer;color:var(--ink);
+  transition:box-shadow .25s,border-color .25s,transform .25s var(--ease);
+}
+.tabs .tab:hover{border-color:#92afe9;transform:translateY(-2px)}
+.tabs .tab.is-active{
+  background:linear-gradient(115deg,#183fae,#2f62db);border-color:transparent;color:#fff;
+  box-shadow:0 8px 20px -10px #2452c899
+}
+.tab-copy{display:grid;gap:.24rem;line-height:1.4}
+.tab-copy strong{font:800 1.25rem/1.42 var(--display);color:inherit}
+.tab-copy small{font-size:.84rem;color:#51627c}
+.tab .case-id{font:700 .76rem/1.4 var(--display);letter-spacing:.08em;color:var(--accent)}
+.tab.is-active .case-id,.tab.is-active small{color:#e3eeff}
+.tab .organ{width:clamp(4rem,7.4vw,5.5rem);flex:none;color:#4874c7;transition:transform .32s var(--ease)}
+.tab.is-active .organ{color:#fff}
+.tab:hover .organ{transform:scale(1.04)}
+.casebar{display:flex;border:1px solid #d9e3f2;border-radius:14px;background:var(--paper);box-shadow:0 4px 14px #1b417306}
+.casebar .pt{flex:1;min-width:0;padding:.16rem 1.5rem;font-size:.94rem;line-height:1.65;color:#32425b}
+.prow{display:grid;grid-template-columns:7.6rem minmax(0,1fr);align-items:start;padding:1.06rem 0}
+.prow+.prow{border-top:1px solid #e7edf6}
+.ol{display:flex;gap:.6rem;align-items:center;color:#162d51;font-weight:700;letter-spacing:.035em}
+.ol svg{width:1.2rem;flex:none;color:var(--accent)}
+.history{display:flex;align-items:baseline;gap:1rem}
+.history strong{flex:none;color:#172d4a;white-space:nowrap;font-variant-numeric:tabular-nums}
+.history span{position:relative;padding-left:1rem;text-wrap:pretty}
+.history span::before{content:"";position:absolute;top:.35em;left:0;width:1px;height:1em;background:#c8d4e6}
+.focus ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.58rem .8rem;list-style:none;margin:0;padding:0}
+.focus li{display:flex;align-items:baseline;gap:.6rem;text-wrap:pretty}
+.focus .ordinal{flex:none;color:var(--accent);font:700 .76rem/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.orders{align-items:center}
+.orders .fi{display:flex;flex-wrap:wrap;gap:.42rem;min-width:0}
+.casebar .od{border-radius:6px;font-size:.81rem;font-weight:600}
+.casebar .od.done{color:#214d99;background:#eff5ff;border-color:#cfdef7}
+.casebar .od.todo{color:#fff;background:var(--accent);border-color:var(--accent)}
+.casebar .od.skip{color:#5a6a80;background:#f7f9fc;border-color:#e2e8f0}
+.check-route{display:flex;gap:1rem;align-items:center;font-size:.91rem;font-weight:500;color:#415672}
+.check-route strong{color:var(--accent-dark);font-weight:650}
+.check-route svg{width:2.25rem;flex:none;stroke:#7898d3;stroke-width:1.35;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ctrl{flex:none;width:242px;display:flex;flex-direction:column;justify-content:center;gap:1.1rem;padding:1.5rem;border-left:1px solid #e2eaf6;background:#f7f9fe;border-radius:0 14px 14px 0}
+.ctrl .btn{width:100%;height:44px;border-radius:9px;justify-content:center;background:var(--accent);border-color:var(--accent);box-shadow:0 4px 10px -5px #2452c880;font-size:.96rem;letter-spacing:.035em}
+.ctrl .btn:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+.ctrl .speed{margin:0;padding:0;border:0;min-width:0}
+.speed legend{display:flex;align-items:center;gap:.4rem;padding:0;margin:0 0 .5rem;font-size:.83rem;font-weight:600;color:#425572}
+.speed svg{width:1rem}
+.rates{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:3px;background:#e9eff9;border-radius:9px}
+.rates label{position:relative;cursor:pointer}
+.rates input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.rates span{display:grid;place-items:center;min-height:34px;font:600 .82rem/1 var(--sans);font-variant-numeric:tabular-nums;color:#53627c;border-radius:6px;transition:color .2s,background .2s}
+.rates label:hover span{color:var(--accent-dark);background:#f5f8ff}
+.rates input:checked+span{background:#fff;color:var(--accent);box-shadow:0 1px 4px #1d3e7d24;font-weight:800}
+.tabs .tab:focus-visible,.ctrl .btn:focus-visible,.rates input:focus-visible+span{outline:3px solid #8cabef;outline-offset:3px}
+@media(max-width:1000px){
+  .tabs{gap:.65rem}
+  .tabs .tab{padding:.9rem}
+  .casebar{flex-direction:column}
+  .ctrl{width:auto;flex-direction:row;align-items:center;justify-content:space-between;border-left:0;border-top:1px solid var(--line);border-radius:0 0 14px 14px;padding:.85rem 1.5rem}
+  .ctrl .speed{display:flex;align-items:center;gap:.8rem}
+  .ctrl legend{float:left;margin:0}
+  .ctrl .rates{width:13rem}
+  .ctrl .btn{width:11rem}
+}
+@media(max-width:800px){
+  .tab .organ{width:3.4rem}
+  .tab-copy small{font-size:.77rem}
+  .tabs .tab{padding:.78rem;gap:.22rem}
+  .casebar .pt{padding:0 1.1rem}
+  .prow{grid-template-columns:6.6rem 1fr}
+  .focus ol{gap:.5rem .65rem}
+  .ctrl{padding:.85rem 1.1rem}
+}
+@media(max-width:720px){
+  #demo .section-head{margin-bottom:1.25rem}
+  #demo .section-sub{font-size:.94rem;line-height:1.75}
+  .tabs{gap:.5rem;margin-bottom:.8rem}
+  .tabs .tab{flex-direction:column-reverse;justify-content:center;gap:.35rem;text-align:center;padding:.75rem .1rem;border-radius:11px}
+  .tab .organ{width:3.2rem}
+  .tab-copy{gap:.05rem}
+  .tab-copy strong{font-size:1rem}
+  .tab-copy small{display:none}
+  .tab .case-id{font-size:.69rem}
+  .casebar .pt{font-size:.9rem}
+  #demo .section-title{font-size:clamp(1.42rem,7vw,1.75rem)}
+  .prow{display:block;padding:.75rem 0}
+  .ol{margin-bottom:.45rem;gap:.45rem}
+  .history{gap:.7rem}
+  .history span{padding-left:.7rem}
+  .focus ol{gap:.44rem .65rem}
+  .check-route{font-size:.87rem;gap:.5rem}
+  .check-route svg{width:1.8rem}
+  .ctrl{gap:.8rem}
+  .ctrl .speed{flex:1}
+  .ctrl .rates{width:auto;flex:1}
+  .ctrl .btn{width:9rem;padding:0 .25rem}
+  .rates span{min-height:38px}
+}
+@media(max-width:600px){
+  .focus ol{grid-template-columns:1fr}
+  .ctrl legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .check-route{justify-content:space-between;gap:.32rem;font-size:clamp(.76rem,3.45vw,.88rem)}
+  .check-route svg{width:clamp(.9rem,4.7vw,1.55rem)}
+  .ctrl .btn{width:7.4rem;font-size:.88rem;gap:.3rem}
+  .rates span{font-size:.77rem}
+}
+@media(max-width:380px){
+  .casebar .pt{padding:0 .85rem}
+  .ctrl{padding:.75rem .85rem;gap:.65rem;flex-direction:column;align-items:stretch}
+  .ctrl .btn{width:100%;font-size:.94rem}
+  .history{display:block;font-size:.86rem}
+  .history span{margin-left:.55rem;padding-left:.55rem}
+  .check-route{font-size:.74rem;gap:.2rem}
+  .check-route svg{width:.85rem}
+  .focus li{font-size:.86rem;gap:.45rem}
+  .tab-copy strong{font-size:.87rem}
+}
 .rail{display:flex;margin:1.6rem 0 1.4rem;position:relative}
 .rail::before{content:"";position:absolute;left:5%;right:5%;top:7px;height:1.5px;background:var(--line-dark)}
 .rs{flex:1;text-align:center;position:relative;font-size:.76rem;color:var(--faint);font-weight:700;line-height:1.35}
@@ -182,41 +289,117 @@ code{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;fo
 .rs.warn.on{color:var(--warm)}.rs.warn.on i{border-color:var(--warm);animation-name:pingw}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(36,82,200,.45)}100%{box-shadow:0 0 0 12px rgba(36,82,200,0)}}
 @keyframes pingw{0%{box-shadow:0 0 0 0 rgba(209,80,43,.45)}100%{box-shadow:0 0 0 12px rgba(209,80,43,0)}}
-.stage{display:grid;grid-template-columns:1.08fr 1fr;gap:1.6rem}
-.pane{display:flex;flex-direction:column;height:400px;border-top:2px solid var(--ink)}
-.pane .ph{display:flex;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--line);font-family:var(--display);font-weight:800;font-size:.86rem}
-.pane .ph span{font-family:var(--sans);font-weight:500;color:var(--faint);font-size:.82rem}
-.pane .pb{flex:1;overflow:auto;padding:.8rem .2rem .8rem 0;scroll-behavior:smooth}
+/* 病例工作台：执行记录与证据 */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.07fr);gap:1rem}
+.pane{min-width:0;display:flex;flex-direction:column;height:clamp(426px,53vh,524px);border:1px solid #d9e3f2;border-radius:12px;overflow:hidden;background:#fff}
+.pane .ph{display:flex;align-items:center;gap:.55rem;min-height:3.2rem;padding:0 1rem;background:#f5f8fe;border-bottom:1px solid #dfe8f5;color:#162d51;font:800 .96rem/1.45 var(--display)}
+.pane .ph svg{width:1.22rem;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pane .ph span{margin-left:auto;color:var(--accent-dark);font:650 .78rem/1.8 var(--sans);font-variant-numeric:tabular-nums;padding:0 .62rem;border-radius:1rem;background:#e5edff}
+.pane .pb{position:relative;flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#c8d4e8 transparent;overflow-wrap:anywhere}
+.pane :focus-visible{outline:2px solid #6c95ec;outline-offset:-2px}
 .idle{color:var(--faint);text-align:center;margin-top:120px;font-size:.84rem}
-.ev{padding:.55rem 0 .6rem .9rem;border-left:2px solid var(--line-dark);margin-bottom:.3rem;font-size:.8rem;line-height:1.55;animation:fin .35s ease}
+.pane .empty{display:grid;justify-items:center;align-content:center;gap:.55rem;min-height:100%;font-size:.84rem;color:#61728d;text-align:center;padding:1rem}
+.empty svg{width:5.5rem;stroke:#6386ce;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none}
 @keyframes fin{from{opacity:0;transform:translateY(5px)}to{opacity:1}}
-.ev.ok{border-left-color:var(--accent)}.ev.warn{border-left-color:#c9a24a}.ev.bad{border-left-color:var(--warm)}
-.evh{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap;margin-bottom:.1rem}
-.evh b{font-size:.82rem}
-.who{font-size:.72rem;font-weight:800;letter-spacing:.04em;color:var(--c)}
-.evb{color:var(--muted);line-height:1.7}
+#log{padding:0 1.05rem}
+.ev{position:relative;padding:.92rem 0 .92rem 2.55rem;font-size:.84rem;line-height:1.65;animation:fin .3s ease}
+.ev::before{content:"";position:absolute;left:.86rem;top:0;bottom:0;width:1px;background:#d9e4f6}
+.ev:first-child::before{top:1.8rem}
+.ev:last-child::before{bottom:auto;height:1.8rem}
+.ev:only-child::before{display:none}
+.ev+.ev::after{content:"";position:absolute;inset:0 0 auto 2.55rem;height:1px;background:#edf1f7}
+.step-no{position:absolute;left:0;top:.83rem;width:1.74rem;aspect-ratio:1;display:grid;place-items:center;border:1px solid #d4e0f5;border-radius:50%;background:#f3f7ff;color:var(--accent);font:700 .73rem/1 var(--display);font-variant-numeric:tabular-nums;box-shadow:0 0 0 3px #fff}
+.ev:last-child .step-no{background:var(--accent);border-color:var(--accent);color:white;box-shadow:0 0 0 4px #eaf1ff}
+.evh{display:flex;align-items:baseline;flex-wrap:wrap;gap:.25rem .55rem;margin-bottom:.26rem}
+.evh b{color:#192d4a;font-size:.9rem;line-height:1.55}
+.who{font:650 .73rem/1.65 var(--sans);color:#315ba9;background:#eef4ff;border-radius:5px;padding:.02rem .42rem;white-space:nowrap}
+.ev[data-role=kb] .who,.ev[data-role=rec] .who{background:#f2effe;color:#6540aa}
+.ev[data-role=hook] .who,.ev[data-role=ledger] .who{background:#eff3f8;color:#485c78}
+.ev[data-role=doctor] .who{background:#e4f6f2;color:#096e61}
+.ev.warn .step-no{color:#986011;border-color:#f0d6a6;background:#fff7e6;box-shadow:0 0 0 3px #fff}
+.ev.bad .step-no{color:#b73f1a;border-color:#f6c6b5;background:#fff1ea;box-shadow:0 0 0 3px #fff}
+.ev.bad .evh b{color:var(--warm-dark)}
+.ev.ok .evh b::after{content:"";display:inline-block;vertical-align:.23em;margin-left:.55rem;width:.68em;height:.38em;transform:rotate(-45deg);border:solid #0a8976;border-width:0 0 2px 2px}
+.evb{color:#485b75;line-height:1.72}
 .evb ul{margin:.2rem 0;padding-left:1.1rem}
-.ev details{margin-top:.3rem}
-.ev summary{cursor:pointer;font-size:.78rem;color:var(--accent);font-weight:700}
-.ev pre{background:rgba(15,23,42,.035);border:1px solid var(--line);border-radius:4px;padding:.5rem .7rem;font-size:.74rem;margin:.35rem 0 0;overflow:auto;max-height:220px;line-height:1.5}
-.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin-top:.4rem}
-.tri div{border:1px solid var(--line);border-radius:4px;padding:.4rem .55rem;font-size:.8rem}
-.tri b{display:block;font-size:.74rem;color:var(--accent)}
-table.mini{border-collapse:collapse;font-size:.8rem;margin-top:.3rem;width:100%}
-table.mini td{border-top:1px solid var(--line);padding:.2rem .4rem}
-table.mini td:first-child{color:var(--faint);white-space:nowrap;width:76px}
-.ask{border:1px solid #f3c4b0;background:var(--warm-pale);border-radius:6px;padding:.7rem .85rem;margin:.4rem 0 .6rem;font-size:.88rem;animation:fin .35s}
-.ask>b{color:var(--warm-dark)}
-.ask .opts{display:flex;gap:.45rem;margin-top:.55rem;flex-wrap:wrap}
-.ask .chosen{margin-top:.4rem;color:var(--accent);font-weight:700}
-table.led{width:100%;border-collapse:collapse;font-size:.74rem}
-table.led th{position:sticky;top:-13px;background:var(--fig-bg,#f1f5f9);text-align:left;color:var(--faint);font-weight:700;padding:.3rem .35rem;border-bottom:1px solid var(--line)}
-table.led td{padding:.45rem .35rem;border-bottom:1px solid var(--line);vertical-align:top}
-table.led td.id{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-weight:700;white-space:nowrap}
-table.led td.nd{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;color:var(--accent);font-size:.72rem;white-space:nowrap}
-table.led .src{color:var(--faint);font-size:.72rem}
-tr.flash td{animation:fl 1.4s ease}
-@keyframes fl{0%{background:#f3e9c9}100%{background:transparent}}
+.evb li+li{margin-top:.2rem}
+.evb code{white-space:normal}
+.ev details{margin-top:.42rem}
+.ev summary{display:flex;gap:.45rem;align-items:center;cursor:pointer;font-size:.76rem;color:var(--accent);font-weight:600;line-height:1.65;list-style:none;width:fit-content;max-width:100%}
+.ev summary::-webkit-details-marker{display:none}
+.ev summary::before{content:"";width:.4rem;height:.4rem;flex:none;border:solid currentColor;border-width:1.6px 1.6px 0 0;transform:rotate(45deg);margin:0 .13rem;transition:transform .18s}
+.ev details[open] summary::before{transform:rotate(135deg)}
+.ev summary:hover{color:var(--accent-dark)}
+.ev .hw-tag{font-size:.7rem;font-weight:500;color:#5d6f8a}
+.ev pre{font: .75rem/1.65 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f8fc;border:1px solid #e4ebf7;border-radius:7px;padding:.6rem .75rem;margin:.45rem 0 0;overflow:auto;max-height:215px;color:#324765}
+.tri,table.mini{width:100%;margin-top:.45rem;font-size:.81rem;background:#f7f9fd;border-radius:7px}
+.tri div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:.45rem;padding:.38rem .52rem}
+.tri div+div,table.mini tr+tr td{border-top:1px solid #e4eaf4}
+.tri b{color:var(--accent-dark);font-size:.78rem}
+table.mini{border-collapse:separate;border-spacing:0}
+table.mini td{vertical-align:top;padding:.4rem .55rem}
+table.mini td:first-child{color:#395581;white-space:nowrap;width:1%;font-weight:600}
+.ask{position:relative;border:1px solid #f1c898;border-radius:10px;background:#fff9f1;padding:.9rem 1rem;margin:.25rem 0 1rem;color:#64554b;font-size:.84rem;line-height:1.7;animation:fin .3s}
+.ask>b{display:flex;align-items:baseline;gap:.55rem;font-size:.92rem;line-height:1.55;color:#8d4112;margin-bottom:.25rem}
+.ask>b::before{content:"";height:.78em;width:.56em;flex:none;border-inline:3px solid #c5611e}
+.ask .opts{display:flex;gap:.55rem;margin-top:.72rem;flex-wrap:wrap}
+.ask .btn{justify-content:center;min-height:36px;height:auto;padding:.48rem .85rem;font-size:.82rem;line-height:1.5;border-radius:7px;background:var(--accent);border-color:var(--accent)}
+.ask .btn--ghost{background:#fff;border-color:#b4c6e8;color:var(--accent-dark)}
+.ask .btn:hover{background:var(--accent-dark);border-color:var(--accent-dark);color:white}
+.ev .chosen summary{color:#096e61}
+.chosen p{margin-top:.3rem;color:#536680;font-size:.8rem}
+.led{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:.83rem;line-height:1.58;text-align:left;color:#263c59}
+.led th{position:sticky;z-index:1;top:0;background:#fff;border-bottom:1px solid #dfe7f3;font-size:.76rem;color:#536985;letter-spacing:.025em;padding:.55rem .45rem}
+.led th:first-child{width:7rem;padding-left:1rem}
+.led th:last-child{width:5.6rem;text-align:center;padding-right:.95rem}
+.led td{padding:.72rem .45rem;border-bottom:1px solid #e8eef6;vertical-align:top}
+.led tr:last-child td{border-bottom:none}
+.led td:first-child{padding-left:1rem}
+.led .nd{display:block;font-weight:700;color:#1c324f}
+.led .id{display:block;margin-top:.22rem;color:var(--accent);font:600 .74rem/1.55 ui-monospace,Menlo,monospace}
+.led .knowledge .id{color:#7449b9}
+.led .src{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .44rem;margin-top:.23rem;font-size:.74rem;color:#64748b;line-height:1.5}
+.led .kind{font-weight:600;white-space:nowrap}
+.led .kind::after{content:"";display:inline-block;width:1px;height:.78em;background:#ced9e8;margin-left:.44rem;vertical-align:-.02em}
+.led .state{padding-right:.95rem;text-align:center}
+.led .bd{font-size:.72rem;font-weight:600;line-height:1.8;border:0;padding:0 .53rem;border-radius:6px;background:#edf3ff;color:#315daa;text-decoration:none}
+.led .s-ok{background:#e3f6ef;color:#086959}
+.led .s-warn{background:#fff2d6;color:#8a5509}
+.led .s-bad{background:#ffede6;color:#a33713}
+.led .s-off{color:#5e6e84;background:#edf0f5}
+.led tbody tr:hover{background:#f7faff}
+.led tr.flash{animation:fl 1.55s ease}
+@keyframes fl{from{background:#dfebff}to{background:transparent}}
+@media(max-width:1000px){
+  .pane{height:408px}
+  .led th:first-child{width:22%}
+  .led th:last-child{width:6rem}
+}
+@media(max-width:600px){
+  .stage{gap:.85rem}
+  .pane{height:390px}
+  .pane .ph{padding:0 .8rem;min-height:2.85rem;font-size:.91rem}
+  #log{padding:0 .75rem}
+  .ev{padding-left:2rem;font-size:.81rem}
+  .step-no{width:1.46rem;top:.93rem;font-size:.67rem}
+  .ev::before{left:.73rem}
+  .ev+.ev::after{left:2rem}
+  .evh b{font-size:.86rem}
+  .tri div{grid-template-columns:1fr;gap:0}
+  table.mini td{padding:.34rem .38rem}
+  .ev summary{flex-wrap:wrap;gap:.2rem .4rem}
+  .ask{padding:.75rem}
+  .ask .btn{width:100%}
+  .led,.led tbody{display:block}
+  .led thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .led tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.28rem;padding:.8rem}
+  .led tr+tr{border-top:1px solid var(--line)}
+  .led tbody tr td{padding:0;border:none}
+  .led .item{display:flex;align-items:baseline;gap:.5rem}
+  .led .id{order:-1;margin:0}
+  .led .state{grid-area:1/2}
+  .led .finding{grid-column:1/-1}
+}
 .bd{display:inline-block;font-size:.7rem;font-weight:700;padding:0 .4rem;border-radius:3px;white-space:nowrap;line-height:1.5rem;border:1px solid}
 .s-in{border-color:var(--line-dark);color:var(--muted)}.s-ok{border-color:#b8c8f3;background:var(--accent-pale);color:var(--accent-dark)}
 .s-warn{border-color:#ddc88f;background:#f7efdc;color:#7a5f1f}.s-bad{border-color:#f3c4b0;background:var(--warm-pale);color:var(--warm-dark)}
@@ -244,7 +427,6 @@ cite{font-style:normal;font-size:.7rem;font-family:"JetBrains Mono",ui-monospace
 .wbh b{font-family:var(--display);font-weight:800;font-size:.95rem}
 .wbh span{color:var(--faint);font-size:.8rem}
 .workbench .viewer{margin-bottom:1rem}
-.workbench .pane{border-top-width:1.5px}
 /* viewer */
 .viewer{display:grid;grid-template-columns:minmax(0,1fr) 228px;margin:0 0 1.6rem;background:#0d0f0e;border-radius:8px;overflow:hidden;color:#c9cec6;font-size:.8rem;box-shadow:0 18px 40px -28px rgba(0,0,0,.6)}
 .vmain{position:relative;height:340px;padding:34px 16px 30px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at center,#1a1d1b 0,#0b0c0b 78%)}
@@ -345,6 +527,125 @@ table.rt tr:last-child td{border-bottom:0}
 .rcard .rsign{border-bottom:0;padding:.8rem 0 .2rem;font-size:.82rem}
 p.rfoot{color:var(--faint);font-size:.76rem;margin-top:.2rem}
 @media (max-width:860px){.rsum{grid-template-columns:1fr}.rtabs span{display:none}}
+/* report · refined */
+.rcard{padding:0!important;overflow:hidden}
+.rcard>*{margin-left:1.6rem;margin-right:1.6rem}
+.rcard .rh{margin:0;padding:1.2rem 1.6rem;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#f7f9fd,#fff)}
+.rcard .rh h4{font-size:1.25rem;position:relative;padding-left:.8rem}
+.rcard .rh h4::before{content:"";position:absolute;left:0;top:.2em;bottom:.2em;width:4px;border-radius:2px;background:var(--accent)}
+.rcard .rh>div>span{display:block;margin-top:.2rem;padding-left:.8rem;color:var(--faint);font-size:.84rem}
+.rcard .stamp{transform:none;display:inline-flex;align-items:center;gap:.35rem;padding:.3rem .8rem;border:1px solid #a7dcc8;border-radius:999px;background:#e9f7f1;color:#0b7a5a;font-size:.84rem;font-weight:800}
+.rcard .stamp svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rcard .rmeta{margin-top:1.1rem;border:1px solid var(--line);border-radius:10px;background:#fafbfc;font-size:.92rem;color:var(--ink)}
+.rcard .rmeta div{padding:.75rem 1rem}
+.rcard .rmeta div+div{border-left:1px solid var(--line)}
+.rcard .rmeta span{font-size:.76rem;margin-bottom:.15rem;letter-spacing:.04em}
+.rcard .rfigs{border-bottom:0;padding:1.2rem 0 .4rem}
+.rcard .rfw{border-radius:10px}
+.rcard .rfig figcaption{font-size:.84rem}
+.rcard h5{font-size:.88rem;display:flex;align-items:center;gap:.45rem}
+.rcard h5::before{content:"";width:7px;height:7px;border-radius:2px;background:currentColor}
+.rcard .rsum{gap:1.1rem;padding:1rem 0}
+.rcard .rbox{background:#fff;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:10px;padding:1rem 1.2rem;font-size:.95rem;line-height:1.85;color:#1e293b}
+.rcard .rbox.conf{background:#fff;border-left:1px solid var(--line);border-color:var(--line);border-top:3px solid var(--warm)}
+.rcard .rbox h5{margin-bottom:.55rem}
+.rcard .rtrace{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.6rem 1.4rem;margin-top:.2rem;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:10px;background:#fafbfc}
+.rcard .rtrace h5{grid-row:span 2;margin:0;padding-right:1.4rem;border-right:1px solid var(--line);align-self:stretch}
+.tnum{display:flex;flex-wrap:wrap;gap:.4rem 1.8rem}
+.tnum span{font-size:.86rem;color:var(--muted)}
+.tnum b{font-family:var(--display);font-size:1.5rem;font-weight:800;color:var(--ink);margin-right:.3rem;vertical-align:-.12em}
+.rcard .trace{gap:.4rem}
+.rcard .trace .bd{border:0;border-radius:999px;padding:0 .7rem;font-size:.78rem;line-height:1.75rem}
+.rcard .trace .s-in{background:#eef1f5}
+.rcard .trace .s-off{background:#f3f4f6}
+.rcard .rdetail{margin-top:1.1rem;padding:0;border-bottom:0}
+.rcard .rtabs{gap:0;margin-bottom:0;border-bottom:1px solid var(--line)}
+.rcard .rtab{border:0;border-bottom:2px solid transparent;border-radius:0;margin-bottom:-1px;padding:.55rem .95rem;font-size:.9rem;background:transparent;color:var(--muted)}
+.rcard .rtab:hover{color:var(--accent)}
+.rcard .rtab.on{background:transparent;color:var(--accent);border-bottom-color:var(--accent)}
+.rcard .rpanel{padding:1rem 1.1rem;font-size:.94rem;line-height:1.85;background:#fafbfc;border-radius:0 0 10px 10px}
+.rcard .rsign{margin:1.1rem 0 0;padding:.9rem 1.6rem;border-top:1px solid var(--line);background:#fafbfc;font-size:.92rem}
+.rcard .rsign span{font-size:.76rem;margin-bottom:.15rem}
+.rcard p.rfoot{margin:0;padding:.7rem 1.6rem .9rem;background:#fafbfc;font-size:.82rem!important;display:flex;align-items:center;gap:.4rem}
+.rcard p.rfoot svg{flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+@media (max-width:860px){.rcard .rmeta div+div{border-left:0}.rcard .rtrace{grid-template-columns:1fr}.rcard .rtrace h5{grid-row:auto;border-right:0;padding:0}.rcard>*{margin-left:1rem;margin-right:1rem}}
+
+
+/* report · detail tables */
+.rcard .rpanel{max-height:440px}
+.rcard .rpanel table.rt{border-collapse:separate;border-spacing:0;margin:.2rem 0 .9rem;font-size:.96rem;font-variant-numeric:tabular-nums}
+.rcard .rpanel table.rt+*{margin-top:0}
+.rcard .rpanel > :not(table):not(p) + table.rt, .rcard .rpanel table.rt:not(:first-child){margin-top:.9rem}
+.rcard .rpanel table.rt th{padding:.55rem 1.2rem .55rem .9rem;background:#f5f7fb;border-bottom:0;color:#64748b;font-size:.8rem;font-weight:800;letter-spacing:.08em;white-space:nowrap}
+.rcard .rpanel table.rt th:first-child{border-radius:8px 0 0 8px}
+.rcard .rpanel table.rt th:last-child{border-radius:0 8px 8px 0}
+.rcard .rpanel table.rt td{padding:.8rem 1.2rem .8rem .9rem;border-bottom:1px solid #eef1f5;vertical-align:middle;line-height:1.7;color:#334155}
+.rcard .rpanel table.rt td:first-child{font-weight:800;color:var(--ink);white-space:nowrap}
+.rcard .rpanel table.rt td:last-child{white-space:nowrap}
+.rcard .rpanel table.rt tr:last-child td{border-bottom:0}
+.rcard .rpanel table.rt tr:not(:first-child):hover td{background:#f8faff}
+.rcard .rpanel table.rt td b{color:var(--warm-dark)}
+.rcard .rpanel p.imp{position:relative;margin:.4rem 0 0;padding:.85rem 1.1rem .85rem 1.3rem;border-radius:10px;background:linear-gradient(90deg,#f1f5ff,#f8faff 70%);color:#1e293b;font-size:.98rem;line-height:1.85}
+.rcard .rpanel p.imp::before{content:"";position:absolute;left:0;top:.7rem;bottom:.7rem;width:3px;border-radius:0 3px 3px 0;background:var(--accent)}
+.rcard .rpanel p.imp>b:first-child{display:inline-block;margin-right:.5rem;padding:0 .55rem;border-radius:5px;background:var(--accent);color:#fff;font-size:.82rem;line-height:1.6rem;letter-spacing:.08em;vertical-align:.08em}
+.rcard .rpanel p.imp b{color:var(--accent-dark)}
+@media (max-width:860px){.rcard .rpanel{overflow-x:auto}.rcard .rpanel table.rt td,.rcard .rpanel table.rt th{padding-left:.6rem;padding-right:.6rem}}
+.rcard .rpanel table.rt:last-child{margin-bottom:0}
+.rcard .rpanel cite{font-size:.74rem;vertical-align:.1em}
+/* report · clinical summary */
+.csum{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr);gap:1.6rem;line-height:1.6;padding:.2rem 0}
+.cs-l{padding-right:1.6rem;border-right:1px dashed var(--line-dark)}
+.cs-pt{display:flex;align-items:center;gap:.85rem;margin-bottom:1rem}
+.cs-av{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#e8eefc,#d6e2fb);color:var(--accent);font:800 1.1rem/1 var(--display);font-style:normal;box-shadow:inset 0 0 0 1px #c5d4f6}
+.cs-pt b{display:block;font-family:var(--display);font-size:1.18rem;font-weight:800;color:var(--ink)}
+.cs-pt span{font-size:.84rem;color:var(--faint)}
+.cs-dl{margin:0;display:grid;gap:.6rem}
+.cs-dl div{display:grid;grid-template-columns:4.8rem 1fr;align-items:baseline}
+.cs-dl dt{font-size:.8rem;font-weight:800;color:var(--faint);letter-spacing:.06em}
+.cs-dl dd{margin:0;font-size:1rem;font-weight:600;color:var(--ink)}
+.cs-h{margin:0 0 .75rem!important;font-size:.8rem;font-weight:800;color:var(--faint);letter-spacing:.08em}
+.cs-tl{list-style:none;margin:0;padding:0}
+.cs-tl li{position:relative;padding:0 0 1rem 1.7rem}
+.cs-tl li:last-child{padding-bottom:0}
+.cs-tl li::before{content:"";position:absolute;left:0;top:.3rem;width:11px;height:11px;border-radius:50%;border:2px solid var(--accent);background:#fff;box-sizing:border-box}
+.cs-tl li:first-child::before{background:var(--accent)}
+.cs-tl li::after{content:"";position:absolute;left:4.5px;top:1.05rem;bottom:.1rem;width:2px;border-radius:1px;background:#dbe3f0}
+.cs-tl li:last-child::after{display:none}
+.cs-tl li>em{display:block;margin-bottom:.45rem;font-style:normal;font-size:.84rem;font-weight:800;color:var(--accent);letter-spacing:.03em}
+.cs-tl li.w::before{border-color:var(--warm)}
+.cs-tl li.w>em{color:var(--warm)}
+.cs-tl .chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.cs-tl .chips span{padding:.32rem .8rem;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:.95rem;font-weight:600;color:var(--ink);box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.cs-tl .chips small{margin-left:.4rem;font-size:.8rem;font-weight:500;color:var(--faint)}
+.cs-tl li.w .chips span{border-color:#f3d3c4;background:#fff8f5}
+@media (max-width:860px){.csum{grid-template-columns:1fr;gap:1.1rem}.cs-l{padding:0 0 1.1rem;border-right:0;border-bottom:1px dashed var(--line-dark)}}
+/* report · seal & type */
+.rcard{position:relative}
+.rcard .rh{padding-right:9rem}
+.seal{position:absolute;top:.5rem;right:1.8rem;width:112px;height:112px;transform:rotate(-14deg);opacity:.92;mix-blend-mode:multiply;pointer-events:none;z-index:2;animation:sealIn .55s cubic-bezier(.2,1.6,.4,1) .25s both}
+.seal text{font-family:"Songti SC","STSong","SimSun",serif}
+@keyframes sealIn{0%{opacity:0;transform:rotate(-14deg) scale(1.9)}60%{opacity:.95}100%{opacity:.92;transform:rotate(-14deg) scale(1)}}
+.rcard .rbox{font-size:1.04rem;line-height:1.95}
+.rcard .rbox h5{font-size:1rem;margin-bottom:.7rem}
+.rcard .rbox li+li{margin-top:.25rem}
+.rcard .rbox li::marker{font-family:var(--display);font-weight:800;color:var(--accent)}
+.rcard .rbox.conf li::marker{color:var(--warm)}
+.rcard .rbox mark{background:linear-gradient(transparent 60%,#d6e2fb 0);color:var(--ink);font-weight:800;padding:0 .08em}
+.rcard .rbox.conf mark{background:linear-gradient(transparent 60%,#fbd9cb 0)}
+.rcard .rbox b{color:var(--accent-dark)}
+.rcard .rbox.conf b{color:var(--warm-dark)}
+.rcard .rtabs{padding:0 .2rem}
+.rcard .rtab{font-size:1rem;padding:.7rem 1.05rem}
+.rcard .rtabs span{font-size:.8rem}
+.rcard .rpanel{margin-top:0;padding:1.2rem 1.4rem;font-size:1rem;line-height:1.95;color:#1e293b;background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px}
+.rcard .rpanel table.rt{font-size:.95rem}
+.rcard .rpanel table.rt th{font-size:.82rem}
+.rcard .rsign{grid-template-columns:repeat(3,1fr);gap:0;padding:1rem 1.6rem;font-size:1rem;font-weight:600;color:var(--ink)}
+.rcard .rsign div+div{padding-left:1.4rem;border-left:1px solid var(--line)}
+.rcard .rsign span{font-size:.8rem;font-weight:700;letter-spacing:.06em;margin-bottom:.25rem}
+.rcard p.rfoot{font-size:.86rem!important;border-top:1px dashed var(--line);padding-top:.75rem}
+@media (max-width:860px){.seal{width:84px;height:84px;top:.4rem;right:.6rem}.rcard .rh{padding-right:6rem}.rcard .rsign{grid-template-columns:1fr;gap:.6rem}.rcard .rsign div+div{padding-left:0;border-left:0}}
+
 /* results */
 .chart{padding:0 1rem}
 .chart-title{font-family:var(--display);font-weight:800;font-size:1.05rem;margin-bottom:.2rem}
@@ -399,20 +700,15 @@ table.data td:last-child,table.data th:last-child{text-align:right}
   .hero{padding:5rem 0 4rem}.section{padding:4rem 0}.section-title{font-size:1.75rem}
   .stat-band{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}
   .tech-grid,.metric-row{grid-template-columns:1fr}.metric+.metric,.tech+.tech{border-left:0}
-  .tabs{gap:1rem}.tab{font-size:.82rem}.topnav-links{gap:1rem}.topnav-brand{display:none}
-  .casebar{flex-direction:column}.rs{font-size:.62rem}.rsec{grid-template-columns:1fr}
+  .topnav-links{gap:1rem}.topnav-brand{display:none}
+  .rs{font-size:.62rem}.rsec{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal,.stagger>*{opacity:1!important;transform:none!important}}
 
 /* ===== 版式参考 MediPrism，配色为临床蓝 + 珊瑚橙 ===== */
 .workbench,.rcard{border-radius:14px;border-color:var(--line-dark)!important}
 .viewer{border-radius:10px}
-table.led th,table.led td:nth-child(4),table.led td:nth-child(5){white-space:nowrap}
-table.led td.nd{font-family:var(--sans);font-weight:700;font-size:.72rem}
-.orders{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin-top:.55rem}
-.orders .ol{font-size:.74rem;font-weight:800;color:var(--accent);letter-spacing:.06em;margin-right:.2rem}
-.orders .oh{font-size:.78rem;color:var(--faint)}
-.od{font-size:.76rem;font-weight:700;padding:.1rem .55rem;border-radius:4px;border:1px solid;animation:fin .35s}
+.od{font-size:.86rem;font-weight:700;padding:.1rem .55rem;border-radius:4px;border:1px solid;animation:fin .35s}
 .od.done{background:var(--accent);border-color:var(--accent);color:#fff}
 .od.todo{background:var(--accent-pale);border-color:#b8c8f3;color:var(--accent-dark)}
 .od.skip{border-color:var(--line-dark);color:var(--faint);background:var(--paper)}
@@ -517,7 +813,6 @@ table.hwtb{width:100%;min-width:900px;table-layout:fixed;border-collapse:collaps
 .hwtb td.lk a{color:#2f6bff;font-weight:500}
 .hwtb td.lk a:hover{text-decoration:underline}
 .hw-foot{margin-top:.8rem;color:var(--faint);font-size:.76rem}
-.hw-tag{display:inline-block;margin-left:.4rem;font-size:.68rem;font-weight:700;padding:0 .4rem;border-radius:3px;border:1px solid #f3c4b0;background:var(--warm-pale);color:var(--warm-dark);vertical-align:1px}
 @media (max-width:1000px){.hwc .head>p{text-align:left}}
 @media (max-width:1000px){.kb3{grid-template-columns:1fr}.kbsec .head{flex-direction:column;align-items:flex-start}}
 
@@ -897,19 +1192,19 @@ table.hwtb{width:100%;min-width:900px;table-layout:fixed;border-collapse:collaps
       <article class="tech">
         <span class="tech-no">01 · 过程可控</span>
         <h3>三道 Hook 自动核查</h3>
-        <p>Skill 写「怎么做」，Hook 负责强制检查：输入时校验脱敏与 CT 期相，每次工具返回后校验<b>证据字段、来源、适用范围</b>，报告提交前逐条核对证据 ID，不依赖大模型自觉。</p>
-        <div class="path"><span class="e">输入检查</span><i>→</i><span class="m">PostToolUse</span><i>→</i><span class="d">Stop 最终核查</span></div>
+        <p>Skill 授以方法，Hook 把守关口。输入、工具返回、报告提交三处<b>强制校验</b>，可信不靠模型自觉。</p>
+        <div class="path"><span class="e">输入</span><i>→</i><span class="m">工具返回</span><i>→</i><span class="d">报告提交</span></div>
       </article>
       <article class="tech">
         <span class="tech-no">02 · 证据管理</span>
         <h3>统一证据表</h3>
-        <p>每条证据记录<b>证据 ID</b>、检测项、来源、方法与适用范围；超出适用范围标 OOD、概率 0.4–0.6 标「不确定」、无工具证据标「LLM 推断」。CT、病理与检验在同一张证据表中汇合、互相比对。</p>
-        <div class="path"><span class="e">RADAR · KEEP</span><i>→</i><span class="m">证据规范</span><i>→</i><span class="d">E-01 录入</span></div>
+        <p>每条证据<b>有 ID、有来源、有边界</b>；越界、存疑、仅凭推断者如实标注。多模态证据同表汇合，彼此印证。</p>
+        <div class="path"><span class="e">模型输出</span><i>→</i><span class="m">证据规范</span><i>→</i><span class="d">E-01 录入</span></div>
       </article>
       <article class="tech">
         <span class="tech-no">03 · 算法创新</span>
         <h3>证据冲突识别与分级判定</h3>
-        <p>证据一致时直接推理；出现不一致时，先排查部位、时间、单位、版本、层级等<b>假冲突</b>；真冲突交独立上下文的判定 Agent，按「正式检测 › 适用范围内 AI › 超出适用范围的 AI › LLM 推断」判定并写三段式理由，判定不了又影响治疗的提交医生。</p>
+        <p>证据一致则径直推理；不一致时先辨<b>真伪</b>，真冲突由独立判定 Agent <b>按证据等级</b>取舍并留下理由，难以裁断且关乎治疗者交医生。</p>
         <div class="path"><span class="e">检测</span><i>→</i><span class="m">判定</span><i>→</i><span class="d">记录 / 提交医生</span></div>
       </article>
     </div>
@@ -1067,15 +1362,23 @@ table.hwtb{width:100%;min-width:900px;table-layout:fixed;border-collapse:collaps
 <section class="section" id="demo">
   <div class="container">
     <div class="section-head reveal">
-      <p class="eyebrow">System walkthrough</p>
+      <p class="eyebrow">Interactive demo</p>
       <h2 class="section-title">同一套流程，三种走向</h2>
-      <p class="section-sub">三个示意病例展示同一套循证流程的不同走向：证据一致时直接推理，出现不一致时识别真伪、判定或交医生。上方的状态条显示当前在运行的 SubAgent，左侧是执行过程，右侧是实时更新的证据表，下方是知识库检索命中；遇到需要医生决定的节点，演示会暂停等你点击。</p>
+      <p class="section-sub">选择病例，查看智能体提出诊疗建议的依据。演示暂停时，请以医生的身份作出选择。</p>
     </div>
-    <div class="tabs reveal" role="tablist" id="tabs"><span class="tab-ink" aria-hidden="true"></span></div>
-    <div class="casebar">
+    <div class="tabs reveal" role="tablist" aria-label="选择演示病例" id="tabs"></div>
+    <div class="casebar" role="tabpanel" id="case-panel">
       <div class="pt" id="patient"></div>
       <div class="ctrl">
-        <select id="speed" aria-label="播放速度"><option value="0.6">慢速</option><option value="1" selected>正常</option><option value="2">2 倍速</option><option value="4">4 倍速</option></select>
+        <fieldset class="speed" id="speed">
+          <legend><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19a10 10 0 1 1 16 0H4ZM12 14l5-6M5 13h1m6-7v1m6 6h1M7 8l1 1"/><circle cx="12" cy="14" r="1.4"/></svg>播放速度</legend>
+          <div class="rates">
+            <label><input type="radio" name="speed" value="0.6"><span>0.6×</span></label>
+            <label><input type="radio" name="speed" value="1" checked><span>1×</span></label>
+            <label><input type="radio" name="speed" value="2"><span>2×</span></label>
+            <label><input type="radio" name="speed" value="4"><span>4×</span></label>
+          </div>
+        </fieldset>
         <button class="btn btn--sm" id="play"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg>开始演示</button>
       </div>
     </div>
@@ -1085,8 +1388,14 @@ table.hwtb{width:100%;min-width:900px;table-layout:fixed;border-collapse:collaps
     <div class="viewer" aria-label="影像与切片阅片区"><div class="vmain" id="vmain"></div><div class="vside"><div class="vsh">本例影像与切片 <span id="vcount"></span></div><div class="vstrip" id="vstrip"></div></div></div>
     <div class="sabar" id="sabar"></div>
     <div class="stage">
-      <div class="pane"><div class="ph">Agent 执行过程 <span id="clock">0 步</span></div><div class="pb" id="log"><div class="idle">点击「开始演示」</div></div></div>
-      <div class="pane"><div class="ph">证据表 <span id="lcount">0 条</span></div><div class="pb" id="ledger"><div class="idle">证据录入后显示在这里</div></div></div>
+      <section class="pane" aria-labelledby="log-title">
+        <div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.4"/><circle cx="6" cy="19" r="2.4"/><path d="M6 7.5v9M12 5h9m-9 7h6m-6 7h9"/></svg><b id="log-title">Agent 执行过程</b><span id="clock">0 步</span></div>
+        <div class="pb" id="log" tabindex="0" aria-label="执行步骤"></div>
+      </section>
+      <section class="pane" aria-labelledby="ledger-title">
+        <div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><b id="ledger-title">证据表</b><span id="lcount">0 条</span></div>
+        <div class="pb" id="ledger" tabindex="0" aria-label="证据记录"></div>
+      </section>
     </div>
     <div class="kbpane"><div class="ph">知识库检索命中 <span id="kcount">指南 · 教科书图文对 · 知识图谱</span></div><div class="kbgrid" id="kbhits"><div class="idle">知识库 SubAgent 检索到的指南段落、教科书图文对与图谱路径显示在这里</div></div></div>
     </div>
@@ -1282,21 +1591,40 @@ const ASK = (q, body, opts) => ({t:"ask", q, body, opts});
 /* 知识库命中：K(类型 gl 指南 / tb 教科书图文对 / kg 知识图谱, 知识证据 ID, 标题, 正文, 出处) */
 const K = (kind, id, title, body, src) => ({t:"kb", kind, id, title, body, src});
 const KP = (...xs) => xs.map((x, i) => i % 2 ? `<span class="ke">—${x}→</span>` : `<span class="kn">${x}</span>`).join("");
-const SIGN = () => [S("sign"), ASK("医生终审", "报告已通过 Stop 最终核查，等待医生审核签发。", [{label:"签发报告", steps:[L("doctor","医生","已审核并签发。",{tone:"ok"})]}]), {t:"report"}];
+const SIGN = () => [S("sign"), ASK("医生终审", "报告已通过最终核查，请审核后签发。", [{label:"签发报告", steps:[L("doctor","医生","已审核并签发。",{tone:"ok"})]}]), {t:"report"}];
 const T = (head, rows) => `<table class="rt"><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
+const SUMM = (sex, age, sub, dl, steps) => {
+  const chip = t => { const m = t.match(/^(.*?)（(.*)）$/); return `<span>${m ? `${m[1]}<small>${m[2]}</small>` : t}</span>`; };
+  return `<div class="csum"><div class="cs-l"><div class="cs-pt"><i class="cs-av">${sex}</i><div><b>${sex} · ${age} 岁</b>${sub ? `<span>${sub}</span>` : ""}</div></div><dl class="cs-dl">${dl.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl></div><div class="cs-r"><p class="cs-h">检查经过</p><ol class="cs-tl">${steps.filter(Boolean).map(([k, ts, w]) => `<li${w ? ' class="w"' : ""}><em>${k}</em><div class="chips">${ts.map(chip).join("")}</div></li>`).join("")}</ol></div></div>`;
+};
 const C = (...ids) => ids.map(i => `<cite>${i}</cite>`).join("");
 const WHO = {
-  hook:["HOOK","#b45309"], main:["主 AGENT","#0f172a"], img:["影像 SUBAGENT","#2452c8"], path:["病理 SUBAGENT","#2452c8"],
-  emr:["病历 SUBAGENT","#2452c8"], kb:["知识库 SUBAGENT","#2452c8"], mol:["分子 SUBAGENT","#2452c8"],
-  ledger:["证据表","#475569"], judge:["判定 AGENT","#d1502b"], rec:["检查推荐 AGENT","#7a4fd0"], doctor:["医生","#d1502b"]
+  hook:"Hook", main:"主智能体", img:"影像", path:"病理", emr:"病历", kb:"知识库",
+  mol:"分子", ledger:"证据表", judge:"判定智能体", rec:"检查推荐", doctor:"医生"
 };
+// 展示用短标题，保留原步骤名称供阶段定位与核查计数使用。
+const actionNames = {
+  "影像 SubAgent":"解读 CT 影像", "病理 SubAgent":"分析病理切片", "病理 SubAgent（补证）":"补充病理证据",
+  "病历 SubAgent":"提取临床资料", "分子 SubAgent":"解读分子检测结果",
+  "知识库 SubAgent":"检索医学依据", "知识库 SubAgent（多步检索）":"检索指南与图谱",
+  "知识库 SubAgent（为判定检索依据）":"检索复核依据", "PostToolUse 证据规范":"核对工具返回的证据",
+  "PostToolUse：退回":"退回工具结果", "输入检查：通过":"输入核查通过",
+  "Stop 最终核查：不通过":"报告核查未通过", "Stop 最终核查：通过":"报告核查通过",
+  "加载 Skill ① 分阶段诊疗 SOP":"加载分阶段诊疗流程", "起草报告（Skill ⑦ 报告规范）":"起草诊疗报告",
+  "检查推荐 Agent（Skill ④ 最小必要检查）":"评估补检需求", "检查推荐 Agent（Skill ④ 七字段）":"拟定补检方案"
+};
+function actionTitle(s){
+  if (s.who==="doctor") return s.tone==="ok"?"报告已签发":"确认下一步方案";
+  if (s.title.startsWith("② 判定 Agent")) return "复核证据分歧";
+  return actionNames[s.title] || s.title.replace(/^[①②③④⑤]\s*/, "");
+}
 
 const CASES = {
 /* ---------------- 病例 A ---------------- */
 colon: {
-  tab:"病例 A　结肠癌", tag:"真冲突可判定 · 假冲突 · 证据缺口",
-  patient:"男，52 岁，便血伴排便习惯改变 2 个月，门诊首诊。<b>首次只上传腹部增强 CT</b>，后续检查由 Agent 按需推荐、医生同意后逐批补充。",
-  focus:["CT 异常才开肠镜活检","免疫组化与病理 AI 对 MMR 的结论相反","同一指标 CEA 出现两个值","结直肠癌必检的 RAS / BRAF 缺失"],
+  id:"A", tab:"结肠癌", tag:"分步补检 · 分歧复核",
+  patient:"男，52 岁", history:"便血伴排便习惯改变 2 个月", scan:"腹部增强 CT",
+  focus:["肠镜活检能明确什么？", "两次 CEA 检测以哪次为准？", "如何看待免疫组化与 AI 的分歧？", "是否补做 RAS / BRAF 检测？"],
   meta:[["报告编号","DX-2026-A017"],["患者","男 · 52 岁 · ID P-0417（示意）"],["申请科室","胃肠外科"],["资料","CT → 活检 · IHC · CEA → RAS/BRAF"]],
   imgs:{
     ct:{src:"assets/a-ct.jpg", kind:"CT", short:"增强 CT · 门脉期", title:"腹部增强 CT · 门脉期 · 轴位", meta:"W 400 / L 40 · 5 mm", credit:"Hellerhoff · CC BY-SA 4.0"},
@@ -1408,22 +1736,25 @@ colon: {
     S("draft"),
     L("main","起草报告（Skill ⑦ 报告规范）","每条结论引用证据 ID，附关键影像与切片标注图、「冲突说明」区块。"),
     S("stop"),
-    L("hook","Stop 最终核查：不通过","结论「区域淋巴结转移（cN1）」<b>没有可用证据</b>（E-02 为不确定）→ 退回主 Agent",{tone:"bad",tool:{name:"final_check",args:{report:"draft-v1"},result:{passed:false,issues:[{claim:"区域淋巴结转移 cN1",reason:"仅有不确定证据 E-02"}]}}}),
+    L("hook","Stop 最终核查：不通过","E-02 仅提示淋巴结肿大，<b>不足以判断转移</b>。已退回主智能体修订 cN1 结论。",{tone:"bad",tool:{name:"final_check",args:{report:"draft-v1"},result:{passed:false,issues:[{claim:"区域淋巴结转移 cN1",reason:"仅有不确定证据 E-02"}]}}}),
     S("draft"),
-    L("main","修改报告","改为「肠系膜淋巴结性质待定（E-02，不确定）」，N 分期写「待定」。"),
+    L("main","修改报告","根据 E-02，将肠系膜淋巴结性质和 N 分期均标为「待定」。"),
     S("stop"),
-    L("hook","Stop 最终核查：通过","每条结论均有证据 ID 或已标 LLM 推断 ✓　冲突已判定 ✓　必检项已处理 ✓",{tone:"ok"}),
+    L("hook","Stop 最终核查：通过","结论已注明证据编号或标为模型推断。已记录分歧判定及必检项处理结果。",{tone:"ok"}),
     ...SIGN()
   ],
   report: c => ({
     title:"结构化诊疗报告 · 病例 A",
     figs:[["ct","腹部增强 CT 门脉期：升结肠肿块（红框，E-01），肠系膜淋巴结性质待定（黄圈，E-02）"],["he","肠镜活检 H&E：AI 癌概率热图，腺癌区域（E-03）；MSI 预测越出适用范围（E-04，未采信）"],["mlh1","IHC MLH1：肿瘤细胞核阴性、间质内对照阳性，判读为 dMMR（E-05，采信）"]],
     sec:[
-      ["临床摘要", `男，52 岁。主诉：便血伴排便习惯改变 2 个月，门诊首诊。<br>首诊资料：腹部增强 CT（门脉期）。CT 异常后按需补充：结肠镜活检 + 病理（含免疫组化）、CEA ×2（含外院）${c.ras ? "；病理确诊后补充 RAS / BRAF 检测" : ""}。`],
+      ["临床摘要", SUMM("男", 52, "门诊首诊", [["主诉","便血伴排便习惯改变 2 个月"]], [
+        ["首诊资料",["腹部增强 CT（门脉期）"]],
+        ["CT 异常后按需补充",["结肠镜活检 + 病理（含免疫组化）","CEA ×2（含外院）"]],
+        c.ras && ["病理确诊后补充",["RAS / BRAF 检测"]]])],
       ["影像学发现", T(["部位","所见","模型输出","证据"],[
         ["升结肠","肠壁不规则增厚伴软组织肿块，强化不均（图 1）","p = 0.91，倾向恶性",C("E-01")],
         ["肠系膜","淋巴结肿大","p = 0.52，<b>不确定</b>",C("E-02")],
-        ["肝脏","未见占位","p = 0.04","—"]]) + `<p class="imp"><b>印象：</b>升结肠占位，<b>倾向</b>恶性；区域淋巴结性质待定；腹部范围内未见远处转移征象。</p>`],
+        ["肝脏","未见占位","p = 0.04","—"]]) + `<p class="imp"><b>印象</b>升结肠占位，<b>倾向</b>恶性；区域淋巴结性质待定；腹部范围内未见远处转移征象。</p>`],
       ["病理学发现", `肠镜活检：<b>腺癌，中分化</b>（病理确诊）。腺管结构不规则、背靠背排列，间质促纤维增生（图 2）${C("E-03")}` + T(["免疫组化","结果","判读","证据"],[
         ["MLH1","肿瘤细胞核<b>缺失</b>（内对照阳性，图 3）","dMMR；与教科书典型图一致",C("E-05","K-03")],
         ["PMS2","<b>缺失</b>","dMMR",C("E-05")],
@@ -1436,8 +1767,8 @@ colon: {
         ["T","待评估（需结合 CT 浸润深度或术后病理）","E-01 仅提示肿块"],
         ["N","<b>待定</b>","E-02 不确定（Stop 最终核查退回后修订）"],
         ["M","腹部未见转移；胸部未评估","建议补充胸部 CT"]]) + `<p class="imp">资料不足以给出完整 TNM 分期，报告不做推断。</p>`],
-      ["综合诊断意见", `<ol><li>升结肠腺癌，中分化（病理确诊）${C("E-03")}</li><li>错配修复缺陷（dMMR）${C("E-05","R-02")}；Lynch 综合征<b>可能</b>，待胚系检测${C("E-09")}</li><li>分子分型：${c.ras ? `RAS / BRAF 野生型${C("E-10")}` : `RAS / BRAF <b>未检测</b>（医生记录偏离）${C("D-01")}`}</li><li>区域淋巴结性质待定，分期待进一步评估${C("E-02")}</li></ol>`],
-      ["证据冲突说明", `<ol><li><b>MMR</b>：IHC = dMMR vs 病理 AI = MSS（超出适用范围）→ 采信 IHC${C("R-02")}；提示 Lynch 综合征可能，建议胚系检测；<b>需医生确认</b>。</li><li><b>CEA</b>：两次检测时间不同，属假冲突；两值并存，按最新值 12.1 ng/mL 评估${C("R-01")}。</li></ol>`, "conf"],
+      ["综合诊断意见", `<ol><li><mark>升结肠腺癌，中分化</mark>（病理确诊）${C("E-03")}</li><li><mark>错配修复缺陷（dMMR）</mark>${C("E-05","R-02")}；Lynch 综合征<b>可能</b>，待胚系检测${C("E-09")}</li><li>分子分型：${c.ras ? `<mark>RAS / BRAF 野生型</mark>${C("E-10")}` : `RAS / BRAF <b>未检测</b>（医生记录偏离）${C("D-01")}`}</li><li>区域淋巴结性质待定，<mark>分期待进一步评估</mark>${C("E-02")}</li></ol>`],
+      ["证据冲突说明", `<ol><li><b>MMR</b>：IHC = dMMR vs 病理 AI = MSS（超出适用范围）→ <mark>采信 IHC</mark>${C("R-02")}；提示 Lynch 综合征可能，建议胚系检测；<b>需医生确认</b>。</li><li><b>CEA</b>：两次检测时间不同，<mark>属假冲突</mark>；两值并存，按最新值 12.1 ng/mL 评估${C("R-01")}。</li></ol>`, "conf"],
       ["检查与控费", T(["批次","检查","开具理由","结果"],[
         ["① 首诊","腹部增强 CT","—","升结肠占位（E-01）"],
         ["② CT 异常","结肠镜活检 + IHC、CEA","需要组织学确诊","腺癌、dMMR（E-03 / E-05）"],
@@ -1454,9 +1785,9 @@ colon: {
 
 /* ---------------- 病例 B ---------------- */
 liver: {
-  tab:"病例 B　肝占位", tag:"证据一致 · 层级校验 · 提前结束控费",
-  patient:"男，61 岁，慢性乙肝病史 20 年，体检超声发现肝占位。<b>首次只上传腹部多期增强 CT</b>，后续检查按需补充。",
-  focus:["CT 典型后只补一项抽血","病历写「肝癌」，影像链接到「肝细胞癌」","证据已充分时不再推荐穿刺"],
+  id:"B", tab:"肝占位", tag:"证据充分 · 适时早停",
+  patient:"男，61 岁", history:"慢性乙肝病史 20 年，体检超声发现肝占位", scan:"多期增强 CT",
+  focus:["本例适用 LI-RADS 分级吗？", "两期 CT 如何支持诊断？", "病史与 AFP 能提供哪些线索？", "本例为何暂不建议肝穿刺？"],
   meta:[["报告编号","DX-2026-B052"],["患者","男 · 61 岁 · ID P-0533（示意）"],["申请科室","肝胆外科"],["资料","增强 CT → AFP · 既往病历"]],
   imgs:{
     art:{src:"assets/b-art.jpg", kind:"CT", short:"增强 CT · 动脉期", title:"腹部增强 CT · 动脉期 · 轴位", meta:"W 350 / L 50", credit:"Guite, Hinshaw & Lee · CC BY 3.0"},
@@ -1515,14 +1846,16 @@ liver: {
     S("draft"),
     L("main","起草报告（Skill ⑦ 报告规范）","注明「诊断依据已充分」，附动脉期 / 门脉期对照标注图，鉴别诊断写明排除理由。"),
     S("stop"),
-    L("hook","Stop 最终核查：通过","每条结论均有证据 ID ✓　无未处理冲突 ✓",{tone:"ok"}),
+    L("hook","Stop 最终核查：通过","每条结论均已关联证据编号，无待处理的分歧。",{tone:"ok"}),
     ...SIGN()
   ],
   report: () => ({
     title:"结构化诊疗报告 · 病例 B",
     figs:[["art","动脉期：肝右叶 S7 占位非环形高强化（E-01）"],["pv","门脉期：同一病灶廓清（E-02），背景肝硬化（E-03）"]],
     sec:[
-      ["临床摘要","男，61 岁。慢性乙型肝炎 20 年，体检超声发现肝占位。既往病历：「肝癌待排」。<br>首诊资料：多期增强 CT（动脉期 / 门脉期 / 延迟期）。CT 异常后只补充：AFP（抽血）、调取既往病历。"],
+      ["临床摘要", SUMM("男", 61, "体检发现", [["病史","慢性乙型肝炎 20 年"],["发现","体检超声发现肝占位"],["既往病历","「肝癌待排」"]], [
+        ["首诊资料",["多期增强 CT（动脉期 / 门脉期 / 延迟期）"]],
+        ["CT 异常后只补充",["AFP（抽血）","调取既往病历"]]])],
       ["影像学发现", T(["部位","所见","模型输出","证据"],[
         ["肝右叶 S7","4.2 cm 占位，动脉期<b>非环形</b>高强化（图 1）","p = 0.93",C("E-01")],
         ["同一病灶","门脉期<b>廓清</b>（图 2）","p = 0.88",C("E-02")],
@@ -1531,9 +1864,9 @@ liver: {
         ["病灶大小","4.2 cm（≥ 2 cm）","✓"],
         ["动脉期非环形高强化","有","✓"],
         ["非周边廓清","有","✓"],
-        ["包膜强化","延迟期未评估","—"]]) + `<p class="imp"><b>判读：</b>LR-5（确定为肝细胞癌）${C("E-06","K-02")}，适用前提：肝硬化 / 慢性乙肝高危人群 ✓</p>`],
+        ["包膜强化","延迟期未评估","—"]]) + `<p class="imp"><b>判读</b>LR-5（确定为肝细胞癌）${C("E-06","K-02")}，适用前提：肝硬化 / 慢性乙肝高危人群 ✓</p>`],
       ["实验室检查", T(["项目","结果","参考范围","证据"],[["AFP","<b>860 ng/mL ↑</b>","＜ 20 ng/mL",C("E-04")]])],
-      ["综合诊断意见",`<ol><li>肝右叶 S7 肝细胞癌（<b>临床诊断</b>，LI-RADS LR-5）${C("E-06")}；AFP 显著升高佐证${C("E-04")}</li><li>乙肝相关肝硬化${C("E-03")}</li></ol>`],
+      ["综合诊断意见",`<ol><li><mark>肝右叶 S7 肝细胞癌</mark>（<b>临床诊断</b>，LI-RADS LR-5）${C("E-06")}；AFP 显著升高佐证${C("E-04")}</li><li><mark>乙肝相关肝硬化</mark>${C("E-03")}</li></ol>`],
       ["鉴别诊断", T(["候选","鉴别要点","结论"],[
         ["肝内胆管癌","典型为环形强化、延迟期渐进强化；本例非环形强化且 AFP 明显升高","不支持" + C("K-01")],
         ["肝血管瘤","典型为周边结节样强化、向心性填充、无廓清；本例有廓清","不支持"]])],
@@ -1552,9 +1885,9 @@ liver: {
 
 /* ---------------- 病例 C ---------------- */
 pancreas: {
-  tab:"病例 C　胰腺占位", tag:"真冲突无法判定 → 提交医生",
-  patient:"女，66 岁，上腹痛伴消瘦 3 个月。<b>首次只上传腹部增强 CT</b>，后续检查按需补充。",
-  focus:["CT 异常才开 EUS 穿刺","CT 倾向胰腺癌，活检却未见癌","冲突双方都不足以压倒对方","结论直接决定是否手术"],
+  id:"C", tab:"胰腺占位", tag:"证据不足 · 医生决策",
+  patient:"女，66 岁", history:"上腹痛伴消瘦 3 个月", scan:"腹部增强 CT",
+  focus:["哪些影像表现提示胰腺病变？", "首次活检能否排除恶性？", "取材量如何影响病理判断？", "再次取材还是先请多学科会诊？"],
   meta:[["报告编号","DX-2026-C009"],["患者","女 · 66 岁 · ID P-0291（示意）"],["申请科室","消化内科"],["资料","增强 CT → CA19-9 · EUS-FNA"]],
   imgs:{
     ct:{src:"assets/c-ct.jpg", kind:"CT", short:"增强 CT · 门脉期", title:"腹部增强 CT · 门脉期 · 轴位", meta:"W 400 / L 40", credit:"Hellerhoff · CC BY-SA 3.0"},
@@ -1636,14 +1969,17 @@ pancreas: {
     S("draft"),
     L("main","起草报告（Skill ⑦ 报告规范）","冲突说明区块写明冲突点、判定过程与医生决定，附 CT 与活检标注图。"),
     S("stop"),
-    L("hook","Stop 最终核查：通过","每条结论有证据 ID ✓　冲突已有结论或已提交医生 ✓",{tone:"ok"}),
+    L("hook","Stop 最终核查：通过","每条结论均已关联证据编号。分歧已解决或提交医生复核。",{tone:"ok"}),
     ...SIGN()
   ],
   report: c => ({
     title:"结构化诊疗报告 · 病例 C",
     figs:[["ct","增强 CT：胰体尾低密度占位（E-01），远端胰管扩张（E-02）"],["fnb","重复 EUS-FNB 细胞学：多处见癌细胞团（E-05），与 CT 一致"]],
     sec:[
-      ["临床摘要",`女，66 岁。主诉：上腹痛伴消瘦 3 个月。<br>首诊资料：腹部增强 CT（胰腺期 + 门脉期）。CT 异常后按需补充：EUS-FNA 活检、CA19-9${c.rebiopsy ? "；冲突提交医生后，医生决定补充重复 EUS-FNB 多点取材 ×3" : ""}。`],
+      ["临床摘要", SUMM("女", 66, "", [["主诉","上腹痛伴消瘦 3 个月"]], [
+        ["首诊资料",["腹部增强 CT（胰腺期 + 门脉期）"]],
+        ["CT 异常后按需补充",["EUS-FNA 活检","CA19-9"]],
+        c.rebiopsy && ["冲突提交医生后，医生决定补充",["重复 EUS-FNB 多点取材 ×3"], 1]])],
       ["影像学发现", T(["部位","所见","模型输出","证据"],[
         ["胰体尾","3.1 cm 低密度占位，边界不清（图 1）","p = 0.86，倾向导管腺癌",C("E-01")],
         ["胰管","病灶远端胰管扩张","p = 0.84",C("E-02")]])],
@@ -1656,8 +1992,8 @@ pancreas: {
         ["肿块型慢性胰腺炎","首次活检见纤维化伴慢性炎",c.rebiopsy ? "FNB 已见癌，排除" : "CA19-9 明显升高不典型"],
         ["自身免疫性胰腺炎","—",c.rebiopsy ? "FNB 已见癌，排除" : "血清 IgG4 未检测"]]) + `<p class="imp">鉴别候选来自知识图谱${C("K-01")}；CT 与导管腺癌教科书典型图更相似${C("K-02")}。</p>`],
       ["综合诊断意见", c.rebiopsy
-        ? `<ol><li>胰体尾导管腺癌，中分化（<b>病理确诊</b>）${C("E-05")}</li><li>CA19-9 升高${C("E-04")}</li><li>可切除性待评估</li></ol>`
-        : `<b>诊断待定</b>：胰腺导管腺癌与肿块型胰腺炎待鉴别${C("R-01","D-01")}，需 MDT 决定。`],
+        ? `<ol><li><mark>胰体尾导管腺癌，中分化</mark>（<b>病理确诊</b>）${C("E-05")}</li><li>CA19-9 升高${C("E-04")}</li><li><mark>可切除性待评估</mark></li></ol>`
+        : `<b>诊断待定</b>：<mark>胰腺导管腺癌与肿块型胰腺炎待鉴别</mark>${C("R-01","D-01")}，需 MDT 决定。`],
       ["证据冲突说明", c.rebiopsy
         ? `CT 倾向导管腺癌 vs 首次活检未见癌 → 判定 Agent 无法判定，<b>已提交医生</b>${C("R-01")}；医生选择重复多点取材，新证据与 CT 一致，冲突解除（取样部位不同）。`
         : `CT 倾向导管腺癌 vs 活检未见癌（组织量少）→ 无法判定，<b>已提交医生</b>${C("R-01")}；医生提交 MDT${C("D-01")}。`, "conf"],
@@ -1684,7 +2020,7 @@ const KBT = {gl:"指南", tb:"教科书图文对", kg:"知识图谱"};
 const TBIMG = `<svg viewBox="0 0 54 42"><rect width="54" height="42" fill="#2a2f2c"/><ellipse cx="27" cy="21" rx="20" ry="15" fill="#5b625d"/><ellipse cx="22" cy="19" rx="7" ry="6" fill="#8a918b"/><circle cx="33" cy="24" r="4" fill="#c9cec6"/><rect x="3" y="3" width="14" height="4" rx="1" fill="#0f766e"/></svg>`;
 let cur = "colon", runId = 0, ledger = [], ctx = {}, nSteps = 0, visited = new Set(), railOn = null, railWarn = false;
 let vlist = [], vcur = null, vmarks = {}, vbad = new Set(), vwarn = new Set();
-const spd = () => parseFloat($("#speed").value);
+const spd = () => parseFloat($("#speed input:checked").value);
 
 /* ---------- 阅片区 ---------- */
 function heatHTML(anim){
@@ -1726,7 +2062,11 @@ const OST = {done:["done","✓"], todo:["todo","→ 已推荐 ·"], skip:["skip"
 function renderOrders(){
   const el = $("#orders"); if (!el) return;
   const o = ctx.orders || [];
-  el.innerHTML = `<span class="ol">检查路径</span>${o.length ? o.map(x => `<span class="od ${OST[x.st][0]}">${OST[x.st][1]} ${x.t}</span>`).join("") : `<span class="oh">首诊只看 CT；CT 异常才按需开具下一步检查</span>`}`;
+  const arrow = '<svg viewBox="0 0 36 12" aria-hidden="true"><path d="M1 6H34M29 1l5 5-5 5"/></svg>';
+  const path = o.length
+    ? `<div class="fi">${o.map(x => `<span class="od ${OST[x.st][0]}">${OST[x.st][1]} ${x.t}</span>`).join("")}</div>`
+    : `<div class="check-route"><strong>${CASES[cur].scan}</strong>${arrow}<span>智能体建议</span>${arrow}<span>医生确认</span></div>`;
+  el.innerHTML = caseLabel("route","检查路径") + path;
 }
 function railFor(s){
   if (s.t === "stage") return s.id;
@@ -1742,24 +2082,56 @@ function setRail(id, warn){
   if (id) { if (railOn) visited.add(railOn); railOn = id; railWarn = !!warn; }
   $("#rail").innerHTML = RAIL.map(([k, n]) => `<div class="rs ${k===railOn?"on":""} ${k===railOn&&railWarn?"warn":""} ${visited.has(k)&&k!==railOn?"done":""}"><i></i>${n}</div>`).join("");
 }
+const organArt = {
+  colon: `<path fill="currentColor" fill-opacity=".12" d="M19 58C12 60 8 54 10 48Q6 44 9 38Q6 33 10 28C6 21 10 13 17 13Q20 8 27 12Q33 9 38 14Q44 12 49 16Q55 13 60 15Q65 11 71 13Q78 9 82 15C89 17 89 25 86 30Q90 36 86 41Q89 46 85 50C87 58 82 63 75 63Q70 68 63 65Q58 69 53 66Q49 67 51 74H40C37 66 40 56 49 55Q54 51 60 54Q65 50 69 52Q74 52 73 48Q70 44 73 39Q70 34 73 28Q67 26 64 29Q59 32 54 30Q49 34 44 30Q38 32 34 28Q29 30 25 26Q21 29 24 33Q27 38 23 42C27 51 25 55 19 58Z"/>
+  <path d="M15 57Q16 65 10 67M24 47Q31 48 32 44M24 52Q35 53 37 46M10 28l5 1m-6 9 5-1m-4 11 4-2m10-13-4 1m3 8-4-1m8-29-2 5m13-3-2 5m13-3v5m11-6 1 5m10-7 2 5m-39 10 1-4m9 6 1-4m9 4v-4m10 3-2-4m11 3 3-4m10 6-4 1m4 10-4-1m3 10-5-2m-7-9 4 1m-4 8 4 1m-2 14-3-4m-9 6 1-4m-4-7 1 3m-12-2 1 3m3 8 1-4"/>
+  <path opacity=".55" stroke-width="1.4" d="M17 49C15 41 16 33 16 25S23 17 33 20S47 26 61 22S81 20 80 28V48Q81 58 66 58T46 63"/> `,
+  liver: `<path fill="currentColor" fill-opacity=".12" d="M7 55Q6 40 12 29C17 18 32 13 44 14C53 14 55 17 62 17Q83 17 90 21C92 27 87 33 80 37Q70 43 62 44L54 50Q47 56 39 54C31 56 23 64 13 65Q7 65 7 55Z"/>
+  <path d="M56 17C50 28 58 35 48 43Q45 47 45 54M54 50Q57 44 62 44M38 55C36 62 44 65 48 59Q50 56 50 53M53 33Q57 39 62 37"/>
+  <path opacity=".66" d="M14 43Q15 27 29 23M32 22l3-1M63 23Q75 22 82 25M17 58C28 54 34 46 41 47" />`,
+  pancreas: `<path fill="currentColor" fill-opacity=".12" d="M18 34Q20 27 27 29Q32 22 39 26Q44 21 50 24Q54 18 61 20Q66 15 71 17Q79 10 84 16Q92 16 89 24Q92 31 85 34Q83 40 76 39Q72 44 65 42Q60 47 54 44Q48 50 42 47Q38 49 38 56Q38 64 31 63Q27 69 21 65Q14 66 13 60Q7 57 11 50Q6 45 12 41Q11 35 18 34Z"/>
+  <path d="M20 56C22 42 27 39 40 37S69 33 82 23M27 41l-2-6m9 3 2-6m10 4-1-6m15 3-2-6m12 2 1-6M22 49l7 5m0-14 5 5m16-9 4 4m12-9 5 4M27 29l2 3m10-6v3m11-5 2 3m9-7 2 3m8-6 2 2M42 47l-2-3m25-2-1-4m12 1-1-4M18 34l2 4m-8 3 4 1m-5 8 4-1m-2 11 4-2m4 7 2-4m8 2-1-4"/>
+  <path opacity=".55" d="M9 32C-1 44 1 69 19 72Q35 76 43 62T61 51"/> `
+};
+const rowIcons = {
+  profile:'<circle cx="12" cy="7.5" r="4"/><path d="M4.5 21v-1a7.5 5.5 0 0 1 15 0v1"/>',
+  focus:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/>',
+  route:'<circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 6H17a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h9.5"/>'
+};
+function caseLabel(icon,label){
+  return `<span class="ol"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">${rowIcons[icon]}</svg>${label}</span>`;
+}
 function renderTabs(){
   const box = $("#tabs");
-  box.querySelectorAll(".tab").forEach(t => t.remove());
-  Object.entries(CASES).forEach(([k, c]) => {
-    const b = document.createElement("button"); b.className = "tab" + (k === cur ? " is-active" : ""); b.dataset.k = k;
-    b.innerHTML = `${c.tab}<small>${c.tag}</small>`; b.onclick = () => { if (k !== cur) { cur = k; reset(); } };
-    box.insertBefore(b, box.querySelector(".tab-ink"));
-  });
-  moveInk();
+  if (!box.childElementCount) {
+    Object.entries(CASES).forEach(([k, c]) => {
+      const b = document.createElement("button");
+      b.className = "tab"; b.dataset.k = k; b.id = "case-" + k;
+      b.setAttribute("role","tab"); b.setAttribute("aria-controls","case-panel");
+      b.innerHTML = `<span class="tab-copy"><span class="case-id">病例 ${c.id}</span><strong>${c.tab}</strong><small>${c.tag}</small></span>
+        <svg class="organ" viewBox="0 0 96 84" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${organArt[k]}</svg>`;
+      b.onclick = () => { if (k !== cur) { cur = k; reset(); } };
+      box.append(b);
+    });
+    box.onkeydown = e => {
+      const tabs = [...box.children], i = tabs.indexOf(e.target);
+      const target = {ArrowLeft:(i+tabs.length-1)%tabs.length,ArrowRight:(i+1)%tabs.length,Home:0,End:tabs.length-1}[e.key];
+      if (target === undefined) return;
+      e.preventDefault(); tabs[target].focus(); tabs[target].click();
+    };
+  }
+  for(const b of box.children){
+    const selected = b.dataset.k === cur;
+    b.classList.toggle("is-active",selected);
+    b.setAttribute("aria-selected",String(selected));
+    b.tabIndex = selected ? 0 : -1;
+  }
+  $("#case-panel").setAttribute("aria-labelledby","case-"+cur);
   const c = CASES[cur];
-  $("#patient").innerHTML = `<b>示意病例：</b>${c.patient}<div class="focus">${c.focus.map(f => `<span>${f}</span>`).join("")}</div><div class="orders" id="orders"></div>`;
+  $("#patient").innerHTML = `<div class="prow">${caseLabel("profile","模拟病例")}<div class="history"><strong>${c.patient}</strong><span>${c.history}</span></div></div>
+    <div class="prow focus">${caseLabel("focus","关键问题")}<ol>${c.focus.map((f,i) => `<li><span class="ordinal" aria-hidden="true">${String(i+1).padStart(2,"0")}</span>${f}</li>`).join("")}</ol></div>
+    <div class="prow orders" id="orders"></div>`;
 }
-function moveInk(){
-  const t = $("#tabs .tab.is-active"), ink = $(".tab-ink"); if (!t) return;
-  ink.style.width = t.offsetWidth + "px"; ink.style.transform = `translateX(${t.offsetLeft}px)`;
-}
-addEventListener("resize", moveInk);
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveInk);
 
 function renderSabar(){
   $("#sabar").innerHTML = `<b>SubAgent 运行状态</b>${SUBS.map(([k, n, cls]) => { const c = ctx.sub[k] || 0, ev = ctx.subEv[k] || 0;
@@ -1771,19 +2143,45 @@ function reset(){
   renderTabs(); renderOrders(); setRail(null); renderStrip(); renderViewer(null); renderSabar();
   $("#kbhits").innerHTML = `<div class="idle">知识库 SubAgent 检索到的指南段落、教科书图文对与图谱路径显示在这里</div>`;
   $("#kcount").textContent = "指南 · 教科书图文对 · 知识图谱";
-  $("#log").innerHTML = `<div class="idle">点击「开始演示」</div>`;
-  $("#ledger").innerHTML = `<div class="idle">证据录入后显示在这里</div>`;
+  $("#log").innerHTML = `<div class="empty"><svg viewBox="0 0 88 66" aria-hidden="true">
+    <ellipse fill="#f2f6ff" stroke="none" cx="44" cy="33" rx="36" ry="27"/>
+    <path d="M24 15v36" stroke="#abc3ef"/><g fill="white"><circle cx="24" cy="15" r="5"/><circle cx="24" cy="33" r="5"/><circle cx="24" cy="51" r="5"/></g>
+    <path d="M37 15h25m-25 18h15M37 51h25" stroke="#8daee9" stroke-width="3"/>
+    <circle cx="66" cy="33" r="11" fill="#e2ebff"/><path d="M64 29v8l6-4z" fill="#6386ce"/>
+  </svg>开始演示后，逐步显示执行记录</div>`;
+  $("#ledger").innerHTML = `<div class="empty"><svg viewBox="0 0 88 66" aria-hidden="true">
+    <ellipse fill="#f2f6ff" stroke="none" cx="44" cy="33" rx="36" ry="27"/>
+    <rect x="20" y="14" width="37" height="43" rx="4" fill="#e5edff" transform="rotate(-9 38 36)"/>
+    <rect x="30" y="8" width="38" height="47" rx="4" fill="white"/>
+    <path d="M38 18h16m-16 9h21m-21 8h12m-12 8h8" stroke="#8daee9" stroke-width="2.4"/>
+    <circle cx="62" cy="45" r="10" fill="#e2ebff"/><path d="m58 45 3 3 6-7"/>
+  </svg>录入后可查看证据来源与状态</div>`;
   $("#report").innerHTML = ""; $("#clock").textContent = "0 步"; $("#lcount").textContent = "0 条";
   $("#play").lastChild.textContent = "开始演示";
 }
 function wait(ms, my){ return new Promise((res, rej) => setTimeout(() => my === runId ? res() : rej("stop"), ms / spd())); }
-function push(html){ const box = $("#log"), d = document.createElement("div"); d.innerHTML = html; const el = d.firstElementChild; box.appendChild(el); box.scrollTop = box.scrollHeight; return el; }
+function push(html){
+  const box = $("#log");
+  box.insertAdjacentHTML("beforeend",html);
+  box.scrollTop = box.scrollHeight;
+  return box.lastElementChild;
+}
 function renderLedger(flashId){
+  const box = $("#ledger");
   $("#lcount").textContent = ledger.length + " 条";
-  $("#ledger").innerHTML = `<table class="led"><tr><th>ID</th><th>检测项</th><th>证据内容</th><th>类型</th><th>状态</th></tr>${
-    ledger.map(e => `<tr class="${e.id===flashId?"flash":""}" id="row-${e.id}"><td class="id">${e.id}</td><td class="nd">${e.node}</td><td>${esc(e.txt)}<div class="src">${esc(e.src)}</div></td><td class="${TYC[e.type]||""}">${e.type}</td><td><span class="bd ${STC[e.st]||"s-in"}">${e.st}</span></td></tr>`).join("")}</table>`;
+  box.innerHTML = `<table class="led" aria-label="病例证据"><thead><tr><th scope="col">检测项</th><th scope="col">证据及来源</th><th scope="col">状态</th></tr></thead><tbody>${ledger.map(e => `
+    <tr class="${e.id===flashId?"flash":""} ${e.id.startsWith("K-")?"knowledge":""}" id="row-${e.id}">
+      <td class="item"><span class="nd">${esc(e.node)}</span><span class="id">${esc(e.id)}</span></td>
+      <td class="finding">${esc(e.txt)}<div class="src"><span class="kind ${TYC[e.type]||""}">${esc(e.type)}</span>${esc(e.src)}</div></td>
+      <td class="state"><span class="bd ${STC[e.st]||"s-in"}">${esc(e.st)}</span></td>
+    </tr>`).join("")}</tbody></table>`;
   const row = document.getElementById("row-" + flashId);
-  if (row) { const b = $("#ledger"); b.scrollTop = row.offsetTop - b.clientHeight / 2; }
+  if(row){
+    const head = box.querySelector("thead").offsetHeight;
+    const y = row.getBoundingClientRect().top-box.getBoundingClientRect().top;
+    if(y<head || y+row.offsetHeight>box.clientHeight)
+      box.scrollTop += y-(box.clientHeight+head-row.offsetHeight)/2;
+  }
 }
 function reportHTML(r){
   const c = CASES[cur];
@@ -1793,8 +2191,7 @@ function reportHTML(r){
   const ev = ledger.filter(e => /^E-/.test(e.id)).length, rr = ledger.filter(e => /^R-/.test(e.id)).length, dd = ledger.filter(e => /^D-/.test(e.id)).length;
   const now = new Date(), pad = n => String(n).padStart(2, "0");
   const ts = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
-  const trace = `<div class="trace">
-    <span><b>${ev}</b>条患者证据</span><span><b>${kk}</b>条知识证据</span><span><b>${rr}</b>条判定记录</span>${dd ? `<span><b>${dd}</b>条医生决定</span>` : ""}
+  const trace = `<div class="tnum"><span><b>${ev}</b>患者证据</span><span><b>${kk}</b>知识证据</span><span><b>${rr}</b>判定记录</span>${dd ? `<span><b>${dd}</b>医生决定</span>` : ""}</div><div class="trace">
     <span class="bd s-ok">采信 ${cnt("采信")}</span><span class="bd s-off">未采信 ${cnt("未采信")}</span>
     <span class="bd s-warn">不确定 / 待确认 ${cnt("不确定") + cnt("待确认") + cnt("待定")}</span>
     <span class="bd s-in">LLM 推断 ${ledger.filter(e => e.type === "LLM 推断").length}</span>
@@ -1805,7 +2202,7 @@ function reportHTML(r){
   const KEY = ["综合诊断意见","证据冲突说明","免责声明"];
   const tabs = r.sec.filter(x => !KEY.includes(x[0]));
   return `<div class="report rcard">
-    <div class="rh"><h4>${r.title}</h4><span>每条结论引用证据 ID</span><span class="stamp">医生已签发</span></div>
+    <div class="rh"><div><h4>${r.title}</h4><span>每条结论均引用证据 ID，点击可查看来源</span></div><svg class="seal" viewBox="0 0 140 140" role="img" aria-label="医生签发印章"><defs><path id="sealArc" d="M70,70 m-47,0 a47,47 0 1,1 94,0"/><filter id="sealRough"><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.7 1.3"/><feComposite in="SourceGraphic" operator="in"/></filter></defs><g filter="url(#sealRough)" fill="#c8202a" stroke="#c8202a"><circle cx="70" cy="70" r="64" fill="none" stroke-width="4"/><circle cx="70" cy="70" r="58" fill="none" stroke-width="1.2"/><text font-size="13.5" font-weight="800" letter-spacing="3" stroke="none"><textPath href="#sealArc" startOffset="50%" text-anchor="middle">腹部肿瘤诊断中心</textPath></text><path stroke="none" d="M70,52 l4.1,8.4 9.2,1.3 -6.7,6.5 1.6,9.2 -8.2,-4.3 -8.2,4.3 1.6,-9.2 -6.7,-6.5 9.2,-1.3z" transform="translate(0,-6)"/><text x="70" y="96" font-size="19" font-weight="900" text-anchor="middle" letter-spacing="2" stroke="none">医生签发</text><text x="70" y="113" font-size="8.5" font-weight="700" text-anchor="middle" letter-spacing="1" stroke="none">${ts.slice(0,10)}</text></g></svg></div>
     <div class="rmeta">${c.meta.map(([k, v]) => `<div><span>${k}</span>${v}</div>`).join("")}</div>
     ${figs.length ? `<div class="rfigs">${figs.map(([k, cap], i) => `<figure class="rfig"><div class="rfw">${vimgHTML(k)}</div><figcaption><b>图 ${i + 1}</b>　${cap}<small>${c.imgs[k].credit}</small></figcaption></figure>`).join("")}</div>` : ""}
     <div class="rsum">
@@ -1818,7 +2215,7 @@ function reportHTML(r){
       ${tabs.map(([h, bd], i) => `<div class="rpanel" data-i="${i}" ${i ? "hidden" : ""}>${bd}</div>`).join("")}
     </div>
     <div class="rsign"><div><span>报告生成</span>腹部肿瘤诊断 Agent（示意版本）</div><div><span>审核签发</span>主治医师（示意）</div><div><span>签发时间</span>${ts}</div></div>
-    <p class="rfoot">${pick("免责声明")}</p>
+    <p class="rfoot"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5"/><path d="M8 7v4.2M8 4.8v.2"/></svg>${pick("免责声明")}</p>
   </div>`;
 }
 async function exec(s, my){
@@ -1846,12 +2243,16 @@ async function exec(s, my){
       await wait(s.marks || s.block ? 650 : 350, my); break;
     }
     case "log": {
-      const [label, color] = WHO[s.who];
+      const label = s.who==="hook" && s.title.startsWith("Stop") ? "Stop Hook" : WHO[s.who];
       const body = typeof s.body === "function" ? s.body(ctx) : s.body;
       const hw = s.tool ? hwFor(s.tool.name) : "";
-      const tool = s.tool ? `<details><summary>${esc(s.tool.name)}${hw ? `<span class="hw-tag" title="对应的华为云服务，见「分工 · 知识库」板块中的「基于智果 AgentArts 构建」">${hw}</span>` : ""} · 展开参数与返回</summary><pre>参数 ${esc(JSON.stringify(s.tool.args,null,2))}</pre><pre>返回 ${esc(JSON.stringify(s.tool.result,null,2))}</pre></details>` : "";
-      push(`<div class="ev ${s.tone||""}"><div class="evh"><span class="who" style="--c:${color}">${label}</span><b>${s.title}</b></div><div class="evb">${body}</div>${tool}</div>`);
-      $("#clock").textContent = (++nSteps) + " 步";
+      const tool = s.tool ? `<details><summary>调用详情${hw ? `<span class="hw-tag" title="华为云服务">${esc(hw)}</span>` : ""}</summary><pre>${esc(s.tool.name)}\n\n参数\n${esc(JSON.stringify(s.tool.args,null,2))}\n\n返回\n${esc(JSON.stringify(s.tool.result,null,2))}</pre></details>` : "";
+      const title = actionTitle(s);
+      const number = String(++nSteps).padStart(2,"0");
+      push(`<div class="ev ${s.tone||""}" data-role="${s.who}"><span class="step-no">${number}</span>
+        <div class="evh"><b>${esc(title)}</b><span class="who">${label}</span></div>
+        ${s.who==="doctor" && s.tone==="ok" ? "" : `<div class="evb">${body}</div>`}${tool}${s.decision||""}</div>`);
+      $("#clock").textContent = nSteps + " 步";
       if (/^Stop 最终核查/.test(s.title)) { ctx.stops++; if (s.tone === "bad") ctx.stopFail++; }
       const r = railFor(s); if (r) setRail(r, s.tone === "bad");
       if (SUBS.some(x => x[0] === s.who)) { ctx.sub[s.who] = (ctx.sub[s.who] || 0) + 1; ctx.subOn = s.who; renderSabar(); }
@@ -1872,12 +2273,17 @@ async function exec(s, my){
     }
     case "upd": { const e = ledger.find(x => x.id === s.id); Object.assign(e, s.p); renderLedger(s.id); await wait(300, my); break; }
     case "ask": {
-      const el = push(`<div class="ask"><b>⏸ ${s.q}</b>${s.body ? `<div>${s.body}</div>` : ""}<div class="opts">${s.opts.map((o, i) => `<button class="btn btn--sm ${i ? "btn--ghost" : ""}" data-i="${i}">${o.label}</button>`).join("")}</div></div>`);
+      const el = push(`<div class="ask"><b>${s.q}</b>${s.body ? `<div>${s.body}</div>` : ""}<div class="opts">${s.opts.map((o, i) => `<button class="btn btn--sm ${i ? "btn--ghost" : ""}" data-i="${i}">${o.label}</button>`).join("")}</div></div>`);
       const opt = await new Promise(res => el.querySelectorAll("button").forEach(b => b.onclick = () => res(s.opts[b.dataset.i])));
       if (my !== runId) throw "stop";
-      el.querySelector(".opts").outerHTML = `<div class="chosen">✓ 医生选择：${opt.label}</div>`;
+      // 选定后把问题和选择归入医生步骤，避免已确认事项继续显示为待处理。
+      const decision = `<details class="chosen"><summary>${s.q==="医生终审"?"查看终审记录":"查看决策记录"}</summary><p>${s.q}</p>${s.body ? `<p>${s.body}</p>` : ""}<p>医生选择 · ${esc(opt.label)}</p></details>`;
+      const steps=opt.steps||[];
+      const hasReply=steps[0]?.who==="doctor";
+      if(hasReply) el.remove();
+      else el.outerHTML=decision;
       Object.assign(ctx, opt.set || {});
-      for (const x of (opt.steps || [])) await exec(x, my);
+      for (const [i,x] of steps.entries()) await exec(hasReply && i===0 ? {...x,decision} : x, my);
       break;
     }
     case "report": {
@@ -1895,7 +2301,7 @@ async function exec(s, my){
 async function play(){
   reset(); const my = runId;
   $("#play").lastChild.textContent = "重新播放";
-  $("#log").innerHTML = ""; $("#ledger").innerHTML = "";
+  $("#log").innerHTML = "";
   try { for (const s of CASES[cur].steps) await exec(s, my); } catch (e) { if (e !== "stop") console.error(e); }
 }
 $("#play").onclick = play;
