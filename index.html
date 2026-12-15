@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>腹部肿瘤诊断 Agent | 华为 ICT 大赛创新赛</title>
-<meta name="description" content="腹部肿瘤诊断 Agent：汇聚多源证据循证推理，给出有据可依的诊疗建议；Hook 自动核查与冲突感知保障可信。">
+<meta name="description" content="腹部肿瘤诊断 Agent：基于证据的可信推理与决策，结合患者证据与指南给出诊疗建议，过程中识别并处理证据冲突。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -79,7 +79,6 @@ code{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;fo
 .ov-points>div{padding-top:.9rem;border-top:2px solid var(--line)}
 .ov-points>div:hover{border-top-color:var(--accent)}
 .ov-points>div.hl span{color:var(--warm)}.ov-points>div.hl:hover{border-top-color:var(--warm)}
-.ov-sub{margin-top:.9rem;color:var(--ink)!important}
 .ov-points span{display:block;color:var(--accent);font-family:var(--display);font-size:.78rem;font-weight:800;letter-spacing:.12em}
 .ov-points b{display:block;margin:.3rem 0 .35rem;font-family:var(--display);font-size:1.08rem;font-weight:800}
 .ov-points p{color:var(--muted);font-size:.88rem;line-height:1.7}
@@ -571,7 +570,7 @@ table.hwtb{width:100%;min-width:900px;table-layout:fixed;border-collapse:collaps
     <p class="eyebrow-line"><span></span>华为 ICT 大赛 · 创新赛<span></span></p>
     <h1 class="hero-title">
       <strong>腹部肿瘤诊断 Agent</strong>
-      <span>Hook 自动核查 + 证据冲突处理的多模态循证诊断智能体</span>
+      <span>基于多模态证据的可信推理与决策智能体</span>
     </h1>
     <p class="hero-authors" id="authors"></p>
     <p class="hero-affil" id="affil"></p>
@@ -587,14 +586,14 @@ table.hwtb{width:100%;min-width:900px;table-layout:fixed;border-collapse:collaps
 <section class="section" id="overview">
   <div class="container narrow centered">
     <p class="eyebrow">Overview</p>
-    <h2 class="section-title">循证推理，让每一条诊疗建议有据可依</h2>
-    <p class="lead lead--short">腹部肿瘤诊疗依赖影像、病理、分子标志物与临床数据的综合研判，<br>而这些证据获取有先后、形式各不同，可能残缺，也可能彼此矛盾。</p>
-    <p class="lead lead--short ov-sub">本系统汇聚多源证据，在可靠证据之上推理并给出诊疗建议；<br>遇到证据缺口与冲突，如实标注、主动补证，必要时交由医生定夺。</p>
+    <h2 class="section-title">基于证据的可信推理与决策</h2>
+    <p class="lead lead--short">从腹部肿瘤定性、分期到治疗选择，智能体结合患者证据与指南给出建议。</p>
+    <p class="lead lead--short">医生可核查哪些证据支持建议、指南是否适用、哪些判断仍待确认。</p>
     <div class="ov-points reveal stagger">
       <div><span>01 · 核心</span><b>多源证据汇聚</b><p>主 Agent 调度影像、病理、病历、分子与知识库 SubAgent，统一录入证据表</p></div>
       <div><span>02 · 核心</span><b>循证推理与建议</b><p>每条结论引用证据 ID 与指南依据，给出诊断与下一步诊疗建议</p></div>
-      <div class="hl"><span>03 · 亮点</span><b>Hook 自动核查</b><p>输入、工具返回、报告提交三道关口，证据不足即退回补证</p></div>
-      <div class="hl"><span>04 · 亮点</span><b>冲突感知与不确定性</b><p>先排假冲突再按证据等级判定，难以判定时如实标注并交医生</p></div>
+      <div class="hl"><span>03 · 亮点</span><b>动态证据聚合</b><p>证据异步到达、持续更新，新结果录入即重新评估；关键证据缺失时主动补证</p></div>
+      <div class="hl"><span>04 · 亮点</span><b>冲突感知与不确定性推理</b><p>证据出现不一致时辨别真伪、按证据等级取舍；仍不确定则如实标注，交医生确认</p></div>
     </div>
     <div class="stat-band reveal stagger">
       <div class="stat"><b><span data-count="549">549</span></b><span>同一病人 CT + 病理配对病例<br>TCGA 417 · CPTAC 132</span></div>
@@ -716,11 +715,11 @@ table.hwtb{width:100%;min-width:900px;table-layout:fixed;border-collapse:collaps
     <div class="section-head reveal">
       <p class="eyebrow">Our approach</p>
       <h2 class="section-title">一条诊断流程，一张证据表</h2>
-      <p class="section-sub">病例诊断与证据冲突处理两条流程，经「证据表」相连；三道 Hook 在关键关口强制检查，由主 Agent 调用 Skill 与 MCP 工具完成。</p>
+      <p class="section-sub">以病例诊断为主线，证据统一汇入「证据表」并在此基础上推理；证据出现不一致时才进入冲突识别与处理分支。三道 Hook 在关键关口强制检查，由主 Agent 调用 Skill 与 MCP 工具完成。</p>
     </div>
     <figure class="fig arch-fig reveal">
       <div class="fig-scroll">
-<svg class="lineart" viewBox="0 0 1100 670" role="img" aria-label="总体架构线稿：病例诊断与证据冲突处理两条流程，经证据表相连">
+<svg class="lineart" viewBox="0 0 1100 670" role="img" aria-label="总体架构线稿：以病例诊断为主线，证据不一致时进入冲突处理分支，经证据表相连">
 <defs>
 <marker id="aG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2452c8"/></marker>
 <marker id="aW" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#d1502b"/></marker>
@@ -892,7 +891,7 @@ table.hwtb{width:100%;min-width:900px;table-layout:fixed;border-collapse:collaps
 <g class="runner" style="opacity:0;transition:opacity .3s"><circle r="10" fill="#2452c8" opacity=".16"/><circle r="5" fill="#2452c8" stroke="#ffffff" stroke-width="2"/></g>
 </svg>
       </div>
-      <figcaption><b>图 2.</b> 总体架构，按执行顺序逐步点亮。　<span class="lg"></span>病例诊断　<span class="lg w"></span>证据冲突处理　<span class="lg d"></span>返回（补证 · 补检 · 提交医生）　<span class="lg k"></span>知识库检索　<span class="lg h"></span>Hook 强制检查</figcaption>
+      <figcaption><b>图 2.</b> 总体架构，按执行顺序逐步点亮。　<span class="lg"></span>病例诊断　<span class="lg w"></span>证据冲突处理（按需触发）　<span class="lg d"></span>返回（补证 · 补检 · 提交医生）　<span class="lg k"></span>知识库检索　<span class="lg h"></span>Hook 强制检查</figcaption>
     </figure>
     <div class="tech-grid reveal stagger">
       <article class="tech">
@@ -909,8 +908,8 @@ table.hwtb{width:100%;min-width:900px;table-layout:fixed;border-collapse:collaps
       </article>
       <article class="tech">
         <span class="tech-no">03 · 算法创新</span>
-        <h3>证据冲突分级判定</h3>
-        <p>先排查部位、时间、单位、版本、层级等<b>假冲突</b>；真冲突交独立上下文的判定 Agent，按「正式检测 › 适用范围内 AI › 超出适用范围的 AI › LLM 推断」判定并写三段式理由，判定不了又影响治疗的提交医生。</p>
+        <h3>证据冲突识别与分级判定</h3>
+        <p>证据一致时直接推理；出现不一致时，先排查部位、时间、单位、版本、层级等<b>假冲突</b>；真冲突交独立上下文的判定 Agent，按「正式检测 › 适用范围内 AI › 超出适用范围的 AI › LLM 推断」判定并写三段式理由，判定不了又影响治疗的提交医生。</p>
         <div class="path"><span class="e">检测</span><i>→</i><span class="m">判定</span><i>→</i><span class="d">记录 / 提交医生</span></div>
       </article>
     </div>
@@ -1070,7 +1069,7 @@ table.hwtb{width:100%;min-width:900px;table-layout:fixed;border-collapse:collaps
     <div class="section-head reveal">
       <p class="eyebrow">System walkthrough</p>
       <h2 class="section-title">同一套流程，三种走向</h2>
-      <p class="section-sub">三个示意病例分别覆盖冲突处理的三条路径。上方的状态条显示当前在运行的 SubAgent，左侧是执行过程，右侧是实时更新的证据表，下方是知识库检索命中；遇到需要医生决定的节点，演示会暂停等你点击。</p>
+      <p class="section-sub">三个示意病例展示同一套循证流程的不同走向：证据一致时直接推理，出现不一致时识别真伪、判定或交医生。上方的状态条显示当前在运行的 SubAgent，左侧是执行过程，右侧是实时更新的证据表，下方是知识库检索命中；遇到需要医生决定的节点，演示会暂停等你点击。</p>
     </div>
     <div class="tabs reveal" role="tablist" id="tabs"><span class="tab-ink" aria-hidden="true"></span></div>
     <div class="casebar">
@@ -1455,7 +1454,7 @@ colon: {
 
 /* ---------------- 病例 B ---------------- */
 liver: {
-  tab:"病例 B　肝占位", tag:"层级校验 · 最小检查 · 提前结束控费",
+  tab:"病例 B　肝占位", tag:"证据一致 · 层级校验 · 提前结束控费",
   patient:"男，61 岁，慢性乙肝病史 20 年，体检超声发现肝占位。<b>首次只上传腹部多期增强 CT</b>，后续检查按需补充。",
   focus:["CT 典型后只补一项抽血","病历写「肝癌」，影像链接到「肝细胞癌」","证据已充分时不再推荐穿刺"],
   meta:[["报告编号","DX-2026-B052"],["患者","男 · 61 岁 · ID P-0533（示意）"],["申请科室","肝胆外科"],["资料","增强 CT → AFP · 既往病历"]],
