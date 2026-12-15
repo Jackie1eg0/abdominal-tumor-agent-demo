@@ -74,6 +74,7 @@ code{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;fo
 .section-head{margin-bottom:2.6rem;max-width:940px}
 .section-sub{color:var(--muted);font-size:1.04rem;line-height:1.85}
 .lead{color:#334155;font-size:1.08rem;line-height:2;text-align:left}
+#overview .section-title span{display:inline-block}
 .lead--short{text-align:center;font-size:1.1rem;line-height:1.9}
 .ov-points{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;margin-top:2rem;text-align:left}
 .ov-points>div{padding-top:.9rem;border-top:2px solid var(--line)}
@@ -152,6 +153,20 @@ code{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;fo
 .path .m{background:var(--olive-pale);border-color:#d8c9f6;color:#5a37a8}
 .path .d{background:var(--warm-pale);border-color:#f3c4b0;color:var(--warm-dark)}
 .path i{color:var(--faint);font-style:normal}
+#approach .tech{display:flex;flex-direction:column;min-width:0}
+#approach .tech p{flex:1;text-wrap:pretty}
+@media(min-width:841px) and (max-width:1020px){
+  #approach .tech{padding-inline:1rem}
+}
+@media(max-width:840px){
+  #approach .tech-grid{grid-template-columns:1fr}
+  #approach .tech{padding:1.25rem 0}
+  #approach .tech+.tech{border-left:0;border-top:1px solid var(--line)}
+}
+@media(min-width:841px) and (max-width:970px),(max-width:330px){
+  #approach .path{gap:.22rem;font-size:.75rem}
+  #approach .path span{padding-inline:.33rem}
+}
 .tech:hover .path span{transform:translateY(-2px)}
 .stat::before,.tech::before,.metric::before{content:"";position:absolute;top:-1px;left:0;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform 450ms var(--ease)}
 .metric.is-warm::before{background:var(--warm)}
@@ -406,21 +421,6 @@ table.mini td:first-child{color:#395581;white-space:nowrap;width:1%;font-weight:
 .s-off{border-color:var(--line);color:var(--faint);text-decoration:line-through}
 .ty-llm{color:#0e7490}.ty-adj{font-weight:700}.ty-doc{color:var(--warm)}.ty-gl{color:var(--accent)}
 #report{margin-top:2.4rem}
-.report{border-top:2px solid var(--ink);animation:fin .5s}
-.rh{display:flex;align-items:center;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
-.rh h4{margin:0;font-family:var(--display);font-size:1.2rem;font-weight:800}
-.rh span{color:var(--faint);font-size:.82rem}
-.stamp{margin-left:auto;border:2px solid var(--warm);color:var(--warm);border-radius:4px;padding:0 .6rem;font-weight:800;font-size:.85rem;transform:rotate(-4deg)}
-.rsec{display:grid;grid-template-columns:150px 1fr;gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--line);font-size:.92rem;color:#334155}
-.rsec>b{font-family:var(--display)}
-.rsec.conf{background:var(--warm-pale);padding:.85rem 1rem;border-bottom:0;margin:.4rem 0;border-left:3px solid var(--warm)}
-.rsec.conf>b{color:var(--warm-dark)}
-.rsec ol,.rsec ul{margin:0;padding-left:1.1rem}
-cite{font-style:normal;font-size:.7rem;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;color:var(--accent);border:1px solid #b8c8f3;background:var(--accent-pale);padding:0 .3rem;border-radius:3px;margin-left:.25rem;white-space:nowrap}
-.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
-.cols3>div{border:1px solid var(--line);border-radius:4px;padding:.5rem .7rem}
-.cols3 h5{margin:0 0 .2rem;font-size:.74rem;color:var(--faint)}
-
 /* workbench */
 .workbench{border:1px solid var(--line-dark);border-radius:12px;background:var(--paper);padding:.9rem 1.1rem 1.1rem;box-shadow:0 12px 32px -24px rgba(15,23,42,.35);--fig-bg:var(--paper)}
 .wbh{display:flex;align-items:baseline;gap:.8rem;padding:0 .1rem .75rem}
@@ -473,125 +473,149 @@ cite{font-style:normal;font-size:.7rem;font-family:"JetBrains Mono",ui-monospace
 .vt.done b::after{content:" ✓";color:#4fc3a1}
 .vt.warn{border-color:rgba(233,193,90,.4)}.vt.warn b::after{content:" ⚠ 组织少";color:#e9c15a;font-weight:700}
 .vt.bad{border-color:rgba(239,138,106,.45)}.vt.bad b::after{content:" ✕ 已退回";color:#ef8a6a;font-weight:700}
-/* report extras */
-.rmeta{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);font-size:.84rem;color:#334155}
-.rmeta div{padding:.65rem .8rem .65rem 0}
-.rmeta span{display:block;color:var(--faint);font-size:.72rem;font-weight:700}
-.rfigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem;padding:1.2rem 0;border-bottom:1px solid var(--line)}
-.rfw{height:220px;background:#0d0f0e;border-radius:6px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:24px 10px 10px}
-.rfw .vimg{animation:none}
-.rfw .mk b{font-size:.58rem;padding:0 .3rem}
-.rfig figcaption{font-size:.8rem;color:var(--muted);margin-top:.5rem;line-height:1.65}
-.rfig figcaption b{color:var(--ink)}
-.rfig figcaption small{display:block;color:var(--faint);font-size:.7rem}
-table.rt{width:100%;border-collapse:collapse;font-size:.85rem;margin:.1rem 0 .2rem}
-table.rt th{text-align:left;color:var(--faint);font-weight:700;font-size:.74rem;border-bottom:1px solid var(--line-dark);padding:.3rem .5rem .3rem 0}
-table.rt td{border-bottom:1px solid var(--line);padding:.4rem .5rem .4rem 0;vertical-align:top}
-table.rt tr:last-child td{border-bottom:0}
-.rsec p.imp{margin-top:.5rem;color:#334155}
-.trace{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
-.trace .s-off{text-decoration:none}
-.trace>span:not(.bd){font-size:.84rem;margin-right:.4rem}.trace>span b{font-family:var(--display);font-size:1.05rem;margin-right:.15rem}
-.rsign{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line);font-size:.86rem}
-.rsign span{display:block;color:var(--faint);font-size:.72rem;font-weight:700}
-.rfoot{color:var(--faint)!important;font-size:.82rem!important}
 @media (max-width:860px){
   .viewer{grid-template-columns:minmax(0,1fr)}.vmain{height:auto;min-height:240px;padding:34px 10px 36px}
   .vimg{height:auto;width:100%}.vimg img{width:100%;height:auto}.vph{height:220px;width:100%;aspect-ratio:auto}
-  .rfw .vimg{height:100%;width:auto}.rfw .vimg img{height:100%;width:auto}
   .vside{border-left:0;border-top:1px solid #232724;max-height:none}.vstrip{flex-direction:row;overflow-x:auto}.vt{flex:none;width:200px}
-  .rmeta{grid-template-columns:1fr 1fr}.rsign{grid-template-columns:1fr}
 }
 
-/* report card */
-.rcard{border:1px solid var(--line-dark)!important;border-radius:12px;background:var(--paper);padding:.4rem 1.3rem 1rem;box-shadow:0 12px 32px -24px rgba(15,23,42,.35)}
-.rcard .rh{padding:.8rem 0}
-.rcard .rfigs{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.9rem;padding:1rem 0}
-.rcard .rfw{height:170px;padding:20px 8px 8px}
-.rcard .rfig figcaption{font-size:.76rem}
-.rsum{display:grid;grid-template-columns:1.15fr 1fr;gap:1rem;padding:1rem 0 .4rem}
-.rbox{border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;font-size:.88rem;color:#334155;background:var(--wash)}
-.rbox ol,.rbox ul{margin:0;padding-left:1.1rem}
-.rbox.conf{background:var(--warm-pale);border-color:#f3d3c4;border-left:3px solid var(--warm)}
-.rcard h5{margin:0 0 .45rem;font-family:var(--display);font-size:.8rem;font-weight:800;letter-spacing:.04em;color:var(--accent-dark)}
-.rbox.conf h5{color:var(--warm-dark)}
-.rtrace{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.7rem 0;border-bottom:1px solid var(--line)}
-.rtrace h5{margin:0}
-.rdetail{padding:.7rem 0 .4rem;border-bottom:1px solid var(--line)}
-.rtabs{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin-bottom:.7rem}
-.rtabs span{margin-left:auto;color:var(--faint);font-size:.74rem}
-.rtab{border:1px solid var(--line-dark);background:transparent;border-radius:999px;padding:.2rem .8rem;font:700 .8rem/1.5 var(--sans);color:var(--muted);cursor:pointer;transition:all .2s}
-.rtab:hover{border-color:var(--accent);color:var(--accent)}
-.rtab.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.rpanel{font-size:.86rem;color:#334155;max-height:300px;overflow:auto;animation:fin .3s}
-.rcard .rsign{border-bottom:0;padding:.8rem 0 .2rem;font-size:.82rem}
-p.rfoot{color:var(--faint);font-size:.76rem;margin-top:.2rem}
-@media (max-width:860px){.rsum{grid-template-columns:1fr}.rtabs span{display:none}}
-/* report · refined */
-.rcard{padding:0!important;overflow:hidden}
-.rcard>*{margin-left:1.6rem;margin-right:1.6rem}
-.rcard .rh{margin:0;padding:1.2rem 1.6rem;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#f7f9fd,#fff)}
-.rcard .rh h4{font-size:1.25rem;position:relative;padding-left:.8rem}
-.rcard .rh h4::before{content:"";position:absolute;left:0;top:.2em;bottom:.2em;width:4px;border-radius:2px;background:var(--accent)}
-.rcard .rh>div>span{display:block;margin-top:.2rem;padding-left:.8rem;color:var(--faint);font-size:.84rem}
-.rcard .stamp{transform:none;display:inline-flex;align-items:center;gap:.35rem;padding:.3rem .8rem;border:1px solid #a7dcc8;border-radius:999px;background:#e9f7f1;color:#0b7a5a;font-size:.84rem;font-weight:800}
-.rcard .stamp svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.rcard .rmeta{margin-top:1.1rem;border:1px solid var(--line);border-radius:10px;background:#fafbfc;font-size:.92rem;color:var(--ink)}
-.rcard .rmeta div{padding:.75rem 1rem}
-.rcard .rmeta div+div{border-left:1px solid var(--line)}
-.rcard .rmeta span{font-size:.76rem;margin-bottom:.15rem;letter-spacing:.04em}
-.rcard .rfigs{border-bottom:0;padding:1.2rem 0 .4rem}
-.rcard .rfw{border-radius:10px}
-.rcard .rfig figcaption{font-size:.84rem}
-.rcard h5{font-size:.88rem;display:flex;align-items:center;gap:.45rem}
-.rcard h5::before{content:"";width:7px;height:7px;border-radius:2px;background:currentColor}
-.rcard .rsum{gap:1.1rem;padding:1rem 0}
-.rcard .rbox{background:#fff;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:10px;padding:1rem 1.2rem;font-size:.95rem;line-height:1.85;color:#1e293b}
-.rcard .rbox.conf{background:#fff;border-left:1px solid var(--line);border-color:var(--line);border-top:3px solid var(--warm)}
-.rcard .rbox h5{margin-bottom:.55rem}
-.rcard .rtrace{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.6rem 1.4rem;margin-top:.2rem;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:10px;background:#fafbfc}
-.rcard .rtrace h5{grid-row:span 2;margin:0;padding-right:1.4rem;border-right:1px solid var(--line);align-self:stretch}
-.tnum{display:flex;flex-wrap:wrap;gap:.4rem 1.8rem}
-.tnum span{font-size:.86rem;color:var(--muted)}
-.tnum b{font-family:var(--display);font-size:1.5rem;font-weight:800;color:var(--ink);margin-right:.3rem;vertical-align:-.12em}
-.rcard .trace{gap:.4rem}
-.rcard .trace .bd{border:0;border-radius:999px;padding:0 .7rem;font-size:.78rem;line-height:1.75rem}
-.rcard .trace .s-in{background:#eef1f5}
-.rcard .trace .s-off{background:#f3f4f6}
-.rcard .rdetail{margin-top:1.1rem;padding:0;border-bottom:0}
-.rcard .rtabs{gap:0;margin-bottom:0;border-bottom:1px solid var(--line)}
-.rcard .rtab{border:0;border-bottom:2px solid transparent;border-radius:0;margin-bottom:-1px;padding:.55rem .95rem;font-size:.9rem;background:transparent;color:var(--muted)}
-.rcard .rtab:hover{color:var(--accent)}
-.rcard .rtab.on{background:transparent;color:var(--accent);border-bottom-color:var(--accent)}
-.rcard .rpanel{padding:1rem 1.1rem;font-size:.94rem;line-height:1.85;background:#fafbfc;border-radius:0 0 10px 10px}
-.rcard .rsign{margin:1.1rem 0 0;padding:.9rem 1.6rem;border-top:1px solid var(--line);background:#fafbfc;font-size:.92rem}
-.rcard .rsign span{font-size:.76rem;margin-bottom:.15rem}
-.rcard p.rfoot{margin:0;padding:.7rem 1.6rem .9rem;background:#fafbfc;font-size:.82rem!important;display:flex;align-items:center;gap:.4rem}
-.rcard p.rfoot svg{flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
-@media (max-width:860px){.rcard .rmeta div+div{border-left:0}.rcard .rtrace{grid-template-columns:1fr}.rcard .rtrace h5{grid-row:auto;border-right:0;padding:0}.rcard>*{margin-left:1rem;margin-right:1rem}}
+/* Structured report */
+.rcard{--pad:clamp(14px,2vw,24px);--soft:#f5f8fe;--sub:#576b87;background:var(--paper);border:1px solid var(--line-dark);box-shadow:0 12px 35px -23px #243f7d42;padding:0 var(--pad);overflow:hidden;color:#32445f;font-size:.89rem;line-height:1.7;animation:fin .45s}
+.rcard :is(h4,h5,dl,dd){margin:0}
+.rcard svg:where(:not(.seal)){width:19px;height:19px;flex:none;color:var(--accent)}
+.rh{position:relative;display:flex;align-items:center;gap:.8rem;margin:0 calc(-1 * var(--pad));padding:1.15rem 8rem 1.15rem var(--pad);background:linear-gradient(105deg,#edf3ff,#f8faff 68%);border-bottom:1px solid #dce5f5}
+.rlogo{width:38px;height:38px;display:grid;place-items:center;background:var(--accent);border-radius:10px}
+.rlogo svg{width:23px;height:23px;color:white}
+.rh h4{font:800 1.33rem/1.4 var(--display);color:#12254b}
+.rmeta{display:grid;grid-template-columns:1fr 1.45fr .9fr 2fr;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line);font-size:.86rem;color:#1d3153;font-weight:550}
+.rmeta dt,.rsign{font-size:.75rem;color:var(--sub)}
+.rmeta dt{margin-bottom:.15rem;font-weight:500}
+.rsum{display:grid;grid-template-columns:1.25fr 1fr;gap:1.4rem;margin:1.25rem 0;align-items:start}
+.rbox h5,.rtrace summary b{display:flex;align-items:center;gap:.5rem;font-size:.98rem;color:#13294b}
+.rbox dl{padding-top:.4rem}
+.rbox dl>div{display:grid;grid-template-columns:4.6rem 1fr auto;align-items:baseline;gap:.65rem;padding:.43rem .1rem}
+.rbox dl>div+div{border-top:1px solid #ebeff6}
+.rbox dt{font-size:.82rem;color:var(--sub)}
+.rbox dl>div:first-child dd:first-of-type{font-weight:750;color:#12254b;text-decoration:underline .35em #dbe7ff;text-underline-offset:-.2em;text-decoration-skip-ink:none}
+.rrefs{display:flex;flex-wrap:wrap;gap:.28rem}
+.rcard cite{display:inline-block;white-space:nowrap;font:600 .71rem/1.65 ui-monospace,Menlo,monospace;color:#2856b1;background:#edf3ff;border-radius:4px;margin-left:.3rem}
+.rcard .rrefs cite{margin:0}
+.rcard cite[data-kind=K],.rcard cite[data-kind=R]{background:#efeafd;color:#6742a7}
+.rcard cite[data-kind=D]{background:#e3f5f0;color:#096853}
+.review{background:var(--soft);border-radius:10px;border:1px solid #dce6f6;padding:.9rem 1.1rem;font-size:.86rem}
+.rnote{margin-top:.6rem}
+.rnote p{margin-top:.1rem;text-wrap:pretty}
+.rnote+.rnote{padding-top:.55rem;border-top:1px solid #dee6f1}
+.rfigs{display:grid;grid-auto-columns:1fr;grid-auto-flow:column;gap:1rem;margin-bottom:1.2rem}
+.rfig{min-width:0;display:flex;flex-direction:column}
+.rfw{height:clamp(168px,17vw,198px);background:#10151e;border-radius:9px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:9px 4px}
+.rfw .vimg{animation:none;height:100%;width:auto;max-width:100%}
+.rfw .vimg img{height:100%;width:auto}
+.rfw .mk b{font-size:.63rem;padding:0 .3rem}
+.rfw .mk.align-end b{right:-2px;left:auto}
+.rfig figcaption{font-size:.82rem;line-height:1.65;color:var(--muted);padding:.65rem 0 .22rem;text-wrap:pretty}
+.rfig figcaption div{display:flex;align-items:center;gap:.3rem;justify-content:space-between;margin-bottom:.25rem;flex-wrap:wrap}
+.rfig figcaption b{font-size:.87rem;color:#152b4e}
+.rfig small{margin-top:auto;font-size:.7rem;color:#63758e}
+.rtrace{border-radius:9px;background:var(--soft);border:1px solid #dfe8f7;font-size:.82rem}
+.rtrace summary,.rstats,.rtrace>div{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem 1.3rem}
+.rtrace summary{cursor:pointer;list-style:none;padding:.73rem 1rem}
+.rtrace summary::-webkit-details-marker{display:none}
+.rtrace summary b{font-size:.88rem}
+.rtrace summary>svg{width:16px;height:16px;transition:transform .2s}
+.rtrace[open] summary>svg{transform:rotate(180deg)}
+.rtrace summary:hover b{color:var(--accent)}
+.rstats strong{color:var(--accent-dark);font-size:.92rem}
+.rstop{margin-left:auto;color:#485f7d}
+.rtrace>div{padding:.65rem 1rem;border-top:1px solid #dfe8f7}
+.rdetail{margin-top:.75rem}
+.rtabs{display:flex;gap:.35rem 1.4rem;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.rtab{color:var(--muted);font:600 .87rem/1.55 var(--sans);background:none;cursor:pointer;border:0;padding:.65rem .15rem;border-bottom:2px solid transparent}
+.rtab:hover,.rtab[aria-selected=true]{color:var(--accent)}
+.rtab[aria-selected=true]{border-bottom-color:var(--accent)}
+.rcard :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rpanel{padding:1.1rem .4rem;font-size:.94rem;line-height:1.85;animation:fin .25s;overflow-wrap:anywhere}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem}
+.cols3>div{border:1px solid var(--line);border-radius:7px;padding:.6rem .8rem}
+.cols3 h5{font-size:.82rem;color:var(--accent-dark)}
+table.rt{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.7}
+.rpanel table:not(:first-child),.rpanel .imp{margin-top:.75rem}
+table.rt th{text-align:left;color:var(--sub);font-size:.78rem;background:var(--soft)}
+table.rt :is(th,td){padding:.55rem .7rem;vertical-align:top}
+table.rt tr+tr td{border-top:1px solid var(--line)}
+.rsign{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem 2rem;border-top:1px solid var(--line);margin:0 calc(-1 * var(--pad));padding:.95rem var(--pad);background:#fafbfd}
+.rsign b{font-size:.8rem;font-weight:550;color:#334968;margin-left:.6rem}
+.rsign span:last-of-type{margin-left:auto}
+.rsign p{flex-basis:100%}
+@media(max-width:1000px){
+  .rmeta{grid-template-columns:1fr 1.55fr;gap:.65rem}
+  .rsum{grid-template-columns:1.1fr 1fr;gap:1rem}
+  .rfigs{gap:.75rem}
+  .rfw{height:clamp(140px,17vw,168px)}
+  .rtrace summary,.rstats{gap:.4rem .8rem}
+  .rtabs{gap:.25rem .85rem}
+}
+@media(max-width:860px){
+  .rsum,.cols3{grid-template-columns:1fr}
+  .rtrace summary>svg{margin-left:auto}
+  .rstop{order:2;flex-basis:100%}
+  .rsign span:last-of-type{margin-left:0}
+  .rfigs{grid-auto-flow:row;grid-template-columns:repeat(2,1fr)}
+  .rfig:only-child{grid-column:1/-1}
+  .rfw{height:184px}
+  .rtabs{gap:.3rem .55rem;border-bottom:none}
+  .rtab{border:0;border-radius:6px;padding:.5rem .6rem;font-size:.82rem;background:#f4f6fa}
+  .rtab[aria-selected=true]{background:var(--accent);color:white}
+}
+@media(min-width:661px) and (max-width:860px){
+  .rfigs:has(>:nth-child(3)){grid-template-columns:repeat(3,1fr)}
+  .rfigs:has(>:nth-child(3)) .rfw{height:clamp(124px,17.5vw,156px)}
+  .rfw .mk b{font-size:.56rem}
+}
+@media(min-width:661px){
+  .rfig:only-child{display:grid;grid-template-columns:minmax(260px,40%) 1fr;grid-template-rows:1fr 1fr;column-gap:1.4rem;background:#f7f9fc;border-radius:9px;overflow:hidden}
+  .rfig:only-child .rfw{grid-row:1/3}
+  .rfig:only-child figcaption{align-self:end;padding-right:1.4rem}
+  .rfig:only-child small{margin-top:.5rem}
+}
+@media(max-width:660px){
+  .rh{gap:.4rem;padding-block:1rem}
+  .rh h4{font-size:1rem}
+  .rlogo{display:none}
+  .rmeta{font-size:.78rem;grid-template-columns:1fr 1.5fr;line-height:1.5}
+  .rsum{margin:.9rem 0 1rem;gap:.65rem;font-size:.86rem}
+  .rbox dl>div{grid-template-columns:1fr auto;gap:.18rem .35rem}
+  .rbox dl>div dd:first-of-type{grid-row:2;grid-column:1/-1}
+  .review{padding:.75rem}
+  .rfigs{grid-template-columns:1fr;gap:1rem}
+  .rfw{height:clamp(152px,51vw,230px)}
+  .rfw .mk b{font-size:.58rem}
+  .rtrace summary,.rtrace>div{padding:.65rem .75rem}
+  .rstats{order:1;flex-basis:100%}
+  .rstats,.rtrace>div{gap:.25rem .7rem;font-size:.77rem}
+  .rstop{font-size:.78rem}
+  .rtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem}
+  .rtab{padding:.55rem 0;font-size:.78rem}
+  .rtab:last-child:nth-child(3n+1){grid-column:1/-1}
+  .rsign{display:grid;gap:.35rem}
+  .rsign span{display:grid;grid-template-columns:4.5rem 1fr}
+  .rsign b{margin:0}
+  table.rt,table.rt tbody,table.rt tr{display:block}
+  table.rt thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  table.rt tr+tr{margin-top:.7rem;padding-top:.7rem;border-top:1px solid var(--line)}
+  table.rt tr td{display:grid;grid-template-columns:5.3rem 1fr;padding:.2rem 0;border:0}
+  table.rt tr+tr td{border:0}
+  table.rt td:before{content:attr(data-label);color:var(--sub);font-size:.8rem}
+}
+@media(max-width:370px){
+  .rh{flex-wrap:wrap}
+  .rtabs{grid-template-columns:repeat(2,1fr)}
+}
 
-
-/* report · detail tables */
-.rcard .rpanel{max-height:440px}
-.rcard .rpanel table.rt{border-collapse:separate;border-spacing:0;margin:.2rem 0 .9rem;font-size:.96rem;font-variant-numeric:tabular-nums}
-.rcard .rpanel table.rt+*{margin-top:0}
-.rcard .rpanel > :not(table):not(p) + table.rt, .rcard .rpanel table.rt:not(:first-child){margin-top:.9rem}
-.rcard .rpanel table.rt th{padding:.55rem 1.2rem .55rem .9rem;background:#f5f7fb;border-bottom:0;color:#64748b;font-size:.8rem;font-weight:800;letter-spacing:.08em;white-space:nowrap}
-.rcard .rpanel table.rt th:first-child{border-radius:8px 0 0 8px}
-.rcard .rpanel table.rt th:last-child{border-radius:0 8px 8px 0}
-.rcard .rpanel table.rt td{padding:.8rem 1.2rem .8rem .9rem;border-bottom:1px solid #eef1f5;vertical-align:middle;line-height:1.7;color:#334155}
-.rcard .rpanel table.rt td:first-child{font-weight:800;color:var(--ink);white-space:nowrap}
-.rcard .rpanel table.rt td:last-child{white-space:nowrap}
-.rcard .rpanel table.rt tr:last-child td{border-bottom:0}
-.rcard .rpanel table.rt tr:not(:first-child):hover td{background:#f8faff}
-.rcard .rpanel table.rt td b{color:var(--warm-dark)}
 .rcard .rpanel p.imp{position:relative;margin:.4rem 0 0;padding:.85rem 1.1rem .85rem 1.3rem;border-radius:10px;background:linear-gradient(90deg,#f1f5ff,#f8faff 70%);color:#1e293b;font-size:.98rem;line-height:1.85}
 .rcard .rpanel p.imp::before{content:"";position:absolute;left:0;top:.7rem;bottom:.7rem;width:3px;border-radius:0 3px 3px 0;background:var(--accent)}
 .rcard .rpanel p.imp>b:first-child{display:inline-block;margin-right:.5rem;padding:0 .55rem;border-radius:5px;background:var(--accent);color:#fff;font-size:.82rem;line-height:1.6rem;letter-spacing:.08em;vertical-align:.08em}
 .rcard .rpanel p.imp b{color:var(--accent-dark)}
-@media (max-width:860px){.rcard .rpanel{overflow-x:auto}.rcard .rpanel table.rt td,.rcard .rpanel table.rt th{padding-left:.6rem;padding-right:.6rem}}
-.rcard .rpanel table.rt:last-child{margin-bottom:0}
-.rcard .rpanel cite{font-size:.74rem;vertical-align:.1em}
 /* report · clinical summary */
 .csum{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr);gap:1.6rem;line-height:1.6;padding:.2rem 0}
 .cs-l{padding-right:1.6rem;border-right:1px dashed var(--line-dark)}
@@ -619,32 +643,28 @@ p.rfoot{color:var(--faint);font-size:.76rem;margin-top:.2rem}
 .cs-tl .chips small{margin-left:.4rem;font-size:.8rem;font-weight:500;color:var(--faint)}
 .cs-tl li.w .chips span{border-color:#f3d3c4;background:#fff8f5}
 @media (max-width:860px){.csum{grid-template-columns:1fr;gap:1.1rem}.cs-l{padding:0 0 1.1rem;border-right:0;border-bottom:1px dashed var(--line-dark)}}
-/* report · seal & type */
-.rcard{position:relative}
-.rcard .rh{padding-right:9rem}
 .seal{position:absolute;top:.5rem;right:1.8rem;width:112px;height:112px;transform:rotate(-14deg);opacity:.92;mix-blend-mode:multiply;pointer-events:none;z-index:2;animation:sealIn .55s cubic-bezier(.2,1.6,.4,1) .25s both}
 .seal text{font-family:"Songti SC","STSong","SimSun",serif}
 @keyframes sealIn{0%{opacity:0;transform:rotate(-14deg) scale(1.9)}60%{opacity:.95}100%{opacity:.92;transform:rotate(-14deg) scale(1)}}
-.rcard .rbox{font-size:1.04rem;line-height:1.95}
-.rcard .rbox h5{font-size:1rem;margin-bottom:.7rem}
-.rcard .rbox li+li{margin-top:.25rem}
-.rcard .rbox li::marker{font-family:var(--display);font-weight:800;color:var(--accent)}
-.rcard .rbox.conf li::marker{color:var(--warm)}
-.rcard .rbox mark{background:linear-gradient(transparent 60%,#d6e2fb 0);color:var(--ink);font-weight:800;padding:0 .08em}
-.rcard .rbox.conf mark{background:linear-gradient(transparent 60%,#fbd9cb 0)}
-.rcard .rbox b{color:var(--accent-dark)}
-.rcard .rbox.conf b{color:var(--warm-dark)}
-.rcard .rtabs{padding:0 .2rem}
-.rcard .rtab{font-size:1rem;padding:.7rem 1.05rem}
-.rcard .rtabs span{font-size:.8rem}
-.rcard .rpanel{margin-top:0;padding:1.2rem 1.4rem;font-size:1rem;line-height:1.95;color:#1e293b;background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px}
-.rcard .rpanel table.rt{font-size:.95rem}
-.rcard .rpanel table.rt th{font-size:.82rem}
-.rcard .rsign{grid-template-columns:repeat(3,1fr);gap:0;padding:1rem 1.6rem;font-size:1rem;font-weight:600;color:var(--ink)}
-.rcard .rsign div+div{padding-left:1.4rem;border-left:1px solid var(--line)}
-.rcard .rsign span{font-size:.8rem;font-weight:700;letter-spacing:.06em;margin-bottom:.25rem}
-.rcard p.rfoot{font-size:.86rem!important;border-top:1px dashed var(--line);padding-top:.75rem}
-@media (max-width:860px){.seal{width:84px;height:84px;top:.4rem;right:.6rem}.rcard .rh{padding-right:6rem}.rcard .rsign{grid-template-columns:1fr;gap:.6rem}.rcard .rsign div+div{padding-left:0;border-left:0}}
+.rh>div>span{display:block;color:var(--sub);font-size:.8rem;margin-top:.2rem}
+.rh .seal{width:84px;height:84px;right:var(--pad);top:50%;margin-top:-42px}
+.rcard cite button{display:block;color:inherit;font:inherit;padding:0 .38rem;line-height:1.8;border:0;background:transparent;border-radius:inherit;cursor:pointer}
+.rcard cite button:hover{box-shadow:0 0 0 1px currentColor}
+.rsource{color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.35rem;width:min(420px,90vw);box-shadow:0 10px 55px #10234833}
+.rsource::backdrop{background:#10234850}
+.rsource form{display:flex;justify-content:space-between;align-items:center}
+.rsource h5{color:var(--accent-dark);font:700 1rem var(--sans)}
+.rsource button{background:var(--soft);cursor:pointer;border:none;color:var(--muted);font-size:1.25rem;width:2rem;height:2rem;border-radius:50%}
+.rsource p{margin:.75rem 0;font-size:.97rem}
+.rsource small{display:block;border-top:1px solid var(--line);padding-top:.7rem;color:var(--sub);font-size:.83rem}
+.cs-pt span,.cs-dl dt,.cs-h,.cs-tl .chips small{color:var(--sub)}
+@media(max-width:660px){
+  .rh{padding-right:5.25rem}
+  .rh .seal{width:68px;height:68px;margin-top:-34px;right:.55rem}
+  .rh>div>span{font-size:.72rem}
+  .cs-dl dd,.cs-tl .chips span,.rcard .rpanel p.imp,table.rt{font-size:.85rem}
+  .rpanel{padding:1rem 0}
+}
 
 /* results */
 .chart{padding:0 1rem}
@@ -703,7 +723,7 @@ table.data td:last-child,table.data th:last-child{text-align:right}
   .stat-band{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}
   .tech-grid,.metric-row{grid-template-columns:1fr}.metric+.metric,.tech+.tech{border-left:0}
   .topnav-links{gap:1rem}.topnav-brand{display:none}
-  .rs{font-size:.62rem}.rsec{grid-template-columns:1fr}
+  .rs{font-size:.62rem}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal,.stagger>*{opacity:1!important;transform:none!important}}
 
@@ -843,6 +863,15 @@ table.hwtb{width:100%;min-width:900px;table-layout:fixed;border-collapse:collaps
 .kn{display:inline-block;padding:0 .35rem;border:1px solid #d8c9f6;border-radius:3px;background:var(--olive-pale);color:#5a37a8;font-weight:700;font-size:.72rem;line-height:1.5}
 .ke{color:var(--faint);font-size:.68rem;font-weight:700;margin:0 .2rem}
 .ty-tb{color:#0f766e}.ty-kg{color:var(--olive)}
+
+.doc-cue{display:inline-flex;align-items:center;gap:.9rem;margin-top:1rem;padding:.8rem 1.3rem .8rem .9rem;border:1px solid #f3c4b0;border-left:4px solid var(--warm);border-radius:12px;background:linear-gradient(90deg,#fff3ee,#fffaf7);box-shadow:0 8px 22px -16px rgba(209,80,43,.55)}
+.dc-ic{position:relative;flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--warm);color:#fff}
+.dc-ic::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--warm);opacity:.5;animation:dcPulse 1.8s ease-out infinite}
+.dc-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.doc-cue b{display:block;font-family:var(--display);font-size:1.12rem;font-weight:800;color:var(--warm-dark)}
+.doc-cue span:not(.dc-ic){display:block;margin-top:.1rem;font-size:.92rem;color:#7c4a36}
+@keyframes dcPulse{0%{transform:scale(.85);opacity:.6}100%{transform:scale(1.35);opacity:0}}
+@media (prefers-reduced-motion:reduce){.dc-ic::after{animation:none}}
 </style>
 </head>
 <body>
@@ -879,12 +908,12 @@ table.hwtb{width:100%;min-width:900px;table-layout:fixed;border-collapse:collaps
 <section class="section" id="overview">
   <div class="container narrow centered">
     <p class="eyebrow">Overview</p>
-    <h2 class="section-title">基于证据的可信推理与诊断</h2>
+    <h2 class="section-title">以循证推理<wbr><span>辅助诊断</span></h2>
     <p class="lead lead--short">从腹部肿瘤定性到分期评估，智能体结合证据与指南给出结构化诊断报告。</p>
     <p class="lead lead--short">每条结论均可溯源，证据冲突如实呈现，无法自行判定的交由医生决断。</p>
     <div class="ov-points reveal stagger">
       <div><span>01 · 核心</span><b>多模态证据融合</b><p>CT 病灶征象、病理分型与免疫组化、基因检测、病史与检验指标，按病灶汇入同一张证据表</p></div>
-      <div><span>02 · 核心</span><b>循证推理与建议</b><p>每条结论引用证据 ID 与指南依据，给出诊断意见与下一步检查建议</p></div>
+      <div><span>02 · 核心</span><b>循证推理</b><p>将检查结果与指南中的诊断标准逐项比对，给出诊断意见，必要时建议补检</p></div>
       <div class="hl"><span>03 · 亮点</span><b>动态更新与缺口补证</b><p>证据异步获取、持续演化，新结果到达即更新判断；识别信息缺失，按需建议补检</p></div>
       <div class="hl"><span>04 · 亮点</span><b>冲突感知与不确定性推理</b><p>证据出现不一致时辨别真伪、按证据等级取舍；仍不确定则如实标注，交医生确认</p></div>
     </div>
@@ -1031,7 +1060,7 @@ table.hwtb{width:100%;min-width:900px;table-layout:fixed;border-collapse:collaps
 
 <!-- 唯一的长回路：补检必要性评估 → 回到资料入口 -->
 <path data-with="gate" d="M720,104 V66 H110 V98" fill="none" stroke="#d1502b" stroke-width="1.3" stroke-dasharray="5 4" opacity=".85" marker-end="url(#aW)"/>
-<text data-with="gate" class="tx small w" x="415" y="60" text-anchor="middle">有疑点 → 检查推荐 SubAgent · 补检结果返回后重新评估</text>
+<text data-with="gate" class="tx small w" x="415" y="60" text-anchor="middle">有疑点 → 要求补充检查资料 · 结果返回后重新评估</text>
 
 <!-- inputs -->
 <g class="step" data-s="inputs"><g class="la" transform="translate(110,140)">
@@ -1046,11 +1075,11 @@ table.hwtb{width:100%;min-width:900px;table-layout:fixed;border-collapse:collaps
 <!-- S1 分模态分析：5 个独立上下文 SubAgent；「知」= 知识库 SubAgent，向下调用知识库 -->
 <g class="step" data-s="s1"><g transform="translate(300,138)">
 <path d="M0,0 L0.0,-28.0 M0,0 L26.6,-8.7 M0,0 L16.5,22.7 M0,0 L-16.5,22.7 M0,0 L-26.6,-8.7" stroke="#cbd5e1" stroke-width="1.2"/>
-<g class="sa-n"><title>影像 SubAgent（独立上下文）</title><circle cx="0.0" cy="-28.0" r="11.5" fill="#fff" stroke="#2452c8" stroke-width="1.4" stroke-dasharray="3 2.2"/><text x="0.0" y="-24.2" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2452c8">影</text></g>
-<g class="sa-n"><title>病理 SubAgent（独立上下文）</title><circle cx="26.6" cy="-8.7" r="11.5" fill="#fff" stroke="#2452c8" stroke-width="1.4" stroke-dasharray="3 2.2"/><text x="26.6" y="-4.9" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2452c8">病</text></g>
-<g class="sa-n"><title>病历 SubAgent（独立上下文）</title><circle cx="16.5" cy="22.7" r="11.5" fill="#fff" stroke="#2452c8" stroke-width="1.4" stroke-dasharray="3 2.2"/><text x="16.5" y="26.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2452c8">历</text></g>
+<g class="sa-n"><title>影像 SubAgent（独立上下文）</title><circle cx="0.0" cy="-28.0" r="11.5" fill="#e8eefc" stroke="#2452c8" stroke-width="1.4" stroke-dasharray="3 2.2"/><text x="0.0" y="-24.2" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2452c8">影</text></g>
+<g class="sa-n"><title>病理 SubAgent（独立上下文）</title><circle cx="26.6" cy="-8.7" r="11.5" fill="#fcecf3" stroke="#c0397a" stroke-width="1.4" stroke-dasharray="3 2.2"/><text x="26.6" y="-4.9" text-anchor="middle" font-size="10.5" font-weight="800" fill="#c0397a">病</text></g>
+<g class="sa-n"><title>病历 SubAgent（独立上下文）</title><circle cx="16.5" cy="22.7" r="11.5" fill="#e3f4f8" stroke="#0e7490" stroke-width="1.4" stroke-dasharray="3 2.2"/><text x="16.5" y="26.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0e7490">历</text></g>
 <g class="sa-n kbn"><title>知识库 SubAgent（独立上下文）</title><circle cx="-16.5" cy="22.7" r="11.5" fill="#f3eefd" stroke="#7a4fd0" stroke-width="1.4" stroke-dasharray="3 2.2"/><text x="-16.5" y="26.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7a4fd0">知</text></g>
-<g class="sa-n"><title>分子 SubAgent（独立上下文）</title><circle cx="-26.6" cy="-8.7" r="11.5" fill="#fff" stroke="#7a4fd0" stroke-width="1.4" stroke-dasharray="3 2.2"/><text x="-26.6" y="-4.9" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7a4fd0">分</text></g>
+<g class="sa-n"><title>分子 SubAgent（独立上下文）</title><circle cx="-26.6" cy="-8.7" r="11.5" fill="#e8f5ec" stroke="#15803d" stroke-width="1.4" stroke-dasharray="3 2.2"/><text x="-26.6" y="-4.9" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803d">分</text></g>
 <circle r="4" fill="#0f172a"/>
 </g><text class="tx lbl" x="300" y="205">S1 分模态分析</text><text class="tx sub" x="300" y="222">5 个 SubAgent</text></g>
 
@@ -1174,7 +1203,7 @@ table.hwtb{width:100%;min-width:900px;table-layout:fixed;border-collapse:collaps
 <!-- MCP layer -->
 <rect x="36" y="618" width="1028" height="30" rx="8" fill="#f1f5f9" stroke="#e2e8f0"/>
 <text class="tx mcp" x="52" y="638">MCP × 17</text>
-<g transform="translate(150,633)" fill="none" stroke="#2452c8" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#e8eefc"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="170" y="637" font-size="11" fill="#475569">M1 CT 影像</text><g transform="translate(268,633)" fill="none" stroke="#2452c8" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#e8eefc"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="288" y="637" font-size="11" fill="#475569">M2 病理切片</text><g transform="translate(386,633)" fill="none" stroke="#2452c8" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#e8eefc"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="406" y="637" font-size="11" fill="#475569">M3 病历抽取</text><g transform="translate(504,633)" fill="none" stroke="#7a4fd0" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#f3eefd"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="524" y="637" font-size="11" fill="#475569">M4 分子解读</text><g transform="translate(622,633)" fill="none" stroke="#7a4fd0" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#f3eefd"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="642" y="637" font-size="11" fill="#475569">M5 知识库</text><g transform="translate(740,633)" fill="none" stroke="#d1502b" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#fdf0ea"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="760" y="637" font-size="11" fill="#475569">M6 证据表</text>
+<g transform="translate(150,633)" fill="none" stroke="#2452c8" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#e8eefc"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="170" y="637" font-size="11" fill="#2452c8" font-weight="700">M1 CT 影像</text><g transform="translate(268,633)" fill="none" stroke="#c0397a" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#fcecf3"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="288" y="637" font-size="11" fill="#c0397a" font-weight="700">M2 病理切片</text><g transform="translate(386,633)" fill="none" stroke="#0e7490" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#e3f4f8"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="406" y="637" font-size="11" fill="#0e7490" font-weight="700">M3 病历抽取</text><g transform="translate(504,633)" fill="none" stroke="#15803d" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#e8f5ec"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="524" y="637" font-size="11" fill="#15803d" font-weight="700">M4 分子解读</text><g transform="translate(622,633)" fill="none" stroke="#7a4fd0" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#f3eefd"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="642" y="637" font-size="11" fill="#7a4fd0" font-weight="700">M5 知识库</text><g transform="translate(740,633)" fill="none" stroke="#1e293b" stroke-width="1.4"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#f1f5f9"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g><text class="tx" x="760" y="637" font-size="11" fill="#1e293b" font-weight="700">M6 证据表</text>
 <text class="tx small n" x="1048" y="637.5" text-anchor="end">3 Hooks · 7 Skills 按需加载</text>
 
 <g class="runner" style="opacity:0;transition:opacity .3s"><circle r="10" fill="#2452c8" opacity=".16"/><circle r="5" fill="#2452c8" stroke="#ffffff" stroke-width="2"/></g>
@@ -1186,8 +1215,8 @@ table.hwtb{width:100%;min-width:900px;table-layout:fixed;border-collapse:collaps
       <article class="tech">
         <span class="tech-no">01 · 过程可控</span>
         <h3>三道 Hook 自动核查</h3>
-        <p>Skill 授以方法，Hook 把守关口。输入、工具返回、报告提交三处<b>强制校验</b>，可信不靠模型自觉。</p>
-        <div class="path"><span class="e">输入</span><i>→</i><span class="m">工具返回</span><i>→</i><span class="d">报告提交</span></div>
+        <p>核对 CT 期相，检查病理结果的来源与置信度，缺项时<b>退回补证</b>。签发前逐条核对诊断依据，证据不足时<b>退回修订</b>。</p>
+        <div class="path"><span class="e">资料输入</span><i>→</i><span class="m">工具返回</span><i>→</i><span class="d">报告提交</span></div>
       </article>
       <article class="tech">
         <span class="tech-no">02 · 证据管理</span>
@@ -1243,9 +1272,9 @@ table.hwtb{width:100%;min-width:900px;table-layout:fixed;border-collapse:collaps
 <g fill="none" stroke="#7c9cf0" stroke-width="1.4"><circle cx="326" cy="154" r="5"/><path d="M326,146 V143 M334,154 H337 M326,162 V165 M318,154 H315"/></g>
 <text x="346" y="152" font-size="15.5" font-weight="800" fill="#fff">主 Agent</text><text x="346" y="167" font-size="10" fill="#94a3b8">只收摘要 + 证据 ID</text></g>
 <g class="sat"><g transform="translate(150,74)"><circle class="ring" r="32" stroke="#2452c8"/><circle r="25" fill="#e8eefc" stroke="#2452c8" stroke-width="1.5"/><g transform="scale(.78)"><circle r="17" fill="#fff" stroke="#1e293b" stroke-width="1.5"/><circle r="9" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.3"/><path d="M-5,-3 q-4,-7 2,-8 q6,2 3,8 z" fill="#e8eefc" stroke="#2452c8" stroke-width="1.1"/><circle cx="3" cy="4" r="2.4" fill="#d1502b"/></g></g><text class="tx nm" x="150" y="26">影像</text><text class="tx hint" x="150" y="40">CT 病灶</text></g>
-<g class="sat"><g transform="translate(265,74)"><circle class="ring" r="32" stroke="#2452c8"/><circle r="25" fill="#e8eefc" stroke="#2452c8" stroke-width="1.5"/><g transform="scale(.78)"><rect x="-19" y="-11" width="38" height="22" rx="3" fill="#fff" stroke="#1e293b" stroke-width="1.5"/><rect x="-19" y="-11" width="9" height="22" fill="#e8eefc" stroke="#1e293b" stroke-width="1.5"/><path d="M-5,3 q3,-9 10,-6 t9,1 q0,8 -9,7 t-10,-2z" fill="#fdf0ea" stroke="#d1502b" stroke-width="1.2"/></g></g><text class="tx nm" x="265" y="26">病理</text><text class="tx hint" x="265" y="40">WSI 切片</text></g>
-<g class="sat"><g transform="translate(380,74)"><circle class="ring" r="32" stroke="#2452c8"/><circle r="25" fill="#e8eefc" stroke="#2452c8" stroke-width="1.5"/><g transform="scale(.78)"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fff" stroke="#1e293b" stroke-width="1.5"/><path d="M-8,-10 h16 M-8,-4 h16 M-8,2 h11 M-8,8 h14" stroke="#1e293b" stroke-width="1.2"/><circle cx="9" cy="12" r="6" fill="#e8eefc" stroke="#2452c8" stroke-width="1.3"/><path d="M13,16 l4,4" stroke="#2452c8" stroke-width="1.6"/></g></g><text class="tx nm" x="380" y="26">病历</text><text class="tx hint" x="380" y="40">报告 · 检验单</text></g>
-<g class="sat"><g transform="translate(495,74)"><circle class="ring" r="32" stroke="#7a4fd0"/><circle r="25" fill="#f3eefd" stroke="#7a4fd0" stroke-width="1.5"/><g transform="scale(.78)"><path d="M-9,-18 C13,-9 13,9 -9,18 M9,-18 C-13,-9 -13,9 9,18" fill="none" stroke="#7a4fd0" stroke-width="1.8"/><path d="M-5,-12 h10 M-3,-4 h6 M-3,4 h6 M-5,12 h10" stroke="#7a4fd0" stroke-width="1.3"/></g></g><text class="tx nm" x="495" y="26">分子</text><text class="tx hint" x="495" y="40">基因变异</text></g>
+<g class="sat"><g transform="translate(265,74)"><circle class="ring" r="32" stroke="#c0397a"/><circle r="25" fill="#fcecf3" stroke="#c0397a" stroke-width="1.5"/><g transform="scale(.78)"><rect x="-19" y="-11" width="38" height="22" rx="3" fill="#fff" stroke="#1e293b" stroke-width="1.5"/><rect x="-19" y="-11" width="9" height="22" fill="#fcecf3" stroke="#1e293b" stroke-width="1.5"/><path d="M-5,3 q3,-9 10,-6 t9,1 q0,8 -9,7 t-10,-2z" fill="#fdf0ea" stroke="#d1502b" stroke-width="1.2"/></g></g><text class="tx nm" x="265" y="26">病理</text><text class="tx hint" x="265" y="40">WSI 切片</text></g>
+<g class="sat"><g transform="translate(380,74)"><circle class="ring" r="32" stroke="#0e7490"/><circle r="25" fill="#e3f4f8" stroke="#0e7490" stroke-width="1.5"/><g transform="scale(.78)"><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#fff" stroke="#1e293b" stroke-width="1.5"/><path d="M-8,-10 h16 M-8,-4 h16 M-8,2 h11 M-8,8 h14" stroke="#1e293b" stroke-width="1.2"/><circle cx="9" cy="12" r="6" fill="#e3f4f8" stroke="#0e7490" stroke-width="1.3"/><path d="M13,16 l4,4" stroke="#0e7490" stroke-width="1.6"/></g></g><text class="tx nm" x="380" y="26">病历</text><text class="tx hint" x="380" y="40">报告 · 检验单</text></g>
+<g class="sat"><g transform="translate(495,74)"><circle class="ring" r="32" stroke="#15803d"/><circle r="25" fill="#e8f5ec" stroke="#15803d" stroke-width="1.5"/><g transform="scale(.78)"><path d="M-9,-18 C13,-9 13,9 -9,18 M9,-18 C-13,-9 -13,9 9,18" fill="none" stroke="#15803d" stroke-width="1.8"/><path d="M-5,-12 h10 M-3,-4 h6 M-3,4 h6 M-5,12 h10" stroke="#15803d" stroke-width="1.3"/></g></g><text class="tx nm" x="495" y="26">分子</text><text class="tx hint" x="495" y="40">基因变异</text></g>
 <g class="sat"><g transform="translate(610,74)"><circle class="ring" r="32" stroke="#7a4fd0"/><circle r="25" fill="#f3eefd" stroke="#7a4fd0" stroke-width="1.5"/><g transform="scale(.78)"><path d="M-19,-12 C-12,-15 -5,-15 0,-11 C5,-15 12,-15 19,-12 V14 C12,11 5,11 0,15 C-5,11 -12,11 -19,14 Z" fill="#fff" stroke="#7a4fd0" stroke-width="1.5" stroke-linejoin="round"/><path d="M0,-11 V15" stroke="#7a4fd0" stroke-width="1.3"/><path d="M-14,-5 h9 M-14,1 h9 M5,-5 h9" stroke="#7a4fd0" stroke-width="1.1"/><circle cx="9" cy="4" r="2.6" fill="#7a4fd0"/><circle cx="14" cy="8" r="1.8" fill="#7a4fd0"/><path d="M9,4 L14,8" stroke="#7a4fd0"/></g></g><text class="tx nm" x="610" y="26">知识库</text><text class="tx hint" x="610" y="40">指南 · 图文对</text></g>
 <g class="sat"><g transform="translate(265,224)"><circle class="ring" r="32" stroke="#d1502b"/><circle r="25" fill="#fdf0ea" stroke="#d1502b" stroke-width="1.5"/><g transform="scale(.78)"><path d="M0,-18 V14 M-10,16 H10 M-20,-10 H20 M-20,-10 L-25,4 M-20,-10 L-15,4 M20,-10 L15,4 M20,-10 L25,4" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round"/><path d="M-27,4 Q-20,12 -13,4 Z M13,4 Q20,12 27,4 Z" fill="#fff" stroke="#1e293b" stroke-width="1.4"/><circle cy="-19" r="2.6" fill="#d1502b"/></g></g><text class="tx nm" x="265" y="274">判定 Agent</text><text class="tx hint" x="265" y="288">只看冲突双方</text></g>
 <g class="sat"><g transform="translate(495,224)"><circle class="ring" r="32" stroke="#d1502b"/><circle r="25" fill="#fdf0ea" stroke="#d1502b" stroke-width="1.5"/><g transform="scale(.78)"><rect x="-14" y="-16" width="28" height="34" rx="3" fill="#fff" stroke="#1e293b" stroke-width="1.5"/><rect x="-6" y="-19" width="12" height="6" rx="2" fill="#fdf0ea" stroke="#d1502b" stroke-width="1.3"/><path d="M-9,-5 l2.5,2.5 l4,-5 M-9,5 l2.5,2.5 l4,-5" fill="none" stroke="#2452c8" stroke-width="1.5"/><path d="M0,-4 h8 M0,6 h8" stroke="#1e293b" stroke-width="1.2"/><path d="M-6,13 h12" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="2 2"/></g></g><text class="tx nm" x="495" y="274">检查推荐 Agent</text><text class="tx hint" x="495" y="288">只看证据缺口</text></g>
@@ -1316,12 +1345,12 @@ table.hwtb{width:100%;min-width:900px;table-layout:fixed;border-collapse:collaps
           <colgroup><col style="width:150px"><col style="width:310px"><col><col style="width:100px"></colgroup>
           <thead><tr><th>环节</th><th>华为云产品</th><th>在本项目中的作用</th><th>依据</th></tr></thead>
           <tbody>
-            <tr class=""><td class="st"><i>01</i><b>多智能体编排</b></td><td class="pd"><span>AgentArts 多智能体</span><span>工作流</span></td><td class="ds">主 Agent 与 7 个 SubAgent 编排协作，各诊断阶段用工作流串联</td><td class="lk"><a href="https://support.huaweicloud.com/productdesc-agentarts/agentarts_03_0002.html" target="_blank" rel="noopener">官方文档 ↗</a></td></tr>
-            <tr class=""><td class="st"><i>02</i><b>MCP 工具托管</b></td><td class="pd"><span>Agent / MCP 托管</span><span>Agent 网关</span></td><td class="ds">影像、病理、文档抽取等 MCP 工具统一托管与接入</td><td class="lk"><a href="https://support.huaweicloud.com/productdesc-agentarts/agentarts_03_0002.html" target="_blank" rel="noopener">官方文档 ↗</a></td></tr>
-            <tr class=""><td class="st"><i>03</i><b>知识检索服务</b></td><td class="pd"><span>AgentArts 知识库</span></td><td class="ds">承载上述两类知识，检索结果以 K-xx 录入证据表</td><td class="lk"><a href="https://support.huaweicloud.com/productdesc-agentarts/agentarts_03_0002.html" target="_blank" rel="noopener">官方文档 ↗</a></td></tr>
+            <tr class=""><td class="st"><i>01</i><b>多智能体编排</b></td><td class="pd"><span>AgentArts 多智能体</span><span>工作流</span></td><td class="ds">主 Agent 与 7 个 SubAgent 编排协作，各诊断阶段用工作流串联</td><td class="lk"><a href="https://support.huaweicloud.com/lowcode-agentarts/agentarts_05_0103.html" target="_blank" rel="noopener">官方文档 ↗</a></td></tr>
+            <tr class=""><td class="st"><i>02</i><b>MCP 工具托管</b></td><td class="pd"><span>Agent / MCP 托管</span><span>Agent 网关</span></td><td class="ds">影像、病理、文档抽取等 MCP 工具统一托管与接入</td><td class="lk"><a href="https://support.huaweicloud.com/lowcode-agentarts/agentarts_05_0135.html" target="_blank" rel="noopener">官方文档 ↗</a></td></tr>
+            <tr class=""><td class="st"><i>03</i><b>知识检索服务</b></td><td class="pd"><span>AgentArts 知识库</span></td><td class="ds">承载上述两类知识，检索结果以 K-xx 录入证据表</td><td class="lk"><a href="https://support.huaweicloud.com/highcode-agentarts/agentarts_10_099.html" target="_blank" rel="noopener">官方文档 ↗</a></td></tr>
             <tr class="r"><td class="st"><i>04</i><b>影像与病理模型</b></td><td class="pd"><span>ModelArts 在线推理</span><span>OBS</span></td><td class="ds">CT 与病理切片模型部署为在线服务，原始影像存放在 OBS</td><td class="lk"><a href="https://support.huaweicloud.com/inference-modelarts/inference2.0-modelarts-0004.html" target="_blank" rel="noopener">官方文档 ↗</a></td></tr>
-            <tr class="s"><td class="st"><i>05</i><b>观测与评估</b></td><td class="pd"><span>Trace</span><span>AgentArts 评估器</span></td><td class="ds">调用链留痕支撑证据追溯，评估器自动打分</td><td class="lk"><a href="https://support.huaweicloud.com/productdesc-agentarts/agentarts_03_0002.html" target="_blank" rel="noopener">官方文档 ↗</a></td></tr>
-            <tr class="s last"><td class="st"><i>06</i><b>托管运行与安全</b></td><td class="pd"><span>运行时托管</span><span>IAM / API Key</span><span>安全沙箱</span></td><td class="ds">平台负责部署与隔离运行，API 经鉴权对外提供</td><td class="lk"><a href="https://support.huaweicloud.com/productdesc-agentarts/agentarts_03_0002.html" target="_blank" rel="noopener">官方文档 ↗</a></td></tr>
+            <tr class="s"><td class="st"><i>05</i><b>观测与评估</b></td><td class="pd"><span>Trace</span><span>AgentArts 评估器</span></td><td class="ds">调用链留痕支撑证据追溯，评估器自动打分</td><td class="lk"><a href="https://support.huaweicloud.com/ops-agentarts/agentarts_14_0002.html" target="_blank" rel="noopener">官方文档 ↗</a></td></tr>
+            <tr class="s last"><td class="st"><i>06</i><b>托管运行与安全</b></td><td class="pd"><span>运行时托管</span><span>IAM / API Key</span><span>安全沙箱</span></td><td class="ds">平台负责部署与隔离运行，API 经鉴权对外提供</td><td class="lk"><a href="https://support.huaweicloud.com/highcode-agentarts/agentarts_10_029.html" target="_blank" rel="noopener">官方文档 ↗</a></td></tr>
           </tbody>
         </table>
       </div>
@@ -1337,7 +1366,8 @@ table.hwtb{width:100%;min-width:900px;table-layout:fixed;border-collapse:collaps
     <div class="section-head reveal">
       <p class="eyebrow">Interactive demo</p>
       <h2 class="section-title">同一套流程，三种走向</h2>
-      <p class="section-sub">选择病例，查看智能体形成诊断意见的依据。演示暂停时，请以医生的身份作出选择。</p>
+      <p class="section-sub">选择病例，查看智能体形成诊断意见的依据。</p>
+      <div class="doc-cue"><span class="dc-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.6"/><path d="M4.5 20.5c.8-4 3.8-6.3 7.5-6.3s6.7 2.3 7.5 6.3"/><path d="M12 14.6v3.2M10.4 16.2h3.2"/></svg></span><div><b>需要你作为医生参与决策</b><span>演示会在关键节点自动暂停，请点选处理方式后继续</span></div></div>
     </div>
     <div class="tabs reveal" role="tablist" aria-label="选择演示病例" id="tabs"></div>
     <div class="casebar" role="tabpanel" id="case-panel">
@@ -1564,12 +1594,12 @@ const ASK = (q, body, opts) => ({t:"ask", q, body, opts});
 const K = (kind, id, title, body, src) => ({t:"kb", kind, id, title, body, src});
 const KP = (...xs) => xs.map((x, i) => i % 2 ? `<span class="ke">—${x}→</span>` : `<span class="kn">${x}</span>`).join("");
 const SIGN = () => [S("sign"), ASK("医生终审", "报告已通过最终核查，请审核后签发。", [{label:"签发报告", steps:[L("doctor","医生","已审核并签发。",{tone:"ok"})]}]), {t:"report"}];
-const T = (head, rows) => `<table class="rt"><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
+const T = (head, rows) => `<table class="rt"><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c,i) => `<td data-label="${head[i]}"><div>${c}</div></td>`).join("")}</tr>`).join("")}</tbody></table>`;
 const SUMM = (sex, age, sub, dl, steps) => {
   const chip = t => { const m = t.match(/^(.*?)（(.*)）$/); return `<span>${m ? `${m[1]}<small>${m[2]}</small>` : t}</span>`; };
   return `<div class="csum"><div class="cs-l"><div class="cs-pt"><i class="cs-av">${sex}</i><div><b>${sex} · ${age} 岁</b>${sub ? `<span>${sub}</span>` : ""}</div></div><dl class="cs-dl">${dl.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl></div><div class="cs-r"><p class="cs-h">检查经过</p><ol class="cs-tl">${steps.filter(Boolean).map(([k, ts, w]) => `<li${w ? ' class="w"' : ""}><em>${k}</em><div class="chips">${ts.map(chip).join("")}</div></li>`).join("")}</ol></div></div>`;
 };
-const C = (...ids) => ids.map(i => `<cite>${i}</cite>`).join("");
+const C = (...ids) => ids.map(i => `<cite data-kind="${i[0]}"><button type="button" data-ev="${i.split(" ")[0]}" aria-haspopup="dialog">${i}</button></cite>`).join("");
 const WHO = {
   hook:"Hook", main:"主智能体", img:"影像", path:"病理", emr:"病历", kb:"知识库",
   mol:"分子", ledger:"证据表", judge:"判定智能体", rec:"检查推荐", doctor:"医生"
@@ -1597,7 +1627,7 @@ colon: {
   id:"A", tab:"结肠癌", tag:"分步补检 · 分歧复核",
   patient:"男，52 岁", history:"便血伴排便习惯改变 2 个月", scan:"腹部增强 CT",
   focus:["肠镜活检能明确什么？", "两次 CEA 检测以哪次为准？", "如何看待免疫组化与 AI 的分歧？", "是否补做 RAS / BRAF 检测？"],
-  meta:[["报告编号","DX-2026-A017"],["患者","男 · 52 岁 · ID P-0417（示意）"],["申请科室","胃肠外科"],["资料","CT → 活检 · IHC · CEA → RAS/BRAF"]],
+  meta:[["报告编号","DX-2026-A017"],["患者","男 · 52 岁 · ID P-0417（示意）"],["申请科室","胃肠外科"],["检查资料",c => "增强 CT、活检、IHC、CEA" + (c.ras ? "、RAS/BRAF" : "")]],
   imgs:{
     ct:{src:"assets/a-ct.jpg", kind:"CT", short:"增强 CT · 门脉期", title:"腹部增强 CT · 门脉期 · 轴位", meta:"W 400 / L 40 · 5 mm", credit:"Hellerhoff · CC BY-SA 4.0"},
     he:{src:"assets/a-he.jpg", kind:"WSI", short:"肠镜活检 H&E", title:"肠镜活检 · H&E · 中倍", meta:"20× · 256 px 切块", credit:"CoRus13 · CC BY-SA 4.0"},
@@ -1717,7 +1747,18 @@ colon: {
   ],
   report: c => ({
     title:"结构化诊断报告 · 病例 A",
-    figs:[["ct","腹部增强 CT 门脉期：升结肠肿块（红框，E-01），肠系膜淋巴结性质待定（黄圈，E-02）"],["he","肠镜活检 H&E：AI 癌概率热图，腺癌区域（E-03）；MSI 预测越出适用范围（E-04，未采信）"],["mlh1","IHC MLH1：肿瘤细胞核阴性、间质内对照阳性，判读为 dMMR（E-05，采信）"]],
+    findings:[
+      ["病理诊断","升结肠腺癌，中分化","E-03"],
+      ["MMR 状态","错配修复缺陷（dMMR）","E-05","R-02"],
+      ["分子分型",c.ras ? "RAS / BRAF 野生型" : "RAS / BRAF 暂未送检，已记录偏离",c.ras ? "E-10" : "D-01"],
+      ["临床分期","区域淋巴结性质待定，分期需进一步评估","E-02"],
+      ["遗传风险","模型提示 Lynch 综合征可能，待医生确认","E-09"]
+    ],
+    review:[
+      ["MMR 判读","采信免疫组化结果。AI 预测为 MSS，但活检标本超出模型适用范围。建议胚系检测，需医生确认。","R-02"],
+      ["CEA 变化","两次检测日期不同，均予保留。本次评估采用最新值 12.1 ng/mL。","R-01"]
+    ],
+    figs:[["ct","红框标出升结肠肿块，黄圈标出性质待定的肠系膜淋巴结。","E-01","E-02"],["he","热图标出腺癌区域。MSI 预测超出模型适用范围，未予采信。","E-03","E-04"],["mlh1","肿瘤细胞核阴性，间质内对照阳性。报告采信 dMMR 判读。","E-05"]],
     sec:[
       ["临床摘要", SUMM("男", 52, "门诊首诊", [["主诉","便血伴排便习惯改变 2 个月"]], [
         ["首诊资料",["腹部增强 CT（门脉期）"]],
@@ -1739,8 +1780,6 @@ colon: {
         ["T","待评估（需结合 CT 浸润深度或术后病理）","E-01 仅提示肿块"],
         ["N","<b>待定</b>","E-02 不确定（Stop 最终核查退回后修订）"],
         ["M","腹部未见转移；胸部未评估","建议补充胸部 CT"]]) + `<p class="imp">资料不足以给出完整 TNM 分期，报告不做推断。</p>`],
-      ["综合诊断意见", `<ol><li><mark>升结肠腺癌，中分化</mark>（病理确诊）${C("E-03")}</li><li><mark>错配修复缺陷（dMMR）</mark>${C("E-05","R-02")}；Lynch 综合征<b>可能</b>，待胚系检测${C("E-09")}</li><li>分子分型：${c.ras ? `<mark>RAS / BRAF 野生型</mark>${C("E-10")}` : `RAS / BRAF <b>未检测</b>（医生记录偏离）${C("D-01")}`}</li><li>区域淋巴结性质待定，<mark>分期待进一步评估</mark>${C("E-02")}</li></ol>`],
-      ["证据冲突说明", `<ol><li><b>MMR</b>：IHC = dMMR vs 病理 AI = MSS（超出适用范围）→ <mark>采信 IHC</mark>${C("R-02")}；提示 Lynch 综合征可能，建议胚系检测；<b>需医生确认</b>。</li><li><b>CEA</b>：两次检测时间不同，<mark>属假冲突</mark>；两值并存，按最新值 12.1 ng/mL 评估${C("R-01")}。</li></ol>`, "conf"],
       ["检查与控费", T(["批次","检查","开具理由","结果"],[
         ["① 首诊","腹部增强 CT","—","升结肠占位（E-01）"],
         ["② CT 异常","结肠镜活检 + IHC、CEA","需要组织学确诊","腺癌、dMMR（E-03 / E-05）"],
@@ -1760,7 +1799,7 @@ liver: {
   id:"B", tab:"肝占位", tag:"证据充分 · 适时早停",
   patient:"男，61 岁", history:"慢性乙肝病史 20 年，体检超声发现肝占位", scan:"多期增强 CT",
   focus:["本例适用 LI-RADS 分级吗？", "两期 CT 如何支持诊断？", "病史与 AFP 能提供哪些线索？", "本例为何暂不建议肝穿刺？"],
-  meta:[["报告编号","DX-2026-B052"],["患者","男 · 61 岁 · ID P-0533（示意）"],["申请科室","肝胆外科"],["资料","增强 CT → AFP · 既往病历"]],
+  meta:[["报告编号","DX-2026-B052"],["患者","男 · 61 岁 · ID P-0533（示意）"],["申请科室","肝胆外科"],["检查资料","增强 CT、AFP、既往病历"]],
   imgs:{
     art:{src:"assets/b-art.jpg", kind:"CT", short:"增强 CT · 动脉期", title:"腹部增强 CT · 动脉期 · 轴位", meta:"W 350 / L 50", credit:"Guite, Hinshaw & Lee · CC BY 3.0"},
     pv:{src:"assets/b-pv.jpg", kind:"CT", short:"增强 CT · 门脉期", title:"腹部增强 CT · 门脉期 · 轴位", meta:"W 350 / L 50", credit:"Guite, Hinshaw & Lee · CC BY 3.0"}
@@ -1823,7 +1862,13 @@ liver: {
   ],
   report: () => ({
     title:"结构化诊断报告 · 病例 B",
-    figs:[["art","动脉期：肝右叶 S7 占位非环形高强化（E-01）"],["pv","门脉期：同一病灶廓清（E-02），背景肝硬化（E-03）"]],
+    findings:[
+      ["临床诊断","肝右叶 S7 肝细胞癌（LI-RADS LR-5）","E-06","K-02"],
+      ["检验结果","AFP 显著升高，支持临床诊断","E-04"],
+      ["肝脏背景","乙肝相关肝硬化","E-03"]
+    ],
+    review:[["诊断名称","既往病历记录“肝癌待排”。按指南分类，肝细胞癌属于原发性肝癌。影像给出了更具体的诊断，两者并无冲突。","E-05","K-04"]],
+    figs:[["art","肝右叶 S7 占位呈非环形高强化。","E-01"],["pv","同一病灶出现廓清，背景肝脏有肝硬化表现。","E-02","E-03"]],
     sec:[
       ["临床摘要", SUMM("男", 61, "体检发现", [["病史","慢性乙型肝炎 20 年"],["发现","体检超声发现肝占位"],["既往病历","「肝癌待排」"]], [
         ["首诊资料",["多期增强 CT（动脉期 / 门脉期 / 延迟期）"]],
@@ -1838,11 +1883,9 @@ liver: {
         ["非周边廓清","有","✓"],
         ["包膜强化","延迟期未评估","—"]]) + `<p class="imp"><b>判读</b>LR-5（确定为肝细胞癌）${C("E-06","K-02")}，适用前提：肝硬化 / 慢性乙肝高危人群 ✓</p>`],
       ["实验室检查", T(["项目","结果","参考范围","证据"],[["AFP","<b>860 ng/mL ↑</b>","＜ 20 ng/mL",C("E-04")]])],
-      ["综合诊断意见",`<ol><li><mark>肝右叶 S7 肝细胞癌</mark>（<b>临床诊断</b>，LI-RADS LR-5）${C("E-06")}；AFP 显著升高佐证${C("E-04")}</li><li><mark>乙肝相关肝硬化</mark>${C("E-03")}</li></ol>`],
       ["鉴别诊断", T(["候选","鉴别要点","结论"],[
         ["肝内胆管癌","典型为环形强化、延迟期渐进强化；本例非环形强化且 AFP 明显升高","不支持" + C("K-01")],
         ["肝血管瘤","典型为周边结节样强化、向心性填充、无廓清；本例有廓清","不支持"]])],
-      ["证据冲突说明",`病历「肝癌」与影像「肝细胞癌」在指南病理分类中为上下位概念（肝细胞癌属于原发性肝癌），<b>不算冲突</b>，采用更具体的子类${C("K-04")}。`, "conf"],
       ["检查与控费", T(["环节","处理","结果"],[
         ["① 首诊","多期增强 CT（输入检查一次通过）","S7 占位，LI-RADS LR-5"],
         ["② CT 异常","只补 AFP 抽血 + 调取既往病历","AFP 860 ng/mL，佐证肝细胞癌"],
@@ -1860,7 +1903,7 @@ pancreas: {
   id:"C", tab:"胰腺占位", tag:"证据不足 · 医生决策",
   patient:"女，66 岁", history:"上腹痛伴消瘦 3 个月", scan:"腹部增强 CT",
   focus:["哪些影像表现提示胰腺病变？", "首次活检能否排除恶性？", "取材量如何影响病理判断？", "再次取材还是先请多学科会诊？"],
-  meta:[["报告编号","DX-2026-C009"],["患者","女 · 66 岁 · ID P-0291（示意）"],["申请科室","消化内科"],["资料","增强 CT → CA19-9 · EUS-FNA"]],
+  meta:[["报告编号","DX-2026-C009"],["患者","女 · 66 岁 · ID P-0291（示意）"],["申请科室","消化内科"],["检查资料",c => "增强 CT、CA19-9、EUS-FNA" + (c.rebiopsy ? "、EUS-FNB" : "")]],
   imgs:{
     ct:{src:"assets/c-ct.jpg", kind:"CT", short:"增强 CT · 门脉期", title:"腹部增强 CT · 门脉期 · 轴位", meta:"W 400 / L 40", credit:"Hellerhoff · CC BY-SA 3.0"},
     fna:{src:null, kind:"WSI", short:"EUS-FNA 首次活检", title:"EUS-FNA 活检切片", ph:"EUS-FNA 切片 · 送检组织少量"},
@@ -1946,7 +1989,20 @@ pancreas: {
   ],
   report: c => ({
     title:"结构化诊断报告 · 病例 C",
-    figs:[["ct","增强 CT：胰体尾低密度占位（E-01），远端胰管扩张（E-02）"],["fnb","重复 EUS-FNB 细胞学：多处见癌细胞团（E-05），与 CT 一致"]],
+    findings:c.rebiopsy ? [
+      ["病理诊断","胰体尾导管腺癌，中分化","E-05"],
+      ["检验结果","CA19-9 升高","E-04"],
+      ["手术评估","可切除性待评估"]
+    ] : [
+      ["诊断待定","胰腺导管腺癌与肿块型胰腺炎待鉴别","R-01"],
+      ["检验结果","CA19-9 升高","E-04"],
+      ["医生决定","提交多学科会诊（MDT）讨论","D-01"]
+    ],
+    review:[
+      ["影像与病理","CT 倾向导管腺癌，首次活检组织量少，未见癌细胞。智能体无法判定，已提交医生复核。","R-01"],
+      c.rebiopsy ? ["重复取材","医生选择多点取材，复检结果与 CT 一致。取样部位不同，原有分歧已解除。","E-05"] : ["待会诊","医生决定暂不重复取材，保留两种可能，交由 MDT 讨论。","D-01"]
+    ],
+    figs:[["ct","胰体尾可见低密度占位，远端胰管扩张。","E-01","E-02"],["fnb","多处可见癌细胞团，与 CT 所见一致。","E-05"]],
     sec:[
       ["临床摘要", SUMM("女", 66, "", [["主诉","上腹痛伴消瘦 3 个月"]], [
         ["首诊资料",["腹部增强 CT（胰腺期 + 门脉期）"]],
@@ -1963,12 +2019,6 @@ pancreas: {
         ["胰腺导管腺癌","低密度占位 + 远端胰管扩张 + CA19-9 升高" + (c.rebiopsy ? " + FNB 阳性" : ""),c.rebiopsy ? "—" : "首次活检未见癌（组织量少）"],
         ["肿块型慢性胰腺炎","首次活检见纤维化伴慢性炎",c.rebiopsy ? "FNB 已见癌，排除" : "CA19-9 明显升高不典型"],
         ["自身免疫性胰腺炎","—",c.rebiopsy ? "FNB 已见癌，排除" : "血清 IgG4 未检测"]]) + `<p class="imp">鉴别候选来自指南${C("K-01")}；CT 与导管腺癌教科书典型图更相似${C("K-02")}。</p>`],
-      ["综合诊断意见", c.rebiopsy
-        ? `<ol><li><mark>胰体尾导管腺癌，中分化</mark>（<b>病理确诊</b>）${C("E-05")}</li><li>CA19-9 升高${C("E-04")}</li><li><mark>可切除性待评估</mark></li></ol>`
-        : `<b>诊断待定</b>：<mark>胰腺导管腺癌与肿块型胰腺炎待鉴别</mark>${C("R-01","D-01")}，需 MDT 决定。`],
-      ["证据冲突说明", c.rebiopsy
-        ? `CT 倾向导管腺癌 vs 首次活检未见癌 → 判定 Agent 无法判定，<b>已提交医生</b>${C("R-01")}；医生选择重复多点取材，新证据与 CT 一致，冲突解除（取样部位不同）。`
-        : `CT 倾向导管腺癌 vs 活检未见癌（组织量少）→ 无法判定，<b>已提交医生</b>${C("R-01")}；医生提交 MDT${C("D-01")}。`, "conf"],
       ["检查与控费", T(["批次","检查","开具理由","结果"],[
         ["① 首诊","腹部增强 CT","—","胰体尾占位（E-01）"],
         ["② CT 异常","EUS-FNA、CA19-9","需要组织学定性","未见癌（组织少）；CA19-9 升高"],
@@ -2008,7 +2058,7 @@ function heatHTML(anim){
 function vimgHTML(key, from = Infinity){
   const im = CASES[cur].imgs[key], d = vmarks[key] || {};
   if (!im.src) return `<div class="vph"><span>${im.kind}</span>${im.ph}</div>`;
-  const marks = (d.marks || []).map((m, i) => `<div class="mk ${m.tone || ""} ${m.ring ? "ring" : ""} ${m.y < 12 ? "in" : ""} ${i >= from ? "anim" : ""}" style="left:${m.x}%;top:${m.y}%;width:${m.w}%;height:${m.h}%;animation-delay:${(i - from) * 260}ms"><b>${m.label}</b></div>`).join("");
+  const marks = (d.marks || []).map((m, i) => `<div class="mk ${m.x > 45 ? "align-end" : ""} ${m.tone || ""} ${m.ring ? "ring" : ""} ${m.y < 12 ? "in" : ""} ${i >= from ? "anim" : ""}" style="left:${m.x}%;top:${m.y}%;width:${m.w}%;height:${m.h}%;animation-delay:${(i - from) * 260}ms"><b>${m.label}</b></div>`).join("");
   return `<div class="vimg"><img src="${im.src}" alt="${esc(im.title)}">${d.heat ? `<div class="heatclip"><div class="heatwrap">${heatHTML(from === 0)}</div></div>` : ""}${marks}</div>`;
 }
 function renderViewer(key, o = {}){
@@ -2163,32 +2213,87 @@ function reportHTML(r){
   const ev = ledger.filter(e => /^E-/.test(e.id)).length, rr = ledger.filter(e => /^R-/.test(e.id)).length, dd = ledger.filter(e => /^D-/.test(e.id)).length;
   const now = new Date(), pad = n => String(n).padStart(2, "0");
   const ts = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
-  const trace = `<div class="tnum"><span><b>${ev}</b>患者证据</span><span><b>${kk}</b>知识证据</span><span><b>${rr}</b>判定记录</span>${dd ? `<span><b>${dd}</b>医生决定</span>` : ""}</div><div class="trace">
-    <span class="bd s-ok">采信 ${cnt("采信")}</span><span class="bd s-off">未采信 ${cnt("未采信")}</span>
-    <span class="bd s-warn">不确定 / 待确认 ${cnt("不确定") + cnt("待确认") + cnt("待定")}</span>
-    <span class="bd s-in">LLM 推断 ${ledger.filter(e => e.type === "LLM 推断").length}</span>
-    <span class="bd s-ok">开具检查 ${ctx.orders.filter(o => o.st === "done").length} 项</span><span class="bd s-in">未开具 ${ctx.orders.filter(o => o.st === "skip" || o.st === "hold").length} 项</span>
-    <span class="bd ${ctx.stopFail ? "s-bad" : "s-ok"}">Stop 最终核查 ${ctx.stops} 次${ctx.stopFail ? `（退回 ${ctx.stopFail} 次）` : ""}</span></div>
-    `;
-  const pick = h => (r.sec.find(x => x[0] === h) || [,""])[1];
-  const KEY = ["综合诊断意见","证据冲突说明","免责声明"];
-  const tabs = r.sec.filter(x => !KEY.includes(x[0]));
-  return `<div class="report rcard">
-    <div class="rh"><div><h4>${r.title}</h4><span>每条结论均引用证据 ID，点击可查看来源</span></div><svg class="seal" viewBox="0 0 140 140" role="img" aria-label="医生签发印章"><defs><path id="sealArc" d="M70,70 m-47,0 a47,47 0 1,1 94,0"/><filter id="sealRough"><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.7 1.3"/><feComposite in="SourceGraphic" operator="in"/></filter></defs><g filter="url(#sealRough)" fill="#c8202a" stroke="#c8202a"><circle cx="70" cy="70" r="64" fill="none" stroke-width="4"/><circle cx="70" cy="70" r="58" fill="none" stroke-width="1.2"/><text font-size="13.5" font-weight="800" letter-spacing="3" stroke="none"><textPath href="#sealArc" startOffset="50%" text-anchor="middle">腹部肿瘤诊断中心</textPath></text><path stroke="none" d="M70,52 l4.1,8.4 9.2,1.3 -6.7,6.5 1.6,9.2 -8.2,-4.3 -8.2,4.3 1.6,-9.2 -6.7,-6.5 9.2,-1.3z" transform="translate(0,-6)"/><text x="70" y="96" font-size="19" font-weight="900" text-anchor="middle" letter-spacing="2" stroke="none">医生签发</text><text x="70" y="113" font-size="8.5" font-weight="700" text-anchor="middle" letter-spacing="1" stroke="none">${ts.slice(0,10)}</text></g></svg></div>
-    <div class="rmeta">${c.meta.map(([k, v]) => `<div><span>${k}</span>${v}</div>`).join("")}</div>
-    ${figs.length ? `<div class="rfigs">${figs.map(([k, cap], i) => `<figure class="rfig"><div class="rfw">${vimgHTML(k)}</div><figcaption><b>图 ${i + 1}</b>　${cap}<small>${c.imgs[k].credit}</small></figcaption></figure>`).join("")}</div>` : ""}
+  const icons = {
+    file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8m-8 4h5"/>',
+    findings:'<path d="M9 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3"/><rect x="9" y="2" width="6" height="5" rx="1.5"/><path d="M9 14h6m-3-3v6"/>',
+    review:'<circle cx="10" cy="10" r="7.5"/><path d="m16 16 5 5M7 10l2 2 4-4"/>',
+    link:'<path d="M10 13a5 5 0 0 0 7 .2l3.5-3.5a5 5 0 0 0-7-7L11 5m2 14-2.5 2.3a5 5 0 0 1-7-7L7 11a5 5 0 0 1 7 .1"/>',
+    down:'<path d="m6 9 6 6 6-6"/>'
+  };
+  const icon = key => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icons[key]}</svg>`;
+  const tabs = r.sec.filter(([name]) => name !== "免责声明");
+  const disclaimer = r.sec.find(([name]) => name === "免责声明")[1];
+  const stats = [
+    ["患者证据",ev],["知识证据",kk],["判定记录",rr],...(dd ? [["医生决定",dd]] : [])
+  ];
+  const counts = [
+    ["采信",cnt("采信")],["未采信",cnt("未采信")],["不确定或待确认",cnt("不确定")+cnt("待确认")+cnt("待定")],
+    ["模型推断",ledger.filter(e => e.type === "LLM 推断").length],
+    ["已开具检查",ctx.orders.filter(o => o.st === "done").length],
+    ["未开具检查",ctx.orders.filter(o => ["skip","hold","dev"].includes(o.st)).length]
+  ];
+  return `<article class="report rcard" aria-labelledby="report-title">
+    <header class="rh"><div class="rlogo">${icon("file")}</div><div><h4 id="report-title">${r.title}</h4><span>模拟报告 · 点击证据编号查看来源</span></div>
+      <svg class="seal" viewBox="0 0 140 140" role="img" aria-label="医生签发印章"><defs><path id="sealArc" d="M70,70 m-47,0 a47,47 0 1,1 94,0"/><filter id="sealRough"><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.7 1.3"/><feComposite in="SourceGraphic" operator="in"/></filter></defs><g filter="url(#sealRough)" fill="#c8202a" stroke="#c8202a"><circle cx="70" cy="70" r="64" fill="none" stroke-width="4"/><circle cx="70" cy="70" r="58" fill="none" stroke-width="1.2"/><text font-size="13.5" font-weight="800" letter-spacing="3" stroke="none"><textPath href="#sealArc" startOffset="50%" text-anchor="middle">腹部肿瘤诊断中心</textPath></text><path stroke="none" d="M70,52 l4.1,8.4 9.2,1.3 -6.7,6.5 1.6,9.2 -8.2,-4.3 -8.2,4.3 1.6,-9.2 -6.7,-6.5 9.2,-1.3z" transform="translate(0,-6)"/><text x="70" y="96" font-size="19" font-weight="900" text-anchor="middle" letter-spacing="2" stroke="none">医生签发</text><text x="70" y="113" font-size="8.5" font-weight="700" text-anchor="middle" letter-spacing="1" stroke="none">${ts.slice(0,10)}</text></g></svg>
+    </header>
+    <dl class="rmeta">${c.meta.map(([k,v]) => `<div><dt>${k}</dt><dd>${typeof v === "function" ? v(ctx) : v}</dd></div>`).join("")}</dl>
     <div class="rsum">
-      <div class="rbox"><h5>综合诊断意见</h5>${pick("综合诊断意见")}</div>
-      <div class="rbox conf"><h5>证据冲突说明</h5>${pick("证据冲突说明")}</div>
+      <div class="rbox"><h5>${icon("findings")}综合诊断意见</h5>
+        <dl>${r.findings.map(([label,body,...ids]) => `<div><dt>${label}</dt><dd>${body}</dd><dd class="rrefs">${C(...ids)}</dd></div>`).join("")}</dl>
+      </div>
+      <div class="rbox review"><h5>${icon("review")}证据复核</h5>
+        ${r.review.map(([label,body,...ids]) => `<div class="rnote"><b>${label}</b>${C(...ids)}<p>${body}</p></div>`).join("")}
+      </div>
     </div>
-    <div class="rtrace"><h5>证据追溯</h5>${trace}</div>
+    ${figs.length ? `<div class="rfigs">${figs.map(([k,cap,...ids],i) => `<figure class="rfig">
+      <div class="rfw">${vimgHTML(k)}</div>
+      <figcaption><div><b>图 ${i+1}　${c.imgs[k].short}</b><span class="rrefs">${C(...ids)}</span></div>${cap}</figcaption>
+      <small>${c.imgs[k].credit}</small>
+    </figure>`).join("")}</div>` : ""}
+    <details class="rtrace">
+      <summary><b>${icon("link")}证据追溯</b><span class="rstats">${stats.map(([k,n]) => `<span>${k} <strong>${n}</strong></span>`).join("")}</span>
+        <span class="rstop">最终核查 ${ctx.stops} 次${ctx.stopFail ? ` · 退回修订 ${ctx.stopFail} 次` : ""}</span>${icon("down")}</summary>
+      <div>${counts.map(([k,n]) => `<span>${k} <strong>${n}</strong></span>`).join("")}</div>
+    </details>
     <div class="rdetail">
-      <div class="rtabs" role="tablist">${tabs.map(([h], i) => `<button class="rtab ${i ? "" : "on"}" data-i="${i}">${h}</button>`).join("")}<span>详细内容 · 点击切换</span></div>
-      ${tabs.map(([h, bd], i) => `<div class="rpanel" data-i="${i}" ${i ? "hidden" : ""}>${bd}</div>`).join("")}
+      <div class="rtabs" role="tablist" aria-label="报告详情">${tabs.map(([h],i) => `<button type="button" role="tab" id="rtab-${i}" aria-selected="${i===0}" aria-controls="rpanel-${i}" tabindex="${i ? -1 : 0}" class="rtab">${h}</button>`).join("")}</div>
+      ${tabs.map(([,bd],i) => `<div class="rpanel" id="rpanel-${i}" role="tabpanel" aria-labelledby="rtab-${i}" tabindex="0" ${i ? "hidden" : ""}>${bd}</div>`).join("")}
     </div>
-    <div class="rsign"><div><span>报告生成</span>腹诊有据（示意版本）</div><div><span>审核签发</span>主治医师（示意）</div><div><span>签发时间</span>${ts}</div></div>
-    <p class="rfoot"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5"/><path d="M8 7v4.2M8 4.8v.2"/></svg>${pick("免责声明")}</p>
-  </div>`;
+    <footer class="rsign">
+      <span>报告生成<b>腹诊有据（示意版本）</b></span><span>审核签发<b>主治医师（示意）</b></span><span>签发时间<b>${ts}</b></span>
+      <p>${disclaimer}</p>
+    </footer>
+    <dialog class="rsource" aria-labelledby="source-title"><form method="dialog"><h5 id="source-title"></h5><button type="submit" aria-label="关闭证据来源">×</button></form><p></p><small></small></dialog>
+  </article>`;
+}
+function bindReport(root){
+  const source = root.querySelector(".rsource");
+  root.querySelectorAll("[data-ev]").forEach(button => {
+    button.onclick = () => {
+      const e = ledger.find(row => row.id === button.dataset.ev);
+      if (!e) return;
+      source.querySelector("h5").textContent = e.id + " · " + e.node;
+      source.querySelector("p").textContent = e.txt;
+      source.querySelector("small").textContent = [e.src,e.type,e.st].join(" · ");
+      source.showModal();
+    };
+  });
+  const tabs = [...root.querySelectorAll(".rtab")];
+  tabs.forEach((tab,i) => {
+    tab.onclick = () => tabs.forEach(t => {
+      const on = t === tab;
+      t.tabIndex = on ? 0 : -1;
+      t.setAttribute("aria-selected", String(on));
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    tab.onkeydown = e => {
+      const j = {ArrowLeft:(i+tabs.length-1)%tabs.length, ArrowRight:(i+1)%tabs.length, Home:0, End:tabs.length-1}[e.key];
+      if(j === undefined) return;
+      e.preventDefault();
+      tabs[j].focus();
+      tabs[j].click();
+    };
+  });
 }
 async function exec(s, my){
   switch (s.t) {
@@ -2261,10 +2366,7 @@ async function exec(s, my){
     case "report": {
       visited.add(railOn); railOn = null; setRail(null);
       $("#report").innerHTML = reportHTML(CASES[cur].report(ctx));
-      $("#report").querySelectorAll(".rtab").forEach(t => t.onclick = () => {
-        $("#report").querySelectorAll(".rtab").forEach(x => x.classList.toggle("on", x === t));
-        $("#report").querySelectorAll(".rpanel").forEach(x => x.hidden = x.dataset.i !== t.dataset.i);
-      });
+      bindReport($("#report"));
       $("#report").scrollIntoView({behavior:"smooth", block:"start"});
       break;
     }
