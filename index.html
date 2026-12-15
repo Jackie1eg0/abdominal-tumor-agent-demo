@@ -688,6 +688,8 @@ table.data td:last-child,table.data th:last-child{text-align:right}
 .footer{padding:2.2rem 0;border-top:1px solid var(--line);background:var(--wash)}
 .footer p{color:var(--muted);font-size:.85rem;text-align:center}
 .footer p+p{margin-top:.3rem;font-size:.8rem;color:var(--faint)}
+.footer .fsep{display:inline-block;width:1px;height:.8em;margin:0 .8rem;background:var(--line-dark);vertical-align:-.05em}
+.footer a{color:inherit;text-decoration:underline;text-underline-offset:2px}.footer a:hover{color:var(--accent)}
 
 .reveal{opacity:0;transform:translateY(18px);transition:opacity 600ms ease,transform 600ms ease}
 .reveal.in{opacity:1;transform:none}
@@ -705,7 +707,7 @@ table.data td:last-child,table.data th:last-child{text-align:right}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal,.stagger>*{opacity:1!important;transform:none!important}}
 
-/* ===== 版式参考 MediPrism，配色为临床蓝 + 珊瑚橙 ===== */
+/* ===== 配色：临床蓝 + 珊瑚橙 ===== */
 .workbench,.rcard{border-radius:14px;border-color:var(--line-dark)!important}
 .viewer{border-radius:10px}
 .od{font-size:.86rem;font-weight:700;padding:.1rem .55rem;border-radius:4px;border:1px solid;animation:fin .35s}
@@ -1438,9 +1440,9 @@ table.hwtb{width:100%;min-width:900px;table-layout:fixed;border-collapse:collaps
 
 <footer class="footer">
   <div class="container">
-    <p>© 2026 腹部肿瘤诊断 Agent 团队　|　系统定位为医生的辅助决策工具，诊断与治疗以临床医生判断为准。</p>
-    <p>交互演示为剧本式模拟，病例、证据 ID 与模型输出均为示意；RADAR、TITAN 等模型权重限非商用，本项目仅用于科研、比赛与课题演示。</p>
-    <p>演示中的 CT、病理与细胞学图像为 Wikimedia Commons 上的真实开放授权图像，经裁剪后叠加示意标注（标注与概率均为演示用）：Hellerhoff（CC BY-SA 4.0 / 3.0）、CoRus13（CC BY-SA 4.0）、Kristie Guite, Louis Hinshaw &amp; Fred Lee（CC BY 3.0）、Ed Uthman（CC BY 2.0）。详见 README。</p>
+    <p>© 2026 腹部肿瘤诊断 Agent 团队<span class="fsep"></span>辅助决策工具，诊疗以临床医生判断为准</p>
+    <p>演示为剧本式模拟，病例与模型输出均为示意，仅用于科研与比赛展示</p>
+    <p>图像来自 Wikimedia Commons（Hellerhoff、CoRus13、K. Guite 等、Ed Uthman · CC BY / BY-SA），<a href="https://github.com/jackie1eg0/abdominal-tumor-agent-demo#图像来源与授权">授权详情</a></p>
   </div>
 </footer>
 

@@ -6,7 +6,7 @@
 
 ## 页面结构
 
-　　页面的版式与交互方式参考 [MediPrism](https://baitian1234.github.io/MediPrism/) 项目页，配色改为临床蓝（`#2452c8`）+ 珊瑚橙（`#d1502b`），字体为 Inter / Plus Jakarta Sans / JetBrains Mono，内容全部为本方案。
+　　页面配色为临床蓝（`#2452c8`）+ 珊瑚橙（`#d1502b`），字体为 Inter / Plus Jakarta Sans / JetBrains Mono。
 
 <div align="center">
 
